@@ -34,6 +34,19 @@ function makeCloudDelta(previous,current,serialized=null){
 }
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s?.token&&s?.username&&Number(s.expiresAt)>Date.now()){token=s.token;username=s.username}else localStorage.removeItem(KEY)}catch(_){try{localStorage.removeItem(KEY)}catch(_){}}
 function remember(){try{if(token)localStorage.setItem(KEY,JSON.stringify({token,username,expiresAt:Date.now()+6*24*60*60*1000}));else localStorage.removeItem(KEY)}catch(_){}}
+function forgetCloudLogin(){
+ token=null;username='';revision=null;verified=false;baseline=null;
+ acknowledgedWireSave=null;acknowledgedObjectJson=null;acknowledgedObjectJsonSource=null;
+ remember();
+}
+function cloudRetryDelay(response){
+ const value=response.headers.get('Retry-After');
+ if(!value)return null;
+ const seconds=/^\\d+$/.test(value.trim())?Number(value):null;
+ const serverDate=Date.parse(response.headers.get('Date')||'');
+ const delay=seconds===null?Date.parse(value)-(Number.isFinite(serverDate)?serverDate:Date.now()):seconds*1000;
+ return Number.isFinite(delay)&&delay>=0&&delay<Number.MAX_SAFE_INTEGER-Date.now()?delay:null;
+}
 // Lossless replay-event packing inside the JSON save (no Content-Encoding header).
 // The live game state is never mutated; old uncompressed saves remain readable.
 const replayCompressionCache=new WeakMap();
@@ -872,7 +885,11 @@ async function call(path,method='GET',data,rev,preSerializedJson){
  }:null;
  let result={};try{result=await response.json()}catch(_){}
  if(measure){window.beCloudSaveTiming={method,serialize:serializedAt-start,compress:encodedAt-serializedAt,network:receivedAt-encodedAt,response:performance.now()-receivedAt,bytes:json?.length||0,transferred:typeof body==='string'?body.length:body?.byteLength||0,compressed:compressed&&!retriedUncompressed,compressionAttempted:compressed,retriedUncompressed,firstStatus,firstRequestMs,gzipRejectedStatus,serverMs,timingBreakdown,finalStatus:response.status};}
- if(!response.ok){if(response.status===401){token=null;username='';verified=false;remember()}const err=Error(result.error||'HTTP '+response.status);err.status=response.status;throw err}
+ if(!response.ok){
+  if(response.status===401)forgetCloudLogin();
+  const code=typeof result.error==='string'?result.error:'HTTP '+response.status;
+  const err=Error(code);err.status=response.status;err.code=code;err.path=path;err.retryAfterMs=cloudRetryDelay(response);throw err;
+ }
  return result;
 }
 // Read-only capability inspection for a future revision-safe incremental save API.
@@ -1292,18 +1309,31 @@ export async function cloudGate(onReady){
  const name=document.createElement('input'),pass=document.createElement('input'),confirmPass=document.createElement('input');
  let signup=false;
  for(const [element,label] of [[name,'아이디'],[pass,'비밀번호'],[confirmPass,'비밀번호 확인']])element.setAttribute('aria-label',label);
- name.placeholder='아이디';name.autocomplete='username';pass.placeholder='비밀번호';pass.type='password';pass.autocomplete='current-password';confirmPass.type='password';confirmPass.placeholder='비밀번호 확인';confirmPass.autocomplete='new-password';confirmPass.hidden=true;
+ name.placeholder='아이디';name.autocomplete='username';
+ for(const input of [name,pass,confirmPass]){input.setAttribute('autocapitalize','none');input.setAttribute('autocorrect','off');input.spellcheck=false;}
+ pass.placeholder='비밀번호';pass.type='password';pass.autocomplete='current-password';confirmPass.type='password';confirmPass.placeholder='비밀번호 확인';confirmPass.autocomplete='new-password';confirmPass.hidden=true;
  const button=document.createElement('button');button.textContent='로그인';button.className='cloud-gate-submit';
  const toggle=document.createElement('button');toggle.type='button';toggle.textContent='계정이 없나요? 회원가입';toggle.className='cloud-gate-toggle';
  const msg=document.createElement('p');msg.className='cloud-gate-message';
  card.append(title,intro,name,pass,confirmPass,button,toggle,msg);overlay.append(card);document.body.append(overlay);
  const setMode=mode=>{signup=mode;confirmPass.hidden=!mode;button.textContent=mode?'회원가입':'로그인';toggle.textContent=mode?'이미 계정이 있나요? 로그인':'계정이 없나요? 회원가입';pass.autocomplete=mode?'new-password':'current-password';msg.textContent='';};
  toggle.onclick=()=>setMode(!signup);
- const start=async()=>{button.disabled=true;toggle.disabled=true;try{
+ let loginPending=false,retryUntil=0,retryTimer=null;
+ const refreshRetry=()=>{
+  const remaining=retryUntil-Date.now();
+  if(remaining>0){button.disabled=true;toggle.disabled=true;button.textContent='다시 시도까지 '+Math.ceil(remaining/1000)+'초';return true;}
+  if(retryTimer!==null){clearInterval(retryTimer);retryTimer=null;retryUntil=0;button.disabled=false;toggle.disabled=false;button.textContent=token?'다시 연결':signup?'회원가입':'로그인';}
+  return false;
+ };
+ const start=async()=>{
+  // Enter-key handlers call start directly, even when the submit button is disabled.
+  if(loginPending||Date.now()<retryUntil)return;
+  loginPending=true;const hadSession=!!token;let stage=token?'session':'credentials';
+  button.disabled=true;toggle.disabled=true;try{
   if(!token){if(!name.value.trim()||!pass.value)throw Error('아이디와 비밀번호를 입력하세요');let r;
    if(signup){if(!/^[a-zA-Z0-9_]{4,24}$/.test(name.value.trim()))throw Error('아이디는 영문·숫자·밑줄 4~24자로 입력하세요');if(pass.value.length<12||pass.value.length>128)throw Error('비밀번호는 12~128자로 입력하세요');if(pass.value!==confirmPass.value)throw Error('비밀번호 확인이 일치하지 않습니다');r=await call('/v2/auth/register','POST',{username:name.value.trim(),password:pass.value});if(!r.token){r=await call('/v2/auth/login','POST',{username:name.value.trim(),password:pass.value})}}
    else r=await call('/v2/auth/login','POST',{username:name.value.trim(),password:pass.value});if(!r.token)throw Error('로그인 응답 오류');token=r.token;username=name.value.trim();remember()}
-  pass.value='';confirmPass.value='';
+  stage=hadSession?'session':'load';pass.value='';confirmPass.value='';
   await configureOriginalServerScreen();
   let data=await check();
   if(Object.hasOwn(window,'beRecoveredServerSave')){data=window.beRecoveredServerSave;delete window.beRecoveredServerSave;}
@@ -1328,7 +1358,20 @@ export async function cloudGate(onReady){
    document.body.append(reset);
    new MutationObserver(syncVisibility).observe(document.body,{attributes:true,attributeFilter:['class']});syncVisibility();
   }
- }catch(e){msg.textContent='로그인 또는 불러오기 실패: '+(e.message||e);if(!token){name.hidden=false;pass.hidden=false;button.textContent='로그인'}else{button.textContent='다시 시도';name.hidden=true;pass.hidden=true}}finally{button.disabled=false;toggle.disabled=false}};
+ }catch(e){
+  if(e.status===401)forgetCloudLogin();
+  const limited=e.status===429||/too many attempts/i.test(String(e.code||e.message||''));
+  if(limited){
+   msg.textContent='로그인 시도가 너무 많아 일시적으로 제한됐습니다. 반복 시도를 멈추고 잠시 후 다시 시도해 주세요.';
+   if(Number.isFinite(e.retryAfterMs)&&e.retryAfterMs>0){retryUntil=Date.now()+e.retryAfterMs;if(retryTimer!==null)clearInterval(retryTimer);retryTimer=setInterval(refreshRetry,250);}
+  }else if(stage==='credentials'&&(e.status===401||/invalid credentials/i.test(String(e.code||e.message||'')))){
+   msg.textContent='아이디 또는 비밀번호가 일치하지 않습니다. 아이디의 대소문자와 입력 내용을 확인해 주세요.';
+  }else if(e.status===401){
+   msg.textContent=hadSession?'로그인 세션이 만료됐습니다. 아이디와 비밀번호로 다시 로그인해 주세요.':'로그인 후 서버 인증이 거절됐습니다. 다시 로그인해 주세요.';
+  }else msg.textContent='로그인 또는 불러오기 실패: '+(e.message||e);
+  if(!token){name.hidden=false;pass.hidden=false;toggle.hidden=false;confirmPass.hidden=!signup;button.textContent=signup?'회원가입':'로그인'}
+  else{button.textContent='다시 시도';name.hidden=true;pass.hidden=true}
+ }finally{loginPending=false;if(!refreshRetry()){button.disabled=false;toggle.disabled=false}}};
  button.onclick=start;pass.onkeydown=e=>{if(e.key==='Enter'&&!signup)start()};confirmPass.onkeydown=e=>{if(e.key==='Enter'&&signup)start()};
  if(token){name.hidden=true;pass.hidden=true;button.textContent='다시 연결';toggle.hidden=true;msg.textContent='자동 로그인 중입니다.';start()}
 }
