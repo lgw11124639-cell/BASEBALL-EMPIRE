@@ -42,7 +42,7 @@ function forgetCloudLogin(){
 function cloudRetryDelay(response){
  const value=response.headers.get('Retry-After');
  if(!value)return null;
- const seconds=/^\\d+$/.test(value.trim())?Number(value):null;
+ const seconds=/^[0-9]+$/.test(value.trim())?Number(value):null;
  const serverDate=Date.parse(response.headers.get('Date')||'');
  const delay=seconds===null?Date.parse(value)-(Number.isFinite(serverDate)?serverDate:Date.now()):seconds*1000;
  return Number.isFinite(delay)&&delay>=0&&delay<Number.MAX_SAFE_INTEGER-Date.now()?delay:null;
