@@ -1,0 +1,32 @@
+name: Cloud login regression
+on:
+  push:
+    branches: [main, fix/login-input-and-throttle-20261207]
+    paths:
+      - cloud-only.js
+      - server-day-client.js
+      - server-save-client.js
+      - scripts/check-cloud-login.mjs
+      - .github/workflows/cloud-login-check.yml
+  pull_request:
+    paths:
+      - cloud-only.js
+      - server-day-client.js
+      - server-save-client.js
+      - scripts/check-cloud-login.mjs
+      - .github/workflows/cloud-login-check.yml
+permissions:
+  contents: read
+jobs:
+  mobile-login:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: node scripts/check-cloud-login.mjs
