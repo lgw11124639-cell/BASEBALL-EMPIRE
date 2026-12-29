@@ -57,7 +57,7 @@ run(`state.day=106;`);
 assert.equal(run('kpblSuspended(restoredPlayer,"regular")'),true);
 assert.equal(run('kpblSuspended(restoredPlayer,"minor")'),true);
 assert.equal(run('kpblSuspended(restoredPlayer,"postseason")'),true);
-assert.equal(run('kpblSuspended(restoredPlayer,"international")'),false,'domestic expulsion keeps its competition scope');
+assert.equal(run('kpblSuspended(restoredPlayer,"international")'),true,'expulsion permanently removes national and international player eligibility');
 assert.equal(run('managerPlan(0).first.some(p=>p.id===restoredPlayer.id)'),false,'the actual club selector excludes an expelled player');
 assert.equal(run('kpblSuspensionRoster("regular").length'),0,'expulsion has no game-service entry');
 run(`kpblCompleteMatch(fixture(106,'after-expulsion'),'regular',[{caseId:expelled.id,playerId:restoredPlayer.id,teamId:0},{caseId:unfinished.id,playerId:restoredPlayer.id,teamId:0}]);`);

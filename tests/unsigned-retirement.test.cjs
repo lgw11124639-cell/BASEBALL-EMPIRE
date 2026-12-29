@@ -9,7 +9,7 @@ const make=(id,level,year)=>({id,name:'Player '+id,age:27,teamId:0,level,release
 const old=make(1,'방출',2026),recent=make(2,'방출',2027),fa=make(3,'FA대기',2026),signed=make(4,'2군',2026),foreign={...make(5,'방출',2026),foreignPlayer:true},noDate=make(6,'방출',undefined);
 const state={year:2028,day:365,players:[old,recent,fa,signed,foreign,noDate],retiredPlayers:[]};
 let notices=0;
-const ctx=vm.createContext({state,Number,seasonDate:()=>new Date(2028,11,31),clubNotice:()=>notices++});
+const ctx=vm.createContext({state,Number,kpblPermanentlyExpelled:()=>false,seasonDate:()=>new Date(2028,11,31),clubNotice:()=>notices++});
 vm.runInContext(src.slice(start,end),ctx);
 vm.runInContext('retireUnsignedReleasedPlayers()',ctx);
 // Two years unsigned no longer forces a 27-year-old into retirement.

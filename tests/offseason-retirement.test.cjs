@@ -9,7 +9,7 @@ assert.ok(start>=0&&end>start,'real offseason contract function found');
 const player={id:1,name:'Veteran',age:40,position:'OF',teamId:0,level:'1군',retired:false,salary:40000000,profile:{contractYears:1},careerStats:{hits:1000},teamHistory:[{year:2025,from:1,to:0,reason:'FA 이적'}]};
 const state={year:2026,teamId:0,players:[player],teams:[{id:0,name:'Club'}],postseasons:{2026:{finished:true}},history:{seasons:{2026:{complete:true,players:[{id:1,hits:150}]}}},freeAgents:[],retiredPlayers:undefined};
 const notices=[];let snapshotCalls=0,faCredits=0;
-const context=vm.createContext({state,Math,Number,Map,Set,
+const context=vm.createContext({state,Math,Number,Map,Set,kpblPermanentlyExpelled:()=>false,
  awardsFinished:()=>true,
  snapshotOverseasInterest:()=>{},processOverseasPosting:()=>{},resolveOverseasNegotiations:()=>{},
  reviewInactiveRoster:()=>{},saveSeasonSnapshot:()=>snapshotCalls++,renewStaffContracts:()=>{},hireRetiredCoaches:()=>{},

@@ -9,7 +9,7 @@ const players=Array.from({length:40},(_,i)=>({id:i,name:'Test '+i,position:i<5?'
 function select(code){
  const calls=new Map();
  const score=p=>{calls.set(p,(calls.get(p)||0)+1);return p.form};
- const ctx=vm.createContext({players,score,nationalTeamFormScore:score,defensiveFit:(p,slot)=>p.position===slot?10:0,
+ const ctx=vm.createContext({players,score,nationalTeamFormScore:score,kpblPermanentlyExpelled:()=>false,defensiveFit:(p,slot)=>p.position===slot?10:0,
   chooseBattingNine:(all,hand,form)=>all.slice().sort((a,b)=>form(b)-form(a)||String(a.id).localeCompare(String(b.id))).slice(0,9)});
  vm.runInContext(code,ctx);
  return {ids:Array.from(vm.runInContext('selectNationalHitters(players,12,score).map(p=>p.id)',ctx)),calls};
@@ -22,7 +22,7 @@ assert.equal(cached.calls.size,players.filter(p=>p.position!=='P').length);
 assert.ok([...uncached.calls.values()].some(n=>n>1),'comparison exercises repeated scoring');
 const expr=source.slice(source.indexOf('const available=state.players.filter',source.indexOf('function nationalTeamTournamentDay')),source.indexOf('\n  const fill=',source.indexOf('function nationalTeamTournamentDay'))).replace(/^const available=/,'').replace(/;$/,'');
 let calls=0;
-const ctx=vm.createContext({state:{players:players.map(p=>({...p,age:25}))},formScore:p=>{calls++;return p.form}});
+const ctx=vm.createContext({kpblPermanentlyExpelled:()=>false,state:{players:players.map(p=>({...p,age:25}))},formScore:p=>{calls++;return p.form}});
 const actual=Array.from(vm.runInContext(expr,ctx),p=>p.id);
 assert.deepEqual(actual,players.slice().sort((a,b)=>b.form-a.form).map(p=>p.id),'available ranking preserves score and tie order');
 assert.equal(calls,players.length,'available ranking scores once per candidate');

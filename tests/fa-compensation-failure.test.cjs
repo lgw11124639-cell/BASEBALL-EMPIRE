@@ -11,7 +11,7 @@ const notices=[];
 let failRecipient=false;
 const financeTeam=id=>state.teams[id]||null;
 const financeEntry=(id,amount)=>{const t=financeTeam(id);if(!t||t.budget+amount<0||(id===0&&failRecipient))return false;t.budget+=amount;return true};
-const context=vm.createContext({state,Math,Number,financeTeam,financeEntry,clubNotice:(...args)=>notices.push(args),money:n=>String(n)});
+const context=vm.createContext({state,Math,Number,kpblPermanentlyExpelled:()=>false,financeTeam,financeEntry,clubNotice:(...args)=>notices.push(args),money:n=>String(n)});
 vm.runInContext(source.slice(start,end),context);
 const settle=()=>vm.runInContext("faCompensationTransfer({id:7,name:'Test'},0,1,'B',40000000)",context);
 state.teams[1].budget=50000000;
