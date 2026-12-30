@@ -20942,3 +20942,15 @@ main.game-shell .record-room { padding: 26px !important; }
 #be-replay-overlay .be-live-zone-grid span{font-size:14px}
 #be-replay-overlay .be-live-zone-grid .be-zone-hot{background:#9a534d}
 #be-replay-overlay .be-live-zone-grid .be-zone-cold{background:#355d83}
+
+/* Strategy reports remain readable on narrow phones. */
+.be-analysis details{margin-top:14px;border:1px solid var(--line,#dce5eb);border-radius:12px;overflow:hidden}
+.be-analysis summary{padding:15px 16px;font-weight:700;cursor:pointer;background:var(--panel,#f4f8fa)}
+.be-analysis details>h3{margin:16px 16px 8px}
+.be-analysis-player{padding:13px 16px;border-top:1px solid var(--line,#dce5eb)}
+.be-analysis-player small{display:block;margin-top:4px;color:var(--muted,#637482)}
+.be-analysis-player p{margin:7px 0 0;line-height:1.65;overflow-wrap:anywhere}
+.be-analysis-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:12px;margin:18px 0}
+.be-analysis-actions article{padding:16px;border-radius:12px;background:#f0f6f5;border:1px solid #d8e7e3}
+.be-analysis-actions h3{margin:0 0 8px;color:#285e56}
+.be-analysis-actions small{display:block;margin-top:10px;color:#637482}
