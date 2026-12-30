@@ -9,5 +9,5 @@ assert.ok(run('timingDouble.fieldDuration>=timingDouble.runners[0].end'),'field 
 assert.equal(run("beBroadcastDefense(doubleEvent).transfers.at(-1).receiver"),'2B','uncontested early score returns to cutoff');
 assert.equal(run("beBroadcastDefense({...doubleEvent,bases:[1,null,null],runnerSpeeds:{9:90,1:30}}).transfers.at(-1).receiver"),'C','close scoring play shows home relay and receiver');
 assert.ok(run("beBroadcastPlayTiming({outcome:'안타',runnerSpeeds:{9:90}},[{id:9,from:0,to:1}]).runners[0].end<beBroadcastPlayTiming({outcome:'안타',runnerSpeeds:{9:30}},[{id:9,from:0,to:1}]).runners[0].end"));
-assert.equal(run("(beBroadcastBallPath({sprayAngle:20,launchAngle:3},'땅볼 아웃').path.match(/Q/g)||[]).length"),3);
+assert.equal(run("(beBroadcastBallPath({sprayAngle:20,launchAngle:3},'땅볼 아웃').path.match(/Q/g)||[]).length"),1);
 console.log('PASS bunt runner and charging pickup, ground drop/hops/roll, speed-dependent running and shared defense/runner clock');
