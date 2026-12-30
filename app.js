@@ -2411,7 +2411,7 @@ function openClubNotice(id){
  const draftHtml=isDraft&&draft?.length?'<section class="notice-draft"><h2>라운드별 지명 결과</h2>'+Array.from({length:11},(_,i)=>'<section><h3>'+(i+1)+'라운드</h3>'+draft.filter(x=>Number(x.round)===i+1).map(x=>'<button type="button" data-article-player="'+esc(x.playerId)+'" class="notice-draft-player">'+esc(x.pick+'순위 · '+(state.teams[x.teamId]?.name||'구단')+' · '+x.name+' ('+x.position+')')+'</button>').join('')+'</section>').join('')+'</section>':'';
  const modal=document.createElement('div');modal.className='be-editorial-modal be-game-article-style be-notice-modal'+(report?' be-report-modal':'');
  const title=isDraft?year+'시즌 신인 드래프트 결과':beArticleTeamPlayerNames(n.title,n),subtitle=beUnifiedNoticeArticle(n).category;
- modal.innerHTML='<header><div><small>BASEBALL EMPIRE · '+esc(n.year)+'년</small><strong>'+esc(title)+'</strong></div><button type="button" class="notice-close" aria-label="보고서 닫기">닫기 <span aria-hidden="true">×</span></button></header><article class="editorial-story"><div class="article-category">'+esc(subtitle)+'</div><h1 class="editorial-headline">'+esc(title)+'</h1><div class="editorial-meta"><strong>'+esc(report?'BASEBALL EMPIRE 구단 운영팀':'BASEBALL EMPIRE 스포츠팀')+'</strong><span>'+esc(seasonDateLabel(n.day))+' · '+esc(n.kind)+'</span></div>'+(clubs.length&&n.kind!=='FA 협상'?'<div class="notice-clubs">'+clubs.slice(0,2).map(t=>'<div>'+teamLogo(t)+'<span>'+esc(t.city+' '+t.name)+'</span></div>').join('')+'</div>':'')+'<div class="editorial-copy">'+(n.releaseGroup?releaseGroupArticle(n):report?beOwnerReportSections(n):rosterNotice?beRosterNoticeSections(n):beEditorialParagraphs(beArticleTeamPlayerNames(publicNoticeBody(n),n),n))+'</div>'+(!n.releaseGroup&&!report&&players.length?newsPlayerSeasonFeature(n):'')+draftHtml+(!n.releaseGroup&&!report&&playerLinks?'<section class="notice-related"><h3>관련 선수</h3>'+playerLinks+'</section>':'')+'</article>';
+ modal.innerHTML='<header><div><small>BASEBALL EMPIRE · '+esc(n.year)+'년</small><strong>'+esc(title)+'</strong></div><button type="button" class="notice-close" aria-label="보고서 닫기">닫기 <span aria-hidden="true">×</span></button></header><article class="editorial-story"><div class="article-category">'+esc(subtitle)+'</div><h1 class="editorial-headline">'+esc(title)+'</h1><div class="editorial-meta"><strong>'+esc(report?'BASEBALL EMPIRE 구단 운영팀':'BASEBALL EMPIRE 스포츠팀')+'</strong><span>'+esc(seasonDateLabel(n.day))+' · '+esc(n.kind)+'</span></div>'+(clubs.length&&n.kind!=='FA 협상'?'<div class="notice-clubs">'+clubs.slice(0,2).map(t=>'<div>'+teamLogo(t)+'<span>'+esc(t.city+' '+t.name)+'</span></div>').join('')+'</div>':'')+'<div class="editorial-copy">'+(n.releaseGroup?releaseGroupArticle(n):report?beOwnerReportSections(n):rosterNotice?beRosterNoticeSections(n):beEditorialParagraphs(beArticleTeamPlayerNames(publicNoticeBody(n),n),n))+'</div>'+(!n.releaseGroup&&!report&&(isDraft||players.length)?newsPlayerSeasonFeature(n):'')+draftHtml+(!isDraft&&!n.releaseGroup&&!report&&playerLinks?'<section class="notice-related"><h3>관련 선수</h3>'+playerLinks+'</section>':'')+'</article>';
  beMountNoticeDialog(modal);bindArticlePlayerLinks(modal);
  // Legacy article helpers still emit this attribute; preserve the article on profile close.
  modal.querySelectorAll('[data-notice-player]').forEach(button=>button.onclick=()=>{showPlayer(button.dataset.noticePlayer);if(document.querySelector('#player-overlay')){modal.dataset.articleBehindPlayer='1';modal.style.visibility='hidden';}});
@@ -6741,10 +6741,26 @@ function baseballNewsPanel(limit=0){
   const n=item.notice;return '<button type="button" class="be-report-item" data-news-article="'+esc(n.id)+'"><span><small>'+esc(n.kind)+' · '+esc(seasonDateLabel(n.day))+'</small><strong>'+esc(tradeArticleTitle(n))+'</strong></span><span aria-hidden="true">›</span></button>';
  }).join('')+'</div>';
 }
+function newsDraftProspectFeature(n){
+ const year=Number(n.year)||Number(state.year),picks=state.draftResults?.[draftClassYear(n)]||[];
+ const first=picks.find(x=>Number(x.round)===1&&Number(x.pick)===1),own=picks.find(x=>Number(x.round)===1&&String(x.teamId)===String(state.teamId));
+ const seen=new Set(),featured=[own,first].filter(x=>{if(!x)return false;const key=String(x.playerId);if(seen.has(key))return false;seen.add(key);return true});
+ return featured.map(pick=>{
+  const player=state.players.find(p=>String(p.id)===String(pick.playerId)&&p.name===pick.name);
+  const careerId=player?.careerId||(pick.highSchoolProspectId?'highSchool-'+pick.highSchoolProspectId:pick.collegeProspectId?'college-'+pick.collegeProspectId:pick.independentProspectId?'independent-'+pick.independentProspectId:null);
+  const rows=(careerId?state.amateurCareerArchive?.[careerId]||[]:[]).filter(r=>Number(r.year)<=year&&Number(r.games)>0&&!(Number(r.year)===year&&r.day!=null&&Number(r.day)>Number(n.day))).sort((a,b)=>Number(b.year)-Number(a.year));
+  const recent=rows[0],pitcher=pick.position==='P',labels={highSchool:'고교',college:'대학',independent:'독립야구'};
+  let record='';
+  if(recent){const games=Number(recent.games)||0,ab=Number(recent.atBats)||0,ip=Number(recent.inningsPitched)||0;record=recent.year+'년 '+(labels[recent.league]||'아마추어')+(recent.team?' · '+recent.team:'')+' · '+games+'경기 · '+(pitcher?baseballIP(Math.round(ip*3))+'이닝 · 탈삼진 '+(Number(recent.strikeouts)||0)+'개'+(ip>0?' · 평균자책점 '+((Number(recent.earnedRuns)||0)*9/ip).toFixed(2):''):(ab>0?'타율 '+((Number(recent.hits)||0)/ab).toFixed(3).replace(/^0/,'')+' · ':'')+(Number(recent.hits)||0)+'안타 · '+(Number(recent.homeRuns)||0)+'홈런');}
+  return '<section class="be-draft-prospect-feature" style="margin:28px 0;padding:22px 0;border-top:1px solid #dce5ef"><h2>'+esc(pick.name)+' · 지명 선수 소개</h2><p>'+esc((pick.origin||'아마추어')+' 출신 · '+pick.position+' · '+pick.round+'라운드 '+pick.pick+'순위 지명')+'</p>'+(record?'<p>'+esc(record)+'</p>':'')+(pick.scoutAssessment?'<p>지명 당시 스카우트 검토: '+esc(pick.scoutAssessment)+'</p>':'')+'</section>';
+ }).join('');
+}
+
 function newsPlayerSeasonFeature(n){
+ if(String(n.kind)==='신인 드래프트')return newsDraftProspectFeature(n);
  // A dated injury/roster article must not display later season totals as if known on its publication date.
  if(['부상 복귀','부상자 명단','1군 등록','1군 말소','1군 콜업','웨이버','방출','영입'].includes(String(n.kind)))return '';
- const ids=Array.isArray(n.players)?n.players:[];
+ const ids=Array.isArray(n.players)?[...new Set(n.players.map(String))]:[];
  if(!ids.length)return '';
  const year=Number(n.year)||Number(state.year),retirement=String(n.kind)==='은퇴';
  return ids.slice(0,2).map(id=>{
