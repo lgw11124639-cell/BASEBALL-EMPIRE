@@ -20997,7 +20997,13 @@ main.game-shell .record-room { padding: 26px !important; }
 .be-analysis-table thead th:first-child{position:sticky;left:0;z-index:2;text-align:left;box-shadow:1px 0 #e0e8eb}
 .be-analysis-table tr:last-child>*{border-bottom:0}
 .be-analysis .be-analysis-table{table-layout:fixed}
-.be-analysis .be-analysis-table :is(th,td){vertical-align:middle;min-width:0;max-width:none}
+.be-analysis .be-analysis-table :is(th,td){vertical-align:middle;min-width:0;max-width:none;border-right:1px solid #cbd9df;border-bottom:1px solid #cbd9df}
+.be-analysis .be-analysis-table tr>:last-child{border-right:0}
+.be-analysis .be-analysis-table tbody tr:last-child>*{border-bottom:0}
+.be-analysis .be-analysis-table caption{border-bottom:1px solid #cbd9df}
+.be-analysis .be-analysis-table tbody tr:nth-child(even)>*{background:#f6f9fa}
+.be-analysis .be-analysis-table tbody th{box-shadow:1px 0 #b9cbd3}
+.be-analysis .be-analysis-table thead th{border-bottom:2px solid #b9cbd3}
 .be-analysis .be-analysis-table .be-analysis-number{text-align:right;white-space:nowrap}
 .be-analysis .be-analysis-table :is(.be-analysis-label,.be-analysis-text){text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 .be-analysis .be-analysis-table .be-analysis-empty{text-align:center;white-space:normal}
