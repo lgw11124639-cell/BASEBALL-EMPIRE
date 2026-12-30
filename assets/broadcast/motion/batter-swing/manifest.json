@@ -111,5 +111,6 @@
       "alphaSource": "original source coverage intersected with foreground mask",
       "edgeFinish": "narrow-alpha-feather-neutral-spill-removal"
     }
-  ]
+  ],
+  "assetBuild": "20261101-wardrobe01"
 }

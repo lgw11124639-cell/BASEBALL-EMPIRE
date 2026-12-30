@@ -421,5 +421,6 @@
       "swingSha256": "335bf6738a39d53c63750c1914a14aace82cbea032b8e481f0462ce0695140fa",
       "buntSha256": "0d91a33a23ec1ea39b016f764ae2fb05b103a85751a53e6c11eaca8dcc7cf53c"
     }
-  }
+  },
+  "assetBuild": "20261101-wardrobe01"
 }

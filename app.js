@@ -4920,7 +4920,10 @@ function beBroadcastPitchPoints(event,seen){
   return [{number:pitch.number||index+1,x:Math.max(-30,Math.min(130,beReplayZonePercent(pitch.zoneX))),y:Math.max(-30,Math.min(130,beReplayZonePercent(pitch.zoneY))),call:String(pitch.call||'')}];
  });
 }
-function beBroadcastPitchDuration(velocity){return Math.max(360,Math.min(700,66384/(Number(velocity)||145)));}
+// Display flight over the effective release-to-mitt distance (16.7 m).
+// Inverse velocity keeps every saved pitch speed distinct at any playback rate.
+function beBroadcastPitchDuration(velocity){const n=Number(velocity),speed=Number.isFinite(n)&&n>0?Math.max(40,Math.min(220,n)):145;return 60120/speed;}
+function beBroadcastPitcherPhase(elapsed,windup=760,followThrough=380){const t=Math.max(0,Number(elapsed)||0),u=t/windup;return u<.36?u/.36:u<.48?1:u<.78?1+(u-.48)/.30:u<1?2+(u-.78)/.22:3+Math.min(1,(t-windup)/followThrough);}
 function beBroadcastBallPath(ball,outcome="",origins=beBroadcastFieldPoints()){
  if(ball?.buntResult==='popup'){const x=360+(Number(ball.sprayAngle)||0)*.6,y=427;return {path:`M360 460 Q${(360+x)/2} 275 ${x} ${y}`,x,y,ground:false};}
  const bunt=ball?.bunt&&ball.buntResult!=='popup'||/희생.*번트|번트 선행/.test(outcome);if(bunt){const angle=Math.max(-45,Math.min(45,Number(ball?.sprayAngle)||0))*Math.PI/180,x=360+Math.sin(angle)*58,y=416;return {path:`M360 466 Q${(360+x)/2} 448 ${x} ${y}`,x,y,ground:true,bunt:true};}
@@ -5005,8 +5008,8 @@ function beBroadcastPitchPoint(pitch,x,y,cx,top,t){
  const release=({'오버핸드':[28,430],'쓰리쿼터':[46,448],'사이드암':[72,470],'언더핸드':[78,490]})[pitch?.delivery]||[0,490];
  const ox=Number.isFinite(pitch?.releaseX)?pitch.releaseX:cx+release[0]*hand,oy=Number.isFinite(pitch?.releaseY)?pitch.releaseY:release[1];
  t=Math.max(0,Math.min(1,Number(t)||0));if(t===0)return {x:ox,y:oy};if(t===1)return {x,y};
- const power=/포크|스플리터/.test(type||'')?4.5:/커브|슬러브/.test(type||'')?3.2:/스위퍼|슬라이더/.test(type||'')?3.6:2.8,bend=t-Math.pow(t,power),projection=Math.max(.2,Math.min(1,Number(pitch?.projectionScale)||1)),run=trait.run*hand*1.65*projection,drop=Math.min(58,trait.drop*2.15)*projection;
- const flutter=trait.flutter?Math.sin(t*Math.PI*5+(Number(pitch?.number)||0)) *trait.flutter*.22*Math.sin(Math.PI*t):0;
+ const power=/포크|스플리터/.test(type||'')?5:/커브|슬러브/.test(type||'')?2.8:/스위퍼|슬라이더/.test(type||'')?4.2:2.8,bend=t-Math.pow(t,power),projection=Math.max(.2,Math.min(1,Number(pitch?.projectionScale)||1)),run=trait.run*hand*2.65*projection,drop=Math.min(96,trait.drop*3.2)*projection;
+ const flutter=trait.flutter?Math.sin(t*Math.PI*5+(Number(pitch?.number)||0)) *trait.flutter*.28*Math.sin(Math.PI*t):0;
  return {x:ox+(x-ox)*t-run*bend+flutter,y:oy+(y-oy)*t-drop*bend+flutter*.3};
 }
 function beBroadcastPitchPath(pitch,x,y,cx,top){
@@ -5284,22 +5287,22 @@ function beOpenGameReplay(day,away,overrideGame=null,overrideTeams=null){
   const verdicts=new Set(),announce=(move)=>{const key=String(move.id);if(verdicts.has(key))return;verdicts.add(key);paintVerdict(move,frame.e);if(move.out){markOut(frame,move.id);replayAudio.play('out',playbackRate());}};
   let impactPlayed=false;
   const homer=kind==='batted'&&/홈런/.test(frame.e.outcome||''),hit=kind==='batted'&&/안타|2루타|3루타/.test(frame.e.outcome||'');
-  const pitchFlightMs=beBroadcastPitchDuration(frame.pitch?.velocity),windupMs=1100,pitchTailMs=350,playTiming=beBroadcastPlayTiming(frame.e,routes.map(row=>row.move),runnerSpeeds),fieldDuration=shift?1400:kind==='pitch'?windupMs+pitchFlightMs+pitchTailMs:playTiming.fieldDuration;
+  const pitchFlightMs=beBroadcastPitchDuration(frame.pitch?.velocity),windupMs=760,pitchTailMs=220,playTiming=beBroadcastPlayTiming(frame.e,routes.map(row=>row.move),runnerSpeeds),fieldDuration=shift?1400:kind==='pitch'?windupMs+pitchFlightMs+pitchTailMs:playTiming.fieldDuration;
   const runnerTimes=shift||kind==='pitch'?[]:playTiming.runners;for(let i=0;i<routes.length;i++){if(routes[i].move.out){const moment=beBroadcastRunnerOutMoment(routes[i].move,frame.e,defense);if(moment!=null)runnerTimes[i].stopAt=moment*fieldDuration;}}
   const duration=Math.max(fieldDuration,...runnerTimes.map(row=>row.stopAt??row.end));stadium.dataset.motionDuration=String(duration);let elapsed=0,lastTime=performance.now(),resultPlayed=false;
   const showResult=()=>{if(resultPlayed)return;resultPlayed=true;markOutcome(frame);if(defense?.caught)markOut(frame,'catch');const cue=beReplayAudioCue(frame);if(!(cue==='out'&&routes.some(row=>row.move.out)))replayAudio.play(cue,playbackRate());if(homer)stadium.dataset.celebration='homer';else if(hit)stadium.dataset.celebration='hit';else if(Number(frame.e.outsAfter)>Number(frame.e.outsBefore))stadium.dataset.decision='out';};
-  const settle=()=>{if(kind!=='pitch'&&!shift)showResult();stopFlight(false);finishEvent(frame);if(frame.kind==='result'&&/홈런/.test(frame.e.outcome||''))stadium.dataset.celebration='homer';routes.forEach(({move,node})=>{if(!node)return;const pt=basePoint(move.to);node.setAttribute('transform','translate('+pt.join(' ')+')');if(move.out||move.to===4)node.remove();});if(index>=total){btn.disabled=true;autoBtn.disabled=true;status.textContent='경기 종료';}};
+  const settle=()=>{if(kind!=='pitch'&&!shift)showResult();stopFlight(false);finishEvent(frame);if(frame.kind==='result'&&/홈런/.test(frame.e.outcome||''))stadium.dataset.celebration='homer';routes.forEach(({move,node})=>{if(!node)return;const pt=basePoint(move.to);node.setAttribute('transform','translate('+pt.join(' ')+')');if(move.out||move.to===4)node.remove();});if(index>=total){btn.disabled=true;autoBtn.disabled=true;status.textContent='경기 종료';}else if(autoTimer&&!replayPaused){advance();}};
   const tick=now=>{if(replayPaused){flightRaf=null;return;}elapsed+=(now-lastTime)*playbackRate();lastTime=now;const t=Math.min(1,Math.max(0,elapsed/fieldDuration)),flightPart=kind==='batted'?(homer?1:defense?.fieldAt??.44):1,progress=kind==='pitch'?Math.max(0,Math.min(1,(elapsed-windupMs)/pitchFlightMs)):flightPart===0?1:Math.min(1,t/flightPart);
    if(kind==='pitch'){
     stadium.querySelector('.be-motion-pitcher').dataset.ballReleased=String(elapsed>=windupMs);
-    const pose=elapsed<450?elapsed/450:elapsed<650?1:elapsed<950?1+(elapsed-650)/300:elapsed<1100?2+(elapsed-950)/150:3+Math.min(1,(elapsed-1100)/550);beBroadcastPitcherMotion(stadium.querySelector('.be-motion-pitcher'),pose,Number(stadium.dataset.deliveryRow)||0,elapsed>=windupMs);
+    const pose=beBroadcastPitcherPhase(elapsed,windupMs);beBroadcastPitcherMotion(stadium.querySelector('.be-motion-pitcher'),pose,Number(stadium.dataset.deliveryRow)||0,elapsed>=windupMs);
     if(ballNode)ballNode.style.opacity=elapsed>=windupMs?'1':'0';
     const bunting=beBroadcastBuntAttempt(frame.pitch,frame.e),swinging=!bunting&&/인플레이|파울|헛스윙/.test(frame.pitch?.call||'');
     if(bunting&&elapsed>=windupMs*.35){stadium.dataset.bunt='true';beBroadcastMotionPose(stadium.querySelector('.be-motion-batter'),beBroadcastBuntPose(frame.pitch,frame.e,elapsed,progress,windupMs,pitchFlightMs),null,2,2);}
     if(swinging&&progress>=.55){stadium.dataset.swing='true';const swingPose=progress<1?Math.min(2,(progress-.55)/.45*2):2+Math.min(1,Math.max(0,(elapsed-windupMs-pitchFlightMs)/100));beBroadcastMotionPose(stadium.querySelector('.be-motion-batter'),swingPose,null,2,2);}
     if(impactPlayed&&frame.pitch?.call==='인플레이'&&/3루타|홈런/.test(frame.e.outcome||'')){stadium.dataset.powerContact='true';stadium.querySelector('.be-power-contact').style.opacity=String(Math.max(.35,1-(elapsed-windupMs-pitchFlightMs)/500));}
    }
-   if(ballNode){let point=track.getPointAtLength(length*(kind==='pitch'?progress*progress*.35+progress*.65:(/희생.*번트/.test(frame.e.outcome||'')||frame.e.battedBall?.ground===true||/땅볼/.test(frame.e.outcome||'')||frame.e.battedBall?.launchAngle!=null&&Number(frame.e.battedBall.launchAngle)<=10)?progress:1-Math.pow(1-progress,1.35)));
+   if(ballNode){let point=track.getPointAtLength(length*(kind==='pitch'?progress:(/희생.*번트/.test(frame.e.outcome||'')||frame.e.battedBall?.ground===true||/땅볼/.test(frame.e.outcome||'')||frame.e.battedBall?.launchAngle!=null&&Number(frame.e.battedBall.launchAngle)<=10)?progress:1-Math.pow(1-progress,1.35)));
     for(const leg of defense?.transfers||[]){if(t<leg.start)break;const r=Math.min(1,(t-leg.start)/(leg.end-leg.start));const coordinates=leg.kind==='carry'?beBroadcastActorPoint(defense.moves.find(move=>move.position===leg.receiver),t):[leg.from[0]+(leg.to[0]-leg.from[0])*r,leg.from[1]+(leg.to[1]-leg.from[1])*r];point={x:coordinates[0],y:coordinates[1]};}
     ballNode.setAttribute('transform','translate('+point.x.toFixed(2)+' '+point.y.toFixed(2)+') scale('+(kind==='pitch'?.75/(1+5*progress):.75).toFixed(3)+') rotate('+(t*500).toFixed(1)+')');
    }
