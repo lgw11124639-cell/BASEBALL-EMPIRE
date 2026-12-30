@@ -365,11 +365,18 @@
   "sourceSha256": "55c972a6ae160fda27c3f344cf07a742558e0c407ed3e12f4d9435ceea3965ca",
   "referenceFile": "assets/broadcast/nations/GB/ready.webp",
   "referenceSha256": "964909af0534ca09e1a3fb9604158c9c73f9f594bf244842b27bae2d6e952d2d",
-  "sha256": "5ca93ee51afb788540456e3cecefa8459fc7104443ed3bca68ee530a20df692b",
+  "sha256": "458e46be1c4f741a25a94f55a553243c4f7467df05c3bc7349d443b357ca6b58",
   "renderScaleByDelivery": [
     1.4266666666666667,
     1.4266666666666667,
     1.2807881773399015,
     1.4266666666666667
-  ]
+  ],
+  "alphaRepair": {
+    "method": "enclosed-neutral-cloth-opacity",
+    "changedPixels": 33972,
+    "originalSha256": "5ca93ee51afb788540456e3cecefa8459fc7104443ed3bca68ee530a20df692b",
+    "rgbUnchanged": true,
+    "outerAlphaUnchanged": true
+  }
 }

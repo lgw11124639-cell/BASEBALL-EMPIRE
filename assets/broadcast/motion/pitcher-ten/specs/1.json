@@ -347,11 +347,18 @@
   "sourceSha256": "786777dc192d1ea849f65229dea426c7d3d02e3594b2d9459cb83befa1e90cbf",
   "referenceFile": "assets/broadcast/uniforms/club-1.webp",
   "referenceSha256": "2c67a086a38aa3fcaef54aacf11d94be91732be877de4cc4d5b39e7492526c3d",
-  "sha256": "fba38362accb6443831d47cb6e05372e01749b3bd3452b0a23d743c32d3135e6",
+  "sha256": "fb8687eab85aa1e1e470d1364c88782fd3b636bdfc800fcfc7f2be576367a2fd",
   "renderScaleByDelivery": [
     1.4266666666666665,
     1.4266666666666667,
     1.306532663316583,
     1.4266666666666667
-  ]
+  ],
+  "alphaRepair": {
+    "method": "enclosed-neutral-cloth-opacity",
+    "changedPixels": 22538,
+    "originalSha256": "fba38362accb6443831d47cb6e05372e01749b3bd3452b0a23d743c32d3135e6",
+    "rgbUnchanged": true,
+    "outerAlphaUnchanged": true
+  }
 }

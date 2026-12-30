@@ -63,7 +63,7 @@ export function framePlacement(frame,row,hand="right",bat="right",spec){
 }
 let uniformManifestPromise, uniformManifestData;
 async function uniformManifest() {
-  if(!uniformManifestPromise) uniformManifestPromise = fetch(PITCH_UNIFORM_MANIFEST + "?v=20261107-live86")
+  if(!uniformManifestPromise) uniformManifestPromise = fetch(PITCH_UNIFORM_MANIFEST + "?v=20261101-matteip01")
     .then(response=>{if(!response.ok)throw Error("Pitcher uniforms unavailable");return response.json();}).then(data=>{uniformManifestData=data;return data;});
   return uniformManifestPromise;
 }
@@ -77,7 +77,7 @@ async function preparedKit(id) {
     const manifest=await uniformManifest();
     entry.spec=specFor(id);
     entry.lastUsed=performance.now();
-    const source=new Image();source.src=entry.spec.path+"?v=20261107-live86";
+    const source=new Image();source.src=entry.spec.path+"?v=20261101-matteip01";
     await source.decode();
     const readerCanvas=document.createElement("canvas");readerCanvas.width=source.naturalWidth;readerCanvas.height=source.naturalHeight;
     const reader=readerCanvas.getContext("2d",{willReadFrequently:true});reader.drawImage(source,0,0);
@@ -98,7 +98,7 @@ async function preparedKit(id) {
   return entry.promise;
 }
 export async function preparePitcherKits(ids) {
-  const module=await import('./broadcast-game-actor.mjs?v=20261101-speed3d01');await module.prepareGamePitcherKits(ids);
+  const module=await import('./broadcast-game-actor.mjs?v=20261101-matteip01');await module.prepareGamePitcherKits(ids);
 }
 export async function createSpritePitcher(canvas, initialKit = 0) {
   initialKit=normalizeUniformKey(initialKit);
@@ -235,4 +235,4 @@ export async function createSpritePitcher(canvas, initialKit = 0) {
   return api;
 }
 
-export async function createPitcher(canvas,initialKit=0){const module=await import('./broadcast-game-actor.mjs?v=20261101-speed3d01');return module.createGamePitcher(canvas,initialKit);}
+export async function createPitcher(canvas,initialKit=0){const module=await import('./broadcast-game-actor.mjs?v=20261101-matteip01');return module.createGamePitcher(canvas,initialKit);}

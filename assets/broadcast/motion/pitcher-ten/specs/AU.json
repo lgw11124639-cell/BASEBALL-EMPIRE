@@ -377,11 +377,18 @@
   "sourceSha256": "b657d9572dde7a49a3369b89903729c0959d22f7cba467d6ceffd091417245a8",
   "referenceFile": "assets/broadcast/nations/AU/ready.webp",
   "referenceSha256": "717ad69a159ca91a9dab7370f37f3c2aecbf35d43f40ce18f2267051d62701e1",
-  "sha256": "0792cdbb23f8407a7d272f5c609145c1245618c1f7dbb34b3d5b9166fbe43acd",
+  "sha256": "6a2f154070e632e0b90ec226e93fc743244bd8dd42cd96da7fe16683e5518891",
   "renderScaleByDelivery": [
     1.4266666666666667,
     1.4266666666666665,
     1.2807881773399015,
     1.4266666666666667
-  ]
+  ],
+  "alphaRepair": {
+    "method": "enclosed-neutral-cloth-opacity",
+    "changedPixels": 39322,
+    "originalSha256": "0792cdbb23f8407a7d272f5c609145c1245618c1f7dbb34b3d5b9166fbe43acd",
+    "rgbUnchanged": true,
+    "outerAlphaUnchanged": true
+  }
 }

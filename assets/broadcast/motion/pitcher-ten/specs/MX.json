@@ -365,11 +365,18 @@
   "sourceSha256": "e83d3ff4fe16672f8970339c6e31c8a85f392228457594484cdce28493a98681",
   "referenceFile": "assets/broadcast/nations/MX/ready.webp",
   "referenceSha256": "1afecbcbd2b80346bd11108c48a9637e4b414cf25901044d594d929268c81e5d",
-  "sha256": "10ca3cabab28f7ad0c63784f0cf2d41858cad45762b44d6d7ef9680c3b3ac990",
+  "sha256": "a11393dc36b6268f16bdade1bf5d4e0e7a4d82d2edf88e5722094334c8a0ab61",
   "renderScaleByDelivery": [
     1.4266666666666667,
     1.4266666666666665,
     1.2871287128712872,
     1.4266666666666667
-  ]
+  ],
+  "alphaRepair": {
+    "method": "enclosed-neutral-cloth-opacity",
+    "changedPixels": 31134,
+    "originalSha256": "10ca3cabab28f7ad0c63784f0cf2d41858cad45762b44d6d7ef9680c3b3ac990",
+    "rgbUnchanged": true,
+    "outerAlphaUnchanged": true
+  }
 }

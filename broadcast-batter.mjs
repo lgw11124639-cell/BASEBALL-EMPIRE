@@ -1,6 +1,6 @@
 import {normalizeAppearance,tintSkinPixels} from './broadcast-appearance.mjs?v=20261101-speed3d01';
 // Register complete generated poses by their shoes, inside the painted batting box.
-import {uniformAtlas} from './broadcast-actors.mjs?v=20261101-speed3d01';
+import {uniformAtlas} from './broadcast-actors.mjs?v=20261101-matteip01';
 const cache=new Map();
 async function loadKit(id,motion,skinTone='source'){
  const key=id+':'+motion+':'+skinTone;if(cache.has(key))return cache.get(key);

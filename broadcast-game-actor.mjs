@@ -1,6 +1,6 @@
 import {normalizeAppearance,skinTarget,SKIN_SHADER} from './broadcast-appearance.mjs?v=20261101-speed3d01';
 import {normalizeUniformKey} from './broadcast-uniforms.mjs';
-const BUILD='20261107-live86',manifestURL='assets/broadcast/motion/pitcher-game/manifest.json';let manifestPromise;const decoded=new Map();
+const BUILD='20261101-matteip01',manifestURL='assets/broadcast/motion/pitcher-game/manifest.json';let manifestPromise;const decoded=new Map();
 const manifest=()=>manifestPromise??=fetch(manifestURL+'?v='+BUILD).then(r=>{if(!r.ok)throw Error('Uniform motion data unavailable');return r.json();});
 async function image(path){if(!decoded.has(path)){const p=(async()=>{const im=new Image();im.src=path+'?v='+BUILD;await im.decode();return im;})();decoded.set(path,p);while(decoded.size>4)decoded.delete(decoded.keys().next().value);}return decoded.get(path);}
 export async function prepareGamePitcherKits(ids){const m=await manifest();await Promise.all(ids.map(async id=>{id=normalizeUniformKey(id);const s=typeof id==='string'?m.nations[id]:m.clubs[id];await Promise.all([image(s.source),image(s.flow),...(id===5?[image('assets/broadcast/motion/pitcher-sixty/overhand-purple.webp'),image('assets/broadcast/motion/pitcher-smooth/flow.png')]:[])]);}));}

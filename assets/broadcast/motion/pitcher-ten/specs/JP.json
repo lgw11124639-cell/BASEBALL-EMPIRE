@@ -359,11 +359,18 @@
   "sourceSha256": "926e905922c19df5a86f83f0b20651cc364f52d52e8cd370a4c32d5d2fb91118",
   "referenceFile": "assets/broadcast/nations/JP/ready.webp",
   "referenceSha256": "ecbf99d477183e3b112afb0e5945eceb923a523cc98d5f4421751ce0db0e8585",
-  "sha256": "d315b475c94c9ddf204ec41660cb9c378d69bbc1480e9aaee32d4a406d94e92d",
+  "sha256": "e13764a125b8ba8d8a5689d2a78b261cc6bd2752a1739b332fdf2dd6e588488a",
   "renderScaleByDelivery": [
     1.4266666666666665,
     1.4266666666666667,
     1.4130434782608696,
     1.4266666666666667
-  ]
+  ],
+  "alphaRepair": {
+    "method": "enclosed-neutral-cloth-opacity",
+    "changedPixels": 43566,
+    "originalSha256": "d315b475c94c9ddf204ec41660cb9c378d69bbc1480e9aaee32d4a406d94e92d",
+    "rgbUnchanged": true,
+    "outerAlphaUnchanged": true
+  }
 }
