@@ -20996,7 +20996,17 @@ main.game-shell .record-room { padding: 26px !important; }
 .be-analysis-table tbody th{position:sticky;left:0;z-index:1;background:#fff;text-align:left;color:#264e5e;min-width:90px;box-shadow:1px 0 #e4ecef}
 .be-analysis-table thead th:first-child{position:sticky;left:0;z-index:2;text-align:left;box-shadow:1px 0 #e0e8eb}
 .be-analysis-table tr:last-child>*{border-bottom:0}
-.be-analysis-table td:last-child{white-space:normal;min-width:110px;max-width:260px;text-align:left}
+.be-analysis .be-analysis-table{table-layout:fixed}
+.be-analysis .be-analysis-table :is(th,td){vertical-align:middle;min-width:0;max-width:none}
+.be-analysis .be-analysis-table .be-analysis-number{text-align:right;white-space:nowrap}
+.be-analysis .be-analysis-table :is(.be-analysis-label,.be-analysis-text){text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.be-analysis .be-analysis-table .be-analysis-empty{text-align:center;white-space:normal}
+.be-analysis .be-analysis-table thead th{vertical-align:middle}
+.be-analysis-document-header{display:block;width:100%;text-align:left}
+.be-analysis-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+.be-analysis-kpis>article{align-items:flex-start;text-align:left}
+.be-analysis-kpis span{margin-top:auto}
+@media(max-width:600px){.be-analysis-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .be-analysis-note{font-size:11px;line-height:1.85;color:#657c87;margin:12px 0;overflow-wrap:anywhere}
 .be-analysis .be-analysis-detail>.be-analysis-lazy{padding:14px;line-height:1.7}
 .be-analysis .be-analysis-detail>summary{line-height:1.65;font-size:13px;overflow-wrap:anywhere}
