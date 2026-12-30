@@ -18,7 +18,7 @@ export function runOriginalEngineDay(save,{appSource,timeoutMs=120000}={},{takeO
  if(readArchive)sandbox.context.window.beEngineReadArchive=readArchive;
  sandbox.context.__enginePhaseTimes={'엔진 준비':performance.now()-setupStarted};
  sandbox.invoke(`(()=>{
-  for(const name of ['repairClubRosterState','coachDevelopmentDay','positionTrainingDay','reviewUnsignedFaMarket','reviewInactiveRoster','retireUnsignedReleasedPlayers','financeMonth','foreignRecruitmentDay','annualSalaryNegotiations','simulateLeagueDay','offseasonDay','highSchoolBaseballDay','collegeBaseballDay','independentBaseballDay','minorLeagueDay','nationalTeamPreparationDay','nationalTeamTournamentDay','runOffseasonContracts','beginNextSeason','validateSeasonIntegrity','saveSeasonSnapshot','finalizeAwards','seasonPositionAppearanceIndex','rookieSeasonHistoryIndex','awardCandidates','internationalOpponentRoster','internationalSharedGame','postseasonDay','seasonExhibitionDay','springCampDay','allStarVotingDay']){
+  for(const name of ['repairClubRosterState','coachDevelopmentDay','positionTrainingDay','reviewUnsignedFaMarket','reviewInactiveRoster','retireUnsignedReleasedPlayers','financeMonth','foreignRecruitmentDay','annualSalaryNegotiations','compactPastReplays','simulateLeagueDay','offseasonDay','highSchoolBaseballDay','collegeBaseballDay','independentBaseballDay','minorLeagueDay','nationalTeamPreparationDay','nationalTeamTournamentDay','runOffseasonContracts','beginNextSeason','validateSeasonIntegrity','saveSeasonSnapshot','finalizeAwards','seasonPositionAppearanceIndex','rookieSeasonHistoryIndex','awardCandidates','internationalOpponentRoster','internationalSharedGame','postseasonDay','seasonExhibitionDay','springCampDay','allStarVotingDay']){
    const found=eval('typeof '+name+'==="function"?'+name+':null');if(!found)continue;const original=found.__beEngineOriginal||found;
    const wrapped=function(...args){const started=performance.now();try{return original.apply(this,args)}finally{__enginePhaseTimes[name]=(__enginePhaseTimes[name]||0)+performance.now()-started}};
    wrapped.__beEngineOriginal=original;eval(name+' = wrapped');
@@ -37,6 +37,7 @@ export function runOriginalEngineDay(save,{appSource,timeoutMs=120000}={},{takeO
    annualSalaryNegotiations();if(!beginNextSeason())throw Error('Season rollover refused');
   }
   if(state.year!==from.year&&!(state.year===from.year+1&&state.day===1))throw Error('Unexpected season change');
+  if(typeof compactPastReplays==='function')compactPastReplays();
   const day=state.day,year=state.year;
   const prepared=Number(state.beWatchedCompletedDay)===day;
   const hasGames=(state.gameResults||[]).some(g=>(g.year==null||Number(g.year)===year)&&Number(g.day)===day)||(state.postseasons?.[year]?.games||[]).some(g=>Number(g.day)===day);

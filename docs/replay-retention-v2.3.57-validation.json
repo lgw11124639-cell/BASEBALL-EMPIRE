@@ -1,0 +1,20 @@
+{
+  "fixture": "Production international game repeated across 288 archived game boxes; synthetic payload benchmark, not live day latency",
+  "before": {
+    "jsonBytes": 46200707,
+    "gzipBytes": 3833859,
+    "serializedMs": 1298,
+    "compressedMs": 781
+  },
+  "after": {
+    "jsonBytes": 16976569,
+    "gzipBytes": 1389262,
+    "serializedMs": 392,
+    "compressedMs": 280
+  },
+  "reducedJsonPercent": 63.3,
+  "reducedGzipPercent": 63.8,
+  "migrationMs": 437,
+  "retryMs": 0.18,
+  "compactedGames": 288
+}

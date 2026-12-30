@@ -10,7 +10,7 @@ vm.runInContext(`state=world(0);state.day=100;state.gameResults=[];
 `,context);
 const saved=vm.runInContext('JSON.stringify(state)',context),source=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
 const harness=source.slice(0,source.lastIndexOf('(async()=>')).replace(/^import .*;\s*$/gm,'')+`
-state=JSON.parse(${JSON.stringify(saved)});state.year=2040;window.beNationalYear=2027;window.beNationalEvent='올림픽';
+state=JSON.parse(${JSON.stringify(saved)});state.year=2027;window.beNationalYear=2027;window.beNationalEvent='올림픽';
 window.fixture={open(route){route==='career'?beOpenNationalReplay(0):beOpenInternationalReplay('2027-올림픽',0)},close(){beCloseGameReplay()},snapshot(){return JSON.stringify(state)},expected(){const g=state.nationalTeamResults['2027-올림픽'].matchResults[0],e=g.broadcastEvents.find(x=>x.eventType!=='baserunning'),p=beReplayZoneProfile({id:e.batterId,name:e.batter},[g],2027);return {name:e.batter,ab:p.total,card:beReplayFinalRecordCard(g),pitcher:e.pitcher};}};
 document.querySelector('#app').innerHTML='<main>국제대회 저장 기록 검증</main>';window.dispatchEvent(new Event('be-app-ready'));
 `;

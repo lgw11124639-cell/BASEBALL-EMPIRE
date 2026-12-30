@@ -26,13 +26,14 @@ const context=vm.createContext({
  ensureProfile:p=>p.profile||(p.profile={}),
  clubNotice:(...args)=>notices.push(args),
 });
-vm.runInContext(source.slice(source.indexOf('const LEAGUE_BALLS='),source.indexOf('function leagueBallFactors('))+source.slice(begin,end),context);
+vm.runInContext(source.slice(source.indexOf('function beReplayGameYear('),source.indexOf('function beOpenArchivedGameRecord('))+source.slice(source.indexOf('const LEAGUE_BALLS='),source.indexOf('function leagueBallFactors('))+source.slice(begin,end),context);
 for(let n=1;n<=50;n++){
  const previousYear=state.year;
  player.games=100;player.hits=120;player.homeRuns=15;
  state.gameResults=[{id:'season-'+previousYear}];
  assert.equal(vm.runInContext('beginNextSeason()',context),true,'transition succeeds '+n);
  assert.equal(state.year,previousYear+1,'year advances '+n);
+ assert.equal(state.replayRetention.throughYear,state.year-1,'replay cutoff follows each new season '+n);
  assert.equal(state.day,1,'day resets '+n);
  assert.equal(state.seasonStartDate,state.year+'-01-01','season start resets '+n);
  assert.equal(player.age,20+n,'age increases once '+n);

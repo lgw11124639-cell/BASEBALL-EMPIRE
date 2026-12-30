@@ -9,8 +9,8 @@ vm.runInContext(`state=world(0);state.day=100;state.gameResults=[];
 `,context);
 const saved=vm.runInContext('JSON.stringify(state)',context),source=fs.readFileSync(path.join(__dirname,'../app.js'),'utf8');
 const harness=source.slice(0,source.lastIndexOf('(async()=>')).replace(/^import .*;\s*$/gm,'')+`
-state=JSON.parse(${JSON.stringify(saved)});state.year=2040;window.beNationalYear=2027;window.beNationalEvent='올림픽';
-window.fixture={open(route){route==='career'?beOpenNationalReplay(0):beOpenInternationalReplay('2027-올림픽',0)},close(){beCloseGameReplay()},snapshot(){return JSON.stringify(state)},expected(){const g=state.nationalTeamResults['2027-올림픽'].matchResults[0],e=g.broadcastEvents.find(x=>x.eventType!=='baserunning'),p=beReplayZoneProfile({id:e.batterId,name:e.batter},[g],2027);return {name:e.batter,ab:p.total,card:beReplayFinalRecordCard(g),pitcher:e.pitcher};}};
+state=JSON.parse(${JSON.stringify(saved)});state.year=2027;window.beNationalYear=2027;window.beNationalEvent='올림픽';
+window.fixture={archive(){state.year=2028;compactPastReplays()},open(route){route==='career'?beOpenNationalReplay(0):beOpenInternationalReplay('2027-올림픽',0)},close(){beCloseGameReplay()},snapshot(){return JSON.stringify(state)},expected(){const g=state.nationalTeamResults['2027-올림픽'].matchResults[0],e=g.broadcastEvents.find(x=>x.eventType!=='baserunning'),p=beReplayZoneProfile({id:e.batterId,name:e.batter},[g],2027);return {name:e.batter,ab:p.total,card:beReplayFinalRecordCard(g),pitcher:e.pitcher};}};
 document.querySelector('#app').innerHTML='<main>국제대회 저장 기록 검증</main>';window.dispatchEvent(new Event('be-app-ready'));
 `;
 const root=path.resolve(__dirname,'..'),mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.webp':'image/webp','.png':'image/png','.json':'application/json','.svg':'image/svg+xml','.wav':'audio/wav'};
@@ -52,6 +52,8 @@ const server=http.createServer((request,response)=>{
    }
    await page.evaluate(()=>fixture.close());assert.equal(await page.evaluate(()=>fixture.snapshot()),before,'watching preserves saved international and domestic statistics');
   }
+  await page.evaluate(()=>fixture.archive());const archived=await page.evaluate(()=>fixture.snapshot());
+  for(const route of ['calendar','career']){await page.evaluate(route=>fixture.open(route),route);await page.waitForSelector('#game-news-overlay');assert.equal(await page.locator('.be-stadium').count(),0,'past-season route does not create a replay');assert.match(await page.locator('#game-news-overlay').innerText(),/지난 시즌 경기는 다시보기 없이/);assert.equal(await page.locator('#game-news-overlay .be-final-record-card').evaluate(el=>el.outerHTML),expected.card,'record card survives compaction');assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);await page.locator('#close-game-news').click();assert.equal(await page.evaluate(()=>fixture.snapshot()),archived,'viewing an archived box does not mutate the save');}
   assert.deepEqual(errors,[]);await page.close();console.log('PASS international actual replay, final card, foreign-player tournament heatmap, live lineup metadata, modern actors/audio and immutable save at '+width+'px');
  }}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;server.close();});
