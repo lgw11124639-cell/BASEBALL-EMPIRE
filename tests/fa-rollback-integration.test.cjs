@@ -30,7 +30,7 @@ const context=vm.createContext({performance:{now:()=>0},document:{querySelector:
  save:async()=>{},render:()=>{},stopAutoSeason:()=>{},
  alert:x=>notices.push(x),
 });
-vm.runInContext(src.slice(start,end),context);
+vm.runInContext(src.slice(src.indexOf('function beReplayGameYear('),src.indexOf('function beOpenArchivedGameRecord('))+src.slice(start,end),context);
 (async()=>{
  const result=await vm.runInContext('advanceSeason()',context);
  assert.equal(result,false,'failed settlement aborts day advance');

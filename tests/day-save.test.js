@@ -10,7 +10,7 @@ assert(start>=0&&end>start);
 const clone=x=>JSON.parse(JSON.stringify(x));
 async function run(mode){
  let saves=0,simulations=0,stops=0,contracts=0,negotiations=0,rollovers=0,prepares=0,renders=0;const timers=[],errors=[];
- const state={year:2027,day:42,players:[{id:1,careerStats:{hits:10}}],teams:[],events:[],gameResults:[{day:40,marker:'preserve'}],postseasons:{2027:{finished:true}},offseasonContractsDone:{}};
+ const state={year:2027,day:42,players:[{id:1,careerStats:{hits:10}}],teams:[],events:[],gameResults:[{day:40,marker:'preserve'}],postseasons:{2026:{games:[{year:2026,away:0,home:1,awayRuns:1,homeRuns:0,broadcastEvents:[{outcome:'삼진',pitchSequence:[{type:'직구',velocity:150,call:'파울'},{type:'슬라이더',velocity:130,call:'헛스윙 삼진'}]}]}]},2027:{finished:true}},offseasonContractsDone:{}};
  if(mode==='watched postseason'||mode==='pending postseason')state.postseasons[2027].finished=false;
  const initial=clone(state);
  const ctx={state,seasonStepBusy:mode==='busy',autoSeasonRunning:mode==='auto'||mode==='auto-fast',autoSeasonSpeed:mode==='auto-fast'?0:300,entryMode:'game',tab:'home',
@@ -26,7 +26,7 @@ async function run(mode){
  annualSalaryNegotiations:()=>{negotiations++},
  beginNextSeason:()=>{rollovers++;ctx.state.year=2028;ctx.state.day=1}
  };
- const fn=new Function('ctx','with(ctx){'+source.slice(start,end)+';return advanceSeason;}')(ctx);
+ const fn=new Function('ctx','with(ctx){'+source.slice(source.indexOf('function beReplayGameYear('),source.indexOf('function beOpenArchivedGameRecord('))+source.slice(start,end)+';return advanceSeason;}')(ctx);
  const watching=mode==='watched regular'||mode==='watched postseason';
  const ok=await fn(watching,['auto','auto-fast'].includes(mode)?'auto':'manual');const watched=watching?clone(ctx.state):null;let nextOk=null;if(watching)nextOk=await fn();if(mode==='auto-fast')nextOk=await fn(false,'auto');
  for(const callback of timers)callback();await Promise.resolve();
@@ -35,6 +35,8 @@ async function run(mode){
 (async()=>{
  let x=await run('normal');
  assert.equal(x.ok,true,x.errors.join('\n'));assert.equal(x.state.day,43);assert.equal(x.saves,1);
+ assert.equal(x.state.postseasons[2026].games[0].replayArchive.recordsOnly,true,'successful save retains compact archive');
+ assert.equal(x.state.postseasons[2026].games[0].broadcastEvents[0].pitchSequence.length,1);
  x=await run('engine failure');
  assert.equal(x.ok,false);assert.equal(x.state.day,42);assert.equal(x.saves,0);assert.equal(x.stops,1);assert.deepEqual(x.state,x.initial);assert.match(x.errors[0],/injected simulation failure/);
  x=await run('save failure');
