@@ -21004,8 +21004,8 @@ main.game-shell .record-room { padding: 26px !important; }
 .be-analysis .be-analysis-table tbody tr:nth-child(even)>*{background:#f6f9fa}
 .be-analysis .be-analysis-table tbody th{box-shadow:1px 0 #b9cbd3}
 .be-analysis .be-analysis-table thead th{border-bottom:2px solid #b9cbd3}
-.be-analysis .be-analysis-table .be-analysis-number{text-align:right;white-space:nowrap}
-.be-analysis .be-analysis-table :is(.be-analysis-label,.be-analysis-text){text-align:left;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
+.be-analysis .be-analysis-table .be-analysis-number{text-align:center;white-space:nowrap}
+.be-analysis .be-analysis-table :is(.be-analysis-label,.be-analysis-text){text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
 .be-analysis .be-analysis-table .be-analysis-empty{text-align:center;white-space:normal}
 .be-analysis .be-analysis-table thead th{vertical-align:middle}
 .be-analysis-document-header{display:block;width:100%;text-align:left}
