@@ -1,0 +1,5 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),c=require('./helpers/game-context.cjs')();
+vm.runInContext(fs.readFileSync(path.join(__dirname,'fixtures/batting-order-reference.js'),'utf8'),c);
+vm.runInContext(`state=world(0);var styles=['분석형','공격형','안정형','육성형','승부형'],philosophies=['밸런스','빅볼','스몰볼','세이버메트릭스'];var comparisons=0;for(var team=0;team<10;team++)for(var style of styles)for(var philosophy of philosophies){const pool=state.players.filter(p=>p.teamId===team&&p.position!=='P').slice(0,20);const reference=structuredClone(pool),optimized=structuredClone(pool);const a=battingOrderReference(reference,style,philosophy).map(p=>p.id),b=battingOrder(optimized,style,philosophy).map(p=>p.id);if(JSON.stringify(a)!==JSON.stringify(b)||JSON.stringify(reference)!==JSON.stringify(optimized))throw Error('Lineup changed '+team+'/'+style+'/'+philosophy);comparisons++;}`,c);
+assert.equal(vm.runInContext('comparisons',c),200);
+console.log('PASS 200 complete lineups and player initialization match previous algorithm across 10 clubs, five manager styles and four philosophies');

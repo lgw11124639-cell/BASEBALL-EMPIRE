@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "source": "exec-0d5b0d13-9aeb-4371-b58e-4e1050b539d1.png",
+  "sourceSha256": "3c9e08325156299ae46f162de7e115c249f0d06bc58e2e370c560dd53f5b0e04",
+  "output": "assets/broadcast/motion/pitcher-smooth/pitch-deep-v2.webp",
+  "sha256": "37721485f8f6b4a04abd90f3faeac8a70c07c7a93c254f33c73e5806c23015e5",
+  "dimensions": [
+    1536,
+    1024
+  ],
+  "originalSha256": "1ad4b3eaaa91b32aee4fba6c36eb767deab9355a3e8bf916b1f9ad329db43bed",
+  "rubber": [
+    211,
+    881,
+    399,
+    904
+  ],
+  "homePlateCenter": [
+    1208,
+    502
+  ],
+  "notes": "Image generation edit preserving live camera and actor anchors; catcher/umpire equipment, anatomy, field and crowd clarity improved. Original review and all source pose atlases preserved."
+}

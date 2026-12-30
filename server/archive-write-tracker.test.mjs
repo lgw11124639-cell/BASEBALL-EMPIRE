@@ -54,3 +54,19 @@ test('active league governance stays unproxied and is encoded after raw edits',a
  const packed=await codec.pack(state);assert.equal(restoreNativeSave(packed).leagueOffice.governance.cases[0].remaining,1);
  assert.ok(![...codec.reusedFields()].some(key=>key.startsWith('beServerPart_leagueOffice')));
 });
+
+for(const cloneInput of [false,true])for(const mode of ['unchanged','append','edit-and-append','remove'])test('current minor archive tracks actual writes: '+mode+' / cloned='+cloneInput,async()=>{
+ const original=seed();original.minorLeague={2046:{games:Array.from({length:3},(_,i)=>({day:i+1,away:0,home:1,awayRuns:i+2,homeRuns:1,awayBatters:[{id:1,hits:i+1}]})),standings:[{teamId:0,wins:3,losses:0}]}};
+ const expected=structuredClone(original),codec=createNativeSaveCodec(),wire=await codec.pack(original),state=restoreNativeSave(wire,{clone:cloneInput});
+ const part='beServerPart_minorLeague_2046_games_0';assert.ok(wire[part]);codec.track(state,wire);
+ for(const target of [state,expected]){
+  target.day++;
+  if(mode==='append'||mode==='edit-and-append'){target.minorLeague[2046].games.push({day:4,away:0,home:1,awayRuns:5,homeRuns:2,awayBatters:[{id:1,hits:3}]});target.minorLeague[2046].standings[0].wins++;}
+  if(mode==='edit-and-append')target.minorLeague[2046].games[0].awayBatters[0].hits=9;
+  if(mode==='remove')target.minorLeague[2046].games.splice(1,1);
+ }
+ const packed=await codec.pack(state);assert.deepEqual(JSON.parse(JSON.stringify(restoreNativeSave(packed))),expected);
+ if(mode==='unchanged')assert.ok(codec.reusedFields().has(part),'merely reading the current minor season cannot dirty its game archive');
+ if(mode==='append')assert.equal(codec.appendStarts().get(part),cloneInput?undefined:3,'only proven unchanged completed rows permit an append-only wire patch');
+ if(mode==='edit-and-append'||mode==='remove')assert.equal(codec.appendStarts().has(part),false,'historical edits/removals invalidate the append proof');
+});

@@ -1,7 +1,9 @@
 // Consumed native cache entries have one owner. Track archive writes in place;
 // failures discard the entry and reload the authoritative DB, never roll it back.
 const trackedRoots=new Set(['allStarVoting','allStarGames','clubScrimmages','springCamps','history','amateurCareerArchive','gameResults','clubNotices','clubTransactionArchive','trainingReports','highSchoolBaseball','collegeBaseball','independentBaseball','nationalTeamResults','minorLeague','international','careerRecords','draftResults','postseasons','retiredPlayers']);
-const activeYearRoots=new Set(['highSchoolBaseball','collegeBaseball','independentBaseball','minorLeague']);
+// Minor games are immutable completed rows plus appends. Track their real writes
+// so unchanged games can be reused; standings mutations remain fully tracked.
+const activeYearRoots=new Set(['highSchoolBaseball','collegeBaseball','independentBaseball']);
 const plain=v=>v&&typeof v==='object'&&(Array.isArray(v)||Object.prototype.toString.call(v)==='[object Object]');
 export function trackArchiveWrites(state){
  const records=new WeakMap(),proxies=new WeakMap(),dirty=new WeakSet(),baselineObjects=new WeakSet(),untrackedActive=new WeakSet();

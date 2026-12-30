@@ -1,0 +1,4034 @@
+{
+  "beforeCommit": "b3cb6e6",
+  "scope": "Production baseline measured with own synthetic account; before/after comparison uses detached local API and disposable SQLite only",
+  "localApi": {
+    "order": [
+      "after2",
+      "before2",
+      "before3",
+      "after3",
+      "after4",
+      "before4"
+    ],
+    "daysPerRun": 5,
+    "fixtureSha256": "0fddeecb5d02bf161f92ac1a7bf08f0e321d6be49ddb7a52a73f490c2df1beed",
+    "sourceHashes": {
+      "beforeApp": "1589280bcb8683b0d1b58a983a439b2bb7a7b27ccce3fa0b65ecd7d5bc93c64d",
+      "afterApp": "f33819264d0e218265cd1b253c67bc87ac3af2e1880defc0b80fbbf16e425059",
+      "afterArchiveTracker": "04a7b57c1c087cec9fcc98adfd1b7f293f32b3fe87b657de93bc9d98f06de071"
+    },
+    "warmMedianMs": {
+      "before": {
+        "engineMs": 1574.5,
+        "wireMs": 190.5,
+        "serviceMs": 2133.5,
+        "httpMs": 2271.5
+      },
+      "after": {
+        "engineMs": 1368.0,
+        "wireMs": 164.0,
+        "serviceMs": 1824.5,
+        "httpMs": 1946.5
+      }
+    },
+    "runs": {
+      "before": [
+        {
+          "label": "before2",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 2800,
+          "jsonMs": 38.53019899999981,
+          "zipMs": 33.005289000000175,
+          "transferBytes": 280409,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 173,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 56,
+            "engineReused": false,
+            "engineMs": 1894,
+            "packMs": 63,
+            "deltaMs": 82,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 55,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 191,
+            "compressionMs": 80,
+            "memory": {
+              "rssMiB": 206,
+              "heapUsedMiB": 107
+            },
+            "writeMs": 123,
+            "serviceMs": 2637
+          },
+          "enginePhases": {
+            "엔진 준비": 57,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 1,
+            "repairClubRosterState": 18,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 399,
+            "collegeBaseballDay": 540,
+            "independentBaseballDay": 226,
+            "minorLeagueDay": 282,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 21,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1826,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "before2",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 1946,
+          "jsonMs": 25.47608500000024,
+          "zipMs": 18.476636999999755,
+          "transferBytes": 297072,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 24,
+            "engineReused": true,
+            "engineMs": 1448,
+            "packMs": 24,
+            "deltaMs": 61,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 59,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 151,
+            "compressionMs": 51,
+            "memory": {
+              "rssMiB": 329,
+              "heapUsedMiB": 142
+            },
+            "writeMs": 76,
+            "serviceMs": 1843
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 29,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 345,
+            "collegeBaseballDay": 368,
+            "independentBaseballDay": 171,
+            "minorLeagueDay": 216,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 24,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1436,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "before2",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 1990,
+          "jsonMs": 38.315803000000415,
+          "zipMs": 15.796233999999458,
+          "transferBytes": 273577,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 12,
+            "engineReused": true,
+            "engineMs": 1392,
+            "packMs": 37,
+            "deltaMs": 105,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 60,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 177,
+            "compressionMs": 51,
+            "memory": {
+              "rssMiB": 403,
+              "heapUsedMiB": 177
+            },
+            "writeMs": 77,
+            "serviceMs": 1861
+          },
+          "enginePhases": {
+            "엔진 준비": 10,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 241,
+            "collegeBaseballDay": 441,
+            "independentBaseballDay": 156,
+            "minorLeagueDay": 221,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 18,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1377,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before2",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 1834,
+          "jsonMs": 14.814698000000135,
+          "zipMs": 21.339061999999103,
+          "transferBytes": 281163,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1296,
+            "packMs": 33,
+            "deltaMs": 108,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 29,
+            "cacheMs": 58,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 134,
+            "compressionMs": 92,
+            "memory": {
+              "rssMiB": 437,
+              "heapUsedMiB": 68
+            },
+            "writeMs": 115,
+            "serviceMs": 1759
+          },
+          "enginePhases": {
+            "엔진 준비": 30,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 267,
+            "collegeBaseballDay": 321,
+            "independentBaseballDay": 177,
+            "minorLeagueDay": 212,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 19,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1261,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before2",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 1933,
+          "jsonMs": 27.861165000000256,
+          "zipMs": 16.579242000001614,
+          "transferBytes": 291236,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 12,
+            "engineReused": true,
+            "engineMs": 1316,
+            "packMs": 23,
+            "deltaMs": 65,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 35,
+            "cacheMs": 143,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 199,
+            "compressionMs": 60,
+            "memory": {
+              "rssMiB": 458,
+              "heapUsedMiB": 153
+            },
+            "writeMs": 87,
+            "serviceMs": 1846
+          },
+          "enginePhases": {
+            "엔진 준비": 7,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 12,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 265,
+            "collegeBaseballDay": 367,
+            "independentBaseballDay": 193,
+            "minorLeagueDay": 204,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 15,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1304,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before3",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 4256,
+          "jsonMs": 19.170567999999548,
+          "zipMs": 15.272799999999734,
+          "transferBytes": 280357,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 372,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 150,
+            "engineReused": false,
+            "engineMs": 2456,
+            "packMs": 66,
+            "deltaMs": 154,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 162,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 536,
+            "compressionMs": 124,
+            "memory": {
+              "rssMiB": 212,
+              "heapUsedMiB": 60
+            },
+            "writeMs": 170,
+            "serviceMs": 4065
+          },
+          "enginePhases": {
+            "엔진 준비": 68,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 1,
+            "repairClubRosterState": 15,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 514,
+            "collegeBaseballDay": 520,
+            "independentBaseballDay": 221,
+            "minorLeagueDay": 377,
+            "positionTrainingDay": 6,
+            "coachDevelopmentDay": 41,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 5,
+            "simulateLeagueDay": 2361,
+            "nationalTeamPreparationDay": 6,
+            "nationalTeamTournamentDay": 12
+          }
+        },
+        {
+          "label": "before3",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 3338,
+          "jsonMs": 68.09289400000034,
+          "zipMs": 30.599035999999614,
+          "transferBytes": 297100,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 33,
+            "engineReused": true,
+            "engineMs": 2500,
+            "packMs": 44,
+            "deltaMs": 122,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 94,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 193,
+            "compressionMs": 118,
+            "memory": {
+              "rssMiB": 345,
+              "heapUsedMiB": 110
+            },
+            "writeMs": 157,
+            "serviceMs": 3144
+          },
+          "enginePhases": {
+            "엔진 준비": 24,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 11,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 711,
+            "collegeBaseballDay": 805,
+            "independentBaseballDay": 245,
+            "minorLeagueDay": 288,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 19,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 2472,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before3",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 2266,
+          "jsonMs": 52.23376900000039,
+          "zipMs": 20.436271000000488,
+          "transferBytes": 273581,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 17,
+            "engineReused": true,
+            "engineMs": 1607,
+            "packMs": 38,
+            "deltaMs": 126,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 60,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 195,
+            "compressionMs": 57,
+            "memory": {
+              "rssMiB": 415,
+              "heapUsedMiB": 184
+            },
+            "writeMs": 86,
+            "serviceMs": 2129
+          },
+          "enginePhases": {
+            "엔진 준비": 35,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 8,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 304,
+            "collegeBaseballDay": 440,
+            "independentBaseballDay": 212,
+            "minorLeagueDay": 288,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 17,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1568,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before3",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 2572,
+          "jsonMs": 18.34966499999973,
+          "zipMs": 16.66226700000152,
+          "transferBytes": 281174,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1809,
+            "packMs": 55,
+            "deltaMs": 156,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 29,
+            "cacheMs": 73,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 191,
+            "compressionMs": 151,
+            "memory": {
+              "rssMiB": 452,
+              "heapUsedMiB": 68
+            },
+            "writeMs": 183,
+            "serviceMs": 2482
+          },
+          "enginePhases": {
+            "엔진 준비": 37,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 14,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 290,
+            "collegeBaseballDay": 417,
+            "independentBaseballDay": 256,
+            "minorLeagueDay": 265,
+            "positionTrainingDay": 4,
+            "coachDevelopmentDay": 29,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1766,
+            "nationalTeamPreparationDay": 3,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "before3",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 2514,
+          "jsonMs": 23.70774100000017,
+          "zipMs": 22.74540100000013,
+          "transferBytes": 291232,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1942,
+            "packMs": 31,
+            "deltaMs": 83,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 35,
+            "cacheMs": 66,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 190,
+            "compressionMs": 67,
+            "memory": {
+              "rssMiB": 467,
+              "heapUsedMiB": 153
+            },
+            "writeMs": 95,
+            "serviceMs": 2422
+          },
+          "enginePhases": {
+            "엔진 준비": 10,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 13,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 420,
+            "collegeBaseballDay": 499,
+            "independentBaseballDay": 274,
+            "minorLeagueDay": 272,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 25,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1920,
+            "nationalTeamPreparationDay": 8,
+            "nationalTeamTournamentDay": 8
+          }
+        },
+        {
+          "label": "before4",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 2839,
+          "jsonMs": 18.91579499999989,
+          "zipMs": 15.332858000000215,
+          "transferBytes": 280314,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 239,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 44,
+            "engineReused": false,
+            "engineMs": 1829,
+            "packMs": 41,
+            "deltaMs": 109,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 135,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 220,
+            "compressionMs": 62,
+            "memory": {
+              "rssMiB": 215,
+              "heapUsedMiB": 61
+            },
+            "writeMs": 88,
+            "serviceMs": 2703
+          },
+          "enginePhases": {
+            "엔진 준비": 44,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 13,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 405,
+            "collegeBaseballDay": 425,
+            "independentBaseballDay": 193,
+            "minorLeagueDay": 309,
+            "positionTrainingDay": 3,
+            "coachDevelopmentDay": 30,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1775,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "before4",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 2393,
+          "jsonMs": 22.761309999999867,
+          "zipMs": 21.652649999999994,
+          "transferBytes": 297090,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 14,
+            "engineReused": true,
+            "engineMs": 1711,
+            "packMs": 28,
+            "deltaMs": 99,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 56,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 256,
+            "compressionMs": 82,
+            "memory": {
+              "rssMiB": 348,
+              "heapUsedMiB": 111
+            },
+            "writeMs": 116,
+            "serviceMs": 2281
+          },
+          "enginePhases": {
+            "엔진 준비": 10,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 293,
+            "collegeBaseballDay": 462,
+            "independentBaseballDay": 196,
+            "minorLeagueDay": 269,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 30,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1698,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "before4",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 2234,
+          "jsonMs": 27.878609000000324,
+          "zipMs": 13.933857999999418,
+          "transferBytes": 273617,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 11,
+            "engineReused": true,
+            "engineMs": 1504,
+            "packMs": 31,
+            "deltaMs": 226,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 67,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 186,
+            "compressionMs": 71,
+            "memory": {
+              "rssMiB": 420,
+              "heapUsedMiB": 186
+            },
+            "writeMs": 101,
+            "serviceMs": 2126
+          },
+          "enginePhases": {
+            "엔진 준비": 32,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 291,
+            "collegeBaseballDay": 424,
+            "independentBaseballDay": 166,
+            "minorLeagueDay": 248,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 16,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1466,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before4",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 2298,
+          "jsonMs": 21.231662000000142,
+          "zipMs": 18.46074999999837,
+          "transferBytes": 281160,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1573,
+            "packMs": 33,
+            "deltaMs": 97,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 29,
+            "cacheMs": 66,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 172,
+            "compressionMs": 212,
+            "memory": {
+              "rssMiB": 467,
+              "heapUsedMiB": 68
+            },
+            "writeMs": 251,
+            "serviceMs": 2208
+          },
+          "enginePhases": {
+            "엔진 준비": 32,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 320,
+            "collegeBaseballDay": 421,
+            "independentBaseballDay": 188,
+            "minorLeagueDay": 272,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 21,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1537,
+            "nationalTeamPreparationDay": 3,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "before4",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 2277,
+          "jsonMs": 31.110905999999886,
+          "zipMs": 31.987364999999045,
+          "transferBytes": 291300,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 16,
+            "engineReused": true,
+            "engineMs": 1576,
+            "packMs": 34,
+            "deltaMs": 91,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 35,
+            "cacheMs": 84,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 223,
+            "compressionMs": 83,
+            "memory": {
+              "rssMiB": 484,
+              "heapUsedMiB": 153
+            },
+            "writeMs": 115,
+            "serviceMs": 2138
+          },
+          "enginePhases": {
+            "엔진 준비": 11,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 15,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 264,
+            "collegeBaseballDay": 371,
+            "independentBaseballDay": 231,
+            "minorLeagueDay": 274,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 18,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1560,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        }
+      ],
+      "after": [
+        {
+          "label": "after2",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 2872,
+          "jsonMs": 43.205918999999994,
+          "zipMs": 14.258852999999817,
+          "transferBytes": 280448,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 287,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 45,
+            "engineReused": false,
+            "engineMs": 1737,
+            "packMs": 38,
+            "deltaMs": 99,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 57,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 311,
+            "compressionMs": 79,
+            "memory": {
+              "rssMiB": 204,
+              "heapUsedMiB": 61
+            },
+            "writeMs": 105,
+            "serviceMs": 2679
+          },
+          "enginePhases": {
+            "엔진 준비": 70,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 2,
+            "repairClubRosterState": 17,
+            "financeMonth": 1,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 401,
+            "collegeBaseballDay": 433,
+            "independentBaseballDay": 192,
+            "minorLeagueDay": 289,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 20,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1657,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 4
+          }
+        },
+        {
+          "label": "after2",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 2191,
+          "jsonMs": 37.54586400000062,
+          "zipMs": 18.096191999999974,
+          "transferBytes": 297147,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 25,
+            "engineReused": true,
+            "engineMs": 1561,
+            "packMs": 31,
+            "deltaMs": 119,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 68,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 159,
+            "compressionMs": 56,
+            "memory": {
+              "rssMiB": 329,
+              "heapUsedMiB": 131
+            },
+            "writeMs": 86,
+            "serviceMs": 2048
+          },
+          "enginePhases": {
+            "엔진 준비": 29,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 388,
+            "collegeBaseballDay": 411,
+            "independentBaseballDay": 142,
+            "minorLeagueDay": 283,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 16,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1529,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "after2",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 1940,
+          "jsonMs": 46.70802099999946,
+          "zipMs": 13.259753000000273,
+          "transferBytes": 273576,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 23,
+            "engineReused": true,
+            "engineMs": 1348,
+            "packMs": 32,
+            "deltaMs": 108,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 68,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 157,
+            "compressionMs": 57,
+            "memory": {
+              "rssMiB": 424,
+              "heapUsedMiB": 191
+            },
+            "writeMs": 80,
+            "serviceMs": 1817
+          },
+          "enginePhases": {
+            "엔진 준비": 65,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 261,
+            "collegeBaseballDay": 292,
+            "independentBaseballDay": 177,
+            "minorLeagueDay": 237,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 14,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1279,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "after2",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 1797,
+          "jsonMs": 15.794197000001077,
+          "zipMs": 15.081263000000035,
+          "transferBytes": 281173,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 22,
+            "engineReused": true,
+            "engineMs": 1254,
+            "packMs": 33,
+            "deltaMs": 92,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 30,
+            "cacheMs": 60,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 142,
+            "compressionMs": 99,
+            "memory": {
+              "rssMiB": 424,
+              "heapUsedMiB": 67
+            },
+            "writeMs": 123,
+            "serviceMs": 1726
+          },
+          "enginePhases": {
+            "엔진 준비": 44,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 228,
+            "collegeBaseballDay": 282,
+            "independentBaseballDay": 176,
+            "minorLeagueDay": 245,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 18,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1204,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "after2",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 1690,
+          "jsonMs": 17.21454300000005,
+          "zipMs": 15.023734999998851,
+          "transferBytes": 291224,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1247,
+            "packMs": 26,
+            "deltaMs": 53,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 36,
+            "cacheMs": 53,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 151,
+            "compressionMs": 49,
+            "memory": {
+              "rssMiB": 443,
+              "heapUsedMiB": 137
+            },
+            "writeMs": 75,
+            "serviceMs": 1619
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 13,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 240,
+            "collegeBaseballDay": 371,
+            "independentBaseballDay": 160,
+            "minorLeagueDay": 207,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 19,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1234,
+            "nationalTeamPreparationDay": 3,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "after3",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 3073,
+          "jsonMs": 51.78114400000004,
+          "zipMs": 15.272652999999991,
+          "transferBytes": 280401,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 168,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 44,
+            "engineReused": false,
+            "engineMs": 2218,
+            "packMs": 26,
+            "deltaMs": 65,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 68,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 191,
+            "compressionMs": 88,
+            "memory": {
+              "rssMiB": 208,
+              "heapUsedMiB": 109
+            },
+            "writeMs": 133,
+            "serviceMs": 2913
+          },
+          "enginePhases": {
+            "엔진 준비": 100,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 1,
+            "repairClubRosterState": 21,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 572,
+            "collegeBaseballDay": 548,
+            "independentBaseballDay": 195,
+            "minorLeagueDay": 317,
+            "positionTrainingDay": 3,
+            "coachDevelopmentDay": 25,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 2105,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "after3",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 1953,
+          "jsonMs": 21.095123000000058,
+          "zipMs": 23.49350299999969,
+          "transferBytes": 297077,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 16,
+            "engineReused": true,
+            "engineMs": 1388,
+            "packMs": 31,
+            "deltaMs": 73,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 62,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 174,
+            "compressionMs": 58,
+            "memory": {
+              "rssMiB": 329,
+              "heapUsedMiB": 123
+            },
+            "writeMs": 88,
+            "serviceMs": 1832
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 11,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 257,
+            "collegeBaseballDay": 406,
+            "independentBaseballDay": 156,
+            "minorLeagueDay": 261,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 18,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1376,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "after3",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 2362,
+          "jsonMs": 59.709969999999885,
+          "zipMs": 15.352974000000359,
+          "transferBytes": 273580,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 18,
+            "engineReused": true,
+            "engineMs": 1670,
+            "packMs": 34,
+            "deltaMs": 134,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 66,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 197,
+            "compressionMs": 76,
+            "memory": {
+              "rssMiB": 420,
+              "heapUsedMiB": 184
+            },
+            "writeMs": 104,
+            "serviceMs": 2223
+          },
+          "enginePhases": {
+            "엔진 준비": 12,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 298,
+            "collegeBaseballDay": 376,
+            "independentBaseballDay": 186,
+            "minorLeagueDay": 340,
+            "positionTrainingDay": 4,
+            "coachDevelopmentDay": 25,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1654,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "after3",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 2040,
+          "jsonMs": 20.450643000000127,
+          "zipMs": 15.889696000000185,
+          "transferBytes": 281181,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 22,
+            "engineReused": true,
+            "engineMs": 1450,
+            "packMs": 34,
+            "deltaMs": 98,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 30,
+            "cacheMs": 63,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 156,
+            "compressionMs": 113,
+            "memory": {
+              "rssMiB": 455,
+              "heapUsedMiB": 67
+            },
+            "writeMs": 136,
+            "serviceMs": 1961
+          },
+          "enginePhases": {
+            "엔진 준비": 35,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 319,
+            "collegeBaseballDay": 393,
+            "independentBaseballDay": 220,
+            "minorLeagueDay": 215,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 16,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1404,
+            "nationalTeamPreparationDay": 5,
+            "nationalTeamTournamentDay": 5
+          }
+        },
+        {
+          "label": "after3",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 1888,
+          "jsonMs": 18.724952000000485,
+          "zipMs": 17.091024999999718,
+          "transferBytes": 291281,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 17,
+            "engineReused": true,
+            "engineMs": 1334,
+            "packMs": 31,
+            "deltaMs": 66,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 36,
+            "cacheMs": 59,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 190,
+            "compressionMs": 65,
+            "memory": {
+              "rssMiB": 471,
+              "heapUsedMiB": 136
+            },
+            "writeMs": 88,
+            "serviceMs": 1785
+          },
+          "enginePhases": {
+            "엔진 준비": 9,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 17,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 247,
+            "collegeBaseballDay": 400,
+            "independentBaseballDay": 195,
+            "minorLeagueDay": 199,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 15,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1320,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "after4",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 2242,
+          "jsonMs": 17.035803000000215,
+          "zipMs": 14.697794999999587,
+          "transferBytes": 280360,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 160,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 30,
+            "engineReused": false,
+            "engineMs": 1473,
+            "packMs": 25,
+            "deltaMs": 57,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 109,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 178,
+            "compressionMs": 59,
+            "memory": {
+              "rssMiB": 205,
+              "heapUsedMiB": 60
+            },
+            "writeMs": 87,
+            "serviceMs": 2121
+          },
+          "enginePhases": {
+            "엔진 준비": 49,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 1,
+            "repairClubRosterState": 13,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 350,
+            "collegeBaseballDay": 338,
+            "independentBaseballDay": 153,
+            "minorLeagueDay": 243,
+            "positionTrainingDay": 3,
+            "coachDevelopmentDay": 27,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1416,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "after4",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 1718,
+          "jsonMs": 18.831110999999964,
+          "zipMs": 23.548534000000018,
+          "transferBytes": 297094,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1238,
+            "packMs": 20,
+            "deltaMs": 61,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 56,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 148,
+            "compressionMs": 56,
+            "memory": {
+              "rssMiB": 335,
+              "heapUsedMiB": 132
+            },
+            "writeMs": 85,
+            "serviceMs": 1624
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 256,
+            "collegeBaseballDay": 344,
+            "independentBaseballDay": 135,
+            "minorLeagueDay": 198,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 15,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1225,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "after4",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 2766,
+          "jsonMs": 29.17631100000017,
+          "zipMs": 25.679731000000174,
+          "transferBytes": 273591,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 13,
+            "engineReused": true,
+            "engineMs": 1777,
+            "packMs": 61,
+            "deltaMs": 212,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 116,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 279,
+            "compressionMs": 126,
+            "memory": {
+              "rssMiB": 409,
+              "heapUsedMiB": 192
+            },
+            "writeMs": 169,
+            "serviceMs": 2628
+          },
+          "enginePhases": {
+            "엔진 준비": 14,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 313,
+            "collegeBaseballDay": 390,
+            "independentBaseballDay": 179,
+            "minorLeagueDay": 408,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 26,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1757,
+            "nationalTeamPreparationDay": 3,
+            "nationalTeamTournamentDay": 3
+          }
+        },
+        {
+          "label": "after4",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 3067,
+          "jsonMs": 16.407069000000774,
+          "zipMs": 14.420857999999498,
+          "transferBytes": 281178,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 27,
+            "engineReused": true,
+            "engineMs": 2253,
+            "packMs": 56,
+            "deltaMs": 151,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 30,
+            "cacheMs": 70,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 249,
+            "compressionMs": 160,
+            "memory": {
+              "rssMiB": 434,
+              "heapUsedMiB": 67
+            },
+            "writeMs": 182,
+            "serviceMs": 2989
+          },
+          "enginePhases": {
+            "엔진 준비": 12,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 20,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 424,
+            "collegeBaseballDay": 708,
+            "independentBaseballDay": 308,
+            "minorLeagueDay": 309,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 20,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 2233,
+            "nationalTeamPreparationDay": 4,
+            "nationalTeamTournamentDay": 4
+          }
+        },
+        {
+          "label": "after4",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 1825,
+          "jsonMs": 17.697533999998996,
+          "zipMs": 13.68560400000024,
+          "transferBytes": 291262,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 19,
+            "engineReused": true,
+            "engineMs": 1338,
+            "packMs": 32,
+            "deltaMs": 58,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 36,
+            "cacheMs": 54,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 169,
+            "compressionMs": 50,
+            "memory": {
+              "rssMiB": 451,
+              "heapUsedMiB": 136
+            },
+            "writeMs": 83,
+            "serviceMs": 1753
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 11,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 258,
+            "collegeBaseballDay": 375,
+            "independentBaseballDay": 171,
+            "minorLeagueDay": 198,
+            "positionTrainingDay": 3,
+            "coachDevelopmentDay": 31,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1326,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        }
+      ]
+    },
+    "excludedRunsReason": "Pair1 overlapped baseline worktree preparation and is excluded from improvement statistics",
+    "excludedRuns": {
+      "before": [
+        {
+          "label": "before1",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 4484,
+          "jsonMs": 95.27540399999998,
+          "zipMs": 29.018185000000813,
+          "transferBytes": 280436,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 364,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 47,
+            "engineReused": false,
+            "engineMs": 2648,
+            "packMs": 106,
+            "deltaMs": 233,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 105,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 391,
+            "compressionMs": 116,
+            "memory": {
+              "rssMiB": 205,
+              "heapUsedMiB": 106
+            },
+            "writeMs": 153,
+            "serviceMs": 4048
+          },
+          "enginePhases": {
+            "엔진 준비": 90,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 1,
+            "repairClubRosterState": 17,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 452,
+            "collegeBaseballDay": 549,
+            "independentBaseballDay": 350,
+            "minorLeagueDay": 398,
+            "positionTrainingDay": 3,
+            "coachDevelopmentDay": 20,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 1,
+            "simulateLeagueDay": 2462,
+            "nationalTeamPreparationDay": 11,
+            "nationalTeamTournamentDay": 87
+          }
+        },
+        {
+          "label": "before1",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 4239,
+          "jsonMs": 59.579422000000704,
+          "zipMs": 16.06803199999922,
+          "transferBytes": 297069,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 35,
+            "engineReused": true,
+            "engineMs": 3450,
+            "packMs": 70,
+            "deltaMs": 138,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 117,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 189,
+            "compressionMs": 56,
+            "memory": {
+              "rssMiB": 323,
+              "heapUsedMiB": 141
+            },
+            "writeMs": 81,
+            "serviceMs": 4079
+          },
+          "enginePhases": {
+            "엔진 준비": 21,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 20,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 962,
+            "collegeBaseballDay": 693,
+            "independentBaseballDay": 395,
+            "minorLeagueDay": 636,
+            "positionTrainingDay": 7,
+            "coachDevelopmentDay": 53,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 3422,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "before1",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 2384,
+          "jsonMs": 43.0449809999991,
+          "zipMs": 25.93934799999988,
+          "transferBytes": 273579,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1691,
+            "packMs": 42,
+            "deltaMs": 122,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 67,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 194,
+            "compressionMs": 64,
+            "memory": {
+              "rssMiB": 426,
+              "heapUsedMiB": 177
+            },
+            "writeMs": 88,
+            "serviceMs": 2220
+          },
+          "enginePhases": {
+            "엔진 준비": 10,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 257,
+            "collegeBaseballDay": 381,
+            "independentBaseballDay": 240,
+            "minorLeagueDay": 283,
+            "positionTrainingDay": 4,
+            "coachDevelopmentDay": 25,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1677,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "before1",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 2722,
+          "jsonMs": 19.497441000001345,
+          "zipMs": 17.264847999998892,
+          "transferBytes": 281190,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 22,
+            "engineReused": true,
+            "engineMs": 1984,
+            "packMs": 39,
+            "deltaMs": 142,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 29,
+            "cacheMs": 73,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 186,
+            "compressionMs": 139,
+            "memory": {
+              "rssMiB": 461,
+              "heapUsedMiB": 68
+            },
+            "writeMs": 169,
+            "serviceMs": 2615
+          },
+          "enginePhases": {
+            "엔진 준비": 38,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 13,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 361,
+            "collegeBaseballDay": 570,
+            "independentBaseballDay": 256,
+            "minorLeagueDay": 394,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 18,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1939,
+            "nationalTeamPreparationDay": 5,
+            "nationalTeamTournamentDay": 5
+          }
+        },
+        {
+          "label": "before1",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 2624,
+          "jsonMs": 23.01350000000093,
+          "zipMs": 19.107168999998976,
+          "transferBytes": 291227,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 30,
+            "engineReused": true,
+            "engineMs": 2016,
+            "packMs": 34,
+            "deltaMs": 76,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 35,
+            "cacheMs": 71,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 214,
+            "compressionMs": 62,
+            "memory": {
+              "rssMiB": 480,
+              "heapUsedMiB": 151
+            },
+            "writeMs": 89,
+            "serviceMs": 2530
+          },
+          "enginePhases": {
+            "엔진 준비": 9,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 14,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 548,
+            "collegeBaseballDay": 527,
+            "independentBaseballDay": 246,
+            "minorLeagueDay": 254,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 30,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1996,
+            "nationalTeamPreparationDay": 5,
+            "nationalTeamTournamentDay": 5
+          }
+        }
+      ],
+      "after": [
+        {
+          "label": "after1",
+          "day": 1,
+          "productionWrites": false,
+          "httpMs": 2186,
+          "jsonMs": 20.180345999999645,
+          "zipMs": 15.018489999999929,
+          "transferBytes": 280425,
+          "digest": "3a8581d0e5d0111c24984e8c24a05478f8af5d4683525806fe504637d40ff803",
+          "from": {
+            "year": 2027,
+            "day": 103,
+            "date": "2027-04-13"
+          },
+          "to": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "timing": {
+            "loadMs": 158,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": false,
+            "restoreMs": 38,
+            "engineReused": false,
+            "engineMs": 1459,
+            "packMs": 27,
+            "deltaMs": 55,
+            "storageFormat": "server-json-v1",
+            "changedFields": 93,
+            "removedFields": 0,
+            "totalFields": 129,
+            "reusedArchiveFields": 16,
+            "cacheMs": 69,
+            "responseDelta": {
+              "fullBytes": 5692813,
+              "compactBytes": 1920099,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 426981
+                },
+                {
+                  "field": "beServerPart_gameResults_13",
+                  "bytes": 175165
+                },
+                {
+                  "field": "beServerPart_gameResults_10",
+                  "bytes": 162461
+                },
+                {
+                  "field": "beServerPart_gameResults_12",
+                  "bytes": 156002
+                }
+              ]
+            },
+            "wireMs": 187,
+            "compressionMs": 55,
+            "memory": {
+              "rssMiB": 205,
+              "heapUsedMiB": 60
+            },
+            "writeMs": 81,
+            "serviceMs": 2075
+          },
+          "enginePhases": {
+            "엔진 준비": 41,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 1,
+            "repairClubRosterState": 11,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 1,
+            "highSchoolBaseballDay": 319,
+            "collegeBaseballDay": 318,
+            "independentBaseballDay": 160,
+            "minorLeagueDay": 241,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 37,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1408,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 4
+          }
+        },
+        {
+          "label": "after1",
+          "day": 2,
+          "productionWrites": false,
+          "httpMs": 1834,
+          "jsonMs": 29.11374799999976,
+          "zipMs": 18.83480499999996,
+          "transferBytes": 297079,
+          "digest": "a1c2b72ba0ea4dff801e765af69cd288e08d4fe83b2e3e5f349863da85e67a85",
+          "from": {
+            "year": 2027,
+            "day": 104,
+            "date": "2027-04-14"
+          },
+          "to": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 15,
+            "engineReused": true,
+            "engineMs": 1277,
+            "packMs": 21,
+            "deltaMs": 78,
+            "storageFormat": "server-json-v1",
+            "changedFields": 94,
+            "removedFields": 0,
+            "totalFields": 134,
+            "reusedArchiveFields": 20,
+            "cacheMs": 73,
+            "responseDelta": {
+              "fullBytes": 5927564,
+              "compactBytes": 2024744,
+              "patchFields": 68,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 469600
+                },
+                {
+                  "field": "beServerPart_gameResults_18",
+                  "bytes": 190409
+                },
+                {
+                  "field": "beServerPart_gameResults_17",
+                  "bytes": 190175
+                },
+                {
+                  "field": "beServerPart_gameResults_16",
+                  "bytes": 184374
+                }
+              ]
+            },
+            "wireMs": 157,
+            "compressionMs": 81,
+            "memory": {
+              "rssMiB": 327,
+              "heapUsedMiB": 130
+            },
+            "writeMs": 109,
+            "serviceMs": 1730
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 239,
+            "collegeBaseballDay": 378,
+            "independentBaseballDay": 134,
+            "minorLeagueDay": 221,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 16,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1262,
+            "nationalTeamPreparationDay": 1,
+            "nationalTeamTournamentDay": 1
+          }
+        },
+        {
+          "label": "after1",
+          "day": 3,
+          "productionWrites": false,
+          "httpMs": 1728,
+          "jsonMs": 42.09118100000069,
+          "zipMs": 16.782030999999733,
+          "transferBytes": 273587,
+          "digest": "7cceeb729eb28f3ddb88934d95dbd0223b3eda36a8a9748e4d5cc544480c706a",
+          "from": {
+            "year": 2027,
+            "day": 105,
+            "date": "2027-04-15"
+          },
+          "to": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 11,
+            "engineReused": true,
+            "engineMs": 1158,
+            "packMs": 29,
+            "deltaMs": 90,
+            "storageFormat": "server-json-v1",
+            "changedFields": 97,
+            "removedFields": 0,
+            "totalFields": 141,
+            "reusedArchiveFields": 25,
+            "cacheMs": 59,
+            "responseDelta": {
+              "fullBytes": 5914679,
+              "compactBytes": 1835100,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_minorLeague_2027_games_0",
+                  "bytes": 501470
+                },
+                {
+                  "field": "beServerPart_gameResults_22",
+                  "bytes": 163265
+                },
+                {
+                  "field": "beServerPart_gameResults_20",
+                  "bytes": 156735
+                },
+                {
+                  "field": "beServerPart_gameResults_21",
+                  "bytes": 141512
+                }
+              ]
+            },
+            "wireMs": 164,
+            "compressionMs": 66,
+            "memory": {
+              "rssMiB": 432,
+              "heapUsedMiB": 191
+            },
+            "writeMs": 94,
+            "serviceMs": 1605
+          },
+          "enginePhases": {
+            "엔진 준비": 9,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 9,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 212,
+            "collegeBaseballDay": 293,
+            "independentBaseballDay": 173,
+            "minorLeagueDay": 201,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 16,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1144,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "after1",
+          "day": 4,
+          "productionWrites": false,
+          "httpMs": 1817,
+          "jsonMs": 15.945213000000876,
+          "zipMs": 14.565384999999878,
+          "transferBytes": 281187,
+          "digest": "49d9fa04472572c3f1f04b2c3d0abad1a6511f7b3074df7b93465c53a307c868",
+          "from": {
+            "year": 2027,
+            "day": 106,
+            "date": "2027-04-16"
+          },
+          "to": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 19,
+            "engineReused": true,
+            "engineMs": 1255,
+            "packMs": 31,
+            "deltaMs": 118,
+            "storageFormat": "server-json-v1",
+            "changedFields": 96,
+            "removedFields": 0,
+            "totalFields": 147,
+            "reusedArchiveFields": 30,
+            "cacheMs": 63,
+            "responseDelta": {
+              "fullBytes": 5427518,
+              "compactBytes": 1881034,
+              "patchFields": 67,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_27",
+                  "bytes": 158772
+                },
+                {
+                  "field": "beServerPart_gameResults_29",
+                  "bytes": 153510
+                },
+                {
+                  "field": "beServerPart_gameResults_26",
+                  "bytes": 150859
+                },
+                {
+                  "field": "beServerPart_gameResults_25",
+                  "bytes": 136992
+                }
+              ]
+            },
+            "wireMs": 143,
+            "compressionMs": 100,
+            "memory": {
+              "rssMiB": 437,
+              "heapUsedMiB": 67
+            },
+            "writeMs": 120,
+            "serviceMs": 1751
+          },
+          "enginePhases": {
+            "엔진 준비": 30,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 10,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 258,
+            "collegeBaseballDay": 285,
+            "independentBaseballDay": 168,
+            "minorLeagueDay": 218,
+            "positionTrainingDay": 1,
+            "coachDevelopmentDay": 15,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1221,
+            "nationalTeamPreparationDay": 2,
+            "nationalTeamTournamentDay": 2
+          }
+        },
+        {
+          "label": "after1",
+          "day": 5,
+          "productionWrites": false,
+          "httpMs": 2466,
+          "jsonMs": 34.12153699999908,
+          "zipMs": 16.68647499999861,
+          "transferBytes": 291326,
+          "digest": "6d28897cd19726062b7f0628336374eefb2a0cf3cfc3b1d4c62b553c4bf275d7",
+          "from": {
+            "year": 2027,
+            "day": 107,
+            "date": "2027-04-17"
+          },
+          "to": {
+            "year": 2027,
+            "day": 108,
+            "date": "2027-04-18"
+          },
+          "timing": {
+            "loadMs": 0,
+            "nativeMigration": false,
+            "inputFormat": "server-json-v1",
+            "cacheHit": true,
+            "cacheMode": "native-owned-archives",
+            "restoreMs": 14,
+            "engineReused": true,
+            "engineMs": 1603,
+            "packMs": 53,
+            "deltaMs": 100,
+            "storageFormat": "server-json-v1",
+            "changedFields": 95,
+            "removedFields": 0,
+            "totalFields": 152,
+            "reusedArchiveFields": 36,
+            "cacheMs": 73,
+            "responseDelta": {
+              "fullBytes": 5602401,
+              "compactBytes": 1944521,
+              "patchFields": 69,
+              "largest": [
+                {
+                  "field": "beServerPart_gameResults_33",
+                  "bytes": 177280
+                },
+                {
+                  "field": "beServerPart_gameResults_31",
+                  "bytes": 167623
+                },
+                {
+                  "field": "beServerPart_gameResults_30",
+                  "bytes": 158272
+                },
+                {
+                  "field": "beServerPart_gameResults_34",
+                  "bytes": 153738
+                }
+              ]
+            },
+            "wireMs": 320,
+            "compressionMs": 169,
+            "memory": {
+              "rssMiB": 465,
+              "heapUsedMiB": 138
+            },
+            "writeMs": 199,
+            "serviceMs": 2362
+          },
+          "enginePhases": {
+            "엔진 준비": 8,
+            "allStarVotingDay": 0,
+            "seasonExhibitionDay": 0,
+            "repairClubRosterState": 15,
+            "financeMonth": 0,
+            "retireUnsignedReleasedPlayers": 0,
+            "highSchoolBaseballDay": 322,
+            "collegeBaseballDay": 349,
+            "independentBaseballDay": 197,
+            "minorLeagueDay": 215,
+            "positionTrainingDay": 2,
+            "coachDevelopmentDay": 16,
+            "reviewUnsignedFaMarket": 0,
+            "finalizeAwards": 0,
+            "simulateLeagueDay": 1587,
+            "nationalTeamPreparationDay": 4,
+            "nationalTeamTournamentDay": 4
+          }
+        }
+      ]
+    },
+    "unchangedDigestsAcrossAll30IncludedDays": true
+  },
+  "liveBefore": {
+    "ownSyntheticAccount": true,
+    "existingUserSaveAccessed": false,
+    "warmMedianMs": {
+      "engineMs": 2510.5,
+      "wireMs": 200.0,
+      "serviceMs": 3126.0
+    },
+    "samples": [
+      {
+        "stage": "live-api-day-benchmark",
+        "sample": 1,
+        "ownSyntheticSave": true,
+        "existingUserSaveAccessed": false,
+        "from": {
+          "year": 2027,
+          "day": 103,
+          "date": "2027-04-13"
+        },
+        "to": {
+          "year": 2027,
+          "day": 104,
+          "date": "2027-04-14"
+        },
+        "timing": {
+          "loadMs": 96,
+          "nativeMigration": true,
+          "inputFormat": "legacy-gzip",
+          "cacheHit": false,
+          "restoreMs": 145,
+          "engineReused": false,
+          "engineMs": 2013,
+          "packMs": 4,
+          "deltaMs": 76,
+          "storageFormat": "server-json-v1",
+          "changedFields": 116,
+          "removedFields": 341,
+          "totalFields": 129,
+          "reusedArchiveFields": 0,
+          "cacheMs": 76,
+          "responseDelta": {
+            "fullBytes": 7289335,
+            "compactBytes": 7289335,
+            "patchFields": 0,
+            "largest": [
+              {
+                "field": "beServerPart_minorLeague_2027_games_0",
+                "bytes": 426981
+              },
+              {
+                "field": "beServerPart_gameResults_13",
+                "bytes": 175165
+              },
+              {
+                "field": "beServerPart_gameResults_10",
+                "bytes": 162461
+              },
+              {
+                "field": "beServerPart_gameResults_2",
+                "bytes": 158223
+              }
+            ]
+          },
+          "wireMs": 7,
+          "compressionMs": 133,
+          "memory": {
+            "rssMiB": 615,
+            "heapUsedMiB": 56
+          },
+          "writeMs": 172,
+          "serviceMs": 2590
+        },
+        "http": {
+          "responseMs": 3832,
+          "headersMs": 3156,
+          "serverTiming": "be-json;dur=47.59, be-gzip;dur=45.82",
+          "transferBytes": "999795",
+          "jsonBytes": "7310025"
+        }
+      },
+      {
+        "stage": "live-api-day-benchmark",
+        "sample": 2,
+        "ownSyntheticSave": true,
+        "existingUserSaveAccessed": false,
+        "from": {
+          "year": 2027,
+          "day": 104,
+          "date": "2027-04-14"
+        },
+        "to": {
+          "year": 2027,
+          "day": 105,
+          "date": "2027-04-15"
+        },
+        "timing": {
+          "loadMs": 0,
+          "nativeMigration": false,
+          "inputFormat": "server-json-v1",
+          "cacheHit": true,
+          "cacheMode": "native-owned-archives",
+          "restoreMs": 20,
+          "engineReused": true,
+          "engineMs": 2432,
+          "packMs": 59,
+          "deltaMs": 63,
+          "storageFormat": "server-json-v1",
+          "changedFields": 92,
+          "removedFields": 0,
+          "totalFields": 134,
+          "reusedArchiveFields": 21,
+          "cacheMs": 133,
+          "responseDelta": {
+            "fullBytes": 5861351,
+            "compactBytes": 2023420,
+            "patchFields": 67,
+            "largest": [
+              {
+                "field": "beServerPart_minorLeague_2027_games_0",
+                "bytes": 469600
+              },
+              {
+                "field": "beServerPart_gameResults_18",
+                "bytes": 190409
+              },
+              {
+                "field": "beServerPart_gameResults_17",
+                "bytes": 190175
+              },
+              {
+                "field": "beServerPart_gameResults_16",
+                "bytes": 184374
+              }
+            ]
+          },
+          "wireMs": 220,
+          "compressionMs": 66,
+          "memory": {
+            "rssMiB": 615,
+            "heapUsedMiB": 67
+          },
+          "writeMs": 96,
+          "serviceMs": 3024
+        },
+        "http": {
+          "responseMs": 3920,
+          "headersMs": 3518,
+          "serverTiming": "be-json;dur=16.81, be-gzip;dur=13.32",
+          "transferBytes": "295744",
+          "jsonBytes": "2028645"
+        }
+      },
+      {
+        "stage": "live-api-day-benchmark",
+        "sample": 3,
+        "ownSyntheticSave": true,
+        "existingUserSaveAccessed": false,
+        "from": {
+          "year": 2027,
+          "day": 105,
+          "date": "2027-04-15"
+        },
+        "to": {
+          "year": 2027,
+          "day": 106,
+          "date": "2027-04-16"
+        },
+        "timing": {
+          "loadMs": 0,
+          "nativeMigration": false,
+          "inputFormat": "server-json-v1",
+          "cacheHit": true,
+          "cacheMode": "native-owned-archives",
+          "restoreMs": 17,
+          "engineReused": true,
+          "engineMs": 2589,
+          "packMs": 49,
+          "deltaMs": 116,
+          "storageFormat": "server-json-v1",
+          "changedFields": 95,
+          "removedFields": 0,
+          "totalFields": 141,
+          "reusedArchiveFields": 26,
+          "cacheMs": 284,
+          "responseDelta": {
+            "fullBytes": 5847575,
+            "compactBytes": 1833620,
+            "patchFields": 68,
+            "largest": [
+              {
+                "field": "beServerPart_minorLeague_2027_games_0",
+                "bytes": 501470
+              },
+              {
+                "field": "beServerPart_gameResults_22",
+                "bytes": 163265
+              },
+              {
+                "field": "beServerPart_gameResults_20",
+                "bytes": 156735
+              },
+              {
+                "field": "beServerPart_gameResults_21",
+                "bytes": 141512
+              }
+            ]
+          },
+          "wireMs": 344,
+          "compressionMs": 119,
+          "memory": {
+            "rssMiB": 616,
+            "heapUsedMiB": 69
+          },
+          "writeMs": 226,
+          "serviceMs": 3626
+        },
+        "http": {
+          "responseMs": 4569,
+          "headersMs": 4166,
+          "serverTiming": "be-json;dur=33.88, be-gzip;dur=27.88",
+          "transferBytes": "271242",
+          "jsonBytes": "1838959"
+        }
+      },
+      {
+        "stage": "live-api-day-benchmark",
+        "sample": 4,
+        "ownSyntheticSave": true,
+        "existingUserSaveAccessed": false,
+        "from": {
+          "year": 2027,
+          "day": 106,
+          "date": "2027-04-16"
+        },
+        "to": {
+          "year": 2027,
+          "day": 107,
+          "date": "2027-04-17"
+        },
+        "timing": {
+          "loadMs": 0,
+          "nativeMigration": false,
+          "inputFormat": "server-json-v1",
+          "cacheHit": true,
+          "cacheMode": "native-owned-archives",
+          "restoreMs": 45,
+          "engineReused": true,
+          "engineMs": 2697,
+          "packMs": 37,
+          "deltaMs": 63,
+          "storageFormat": "server-json-v1",
+          "changedFields": 96,
+          "removedFields": 0,
+          "totalFields": 147,
+          "reusedArchiveFields": 29,
+          "cacheMs": 135,
+          "responseDelta": {
+            "fullBytes": 5426259,
+            "compactBytes": 1880926,
+            "patchFields": 67,
+            "largest": [
+              {
+                "field": "beServerPart_gameResults_27",
+                "bytes": 158772
+              },
+              {
+                "field": "beServerPart_gameResults_29",
+                "bytes": 153510
+              },
+              {
+                "field": "beServerPart_gameResults_26",
+                "bytes": 150859
+              },
+              {
+                "field": "beServerPart_gameResults_25",
+                "bytes": 136992
+              }
+            ]
+          },
+          "wireMs": 173,
+          "compressionMs": 45,
+          "memory": {
+            "rssMiB": 624,
+            "heapUsedMiB": 68
+          },
+          "writeMs": 77,
+          "serviceMs": 3228
+        },
+        "http": {
+          "responseMs": 4126,
+          "headersMs": 3733,
+          "serverTiming": "be-json;dur=16.08, be-gzip;dur=12.38",
+          "transferBytes": "280100",
+          "jsonBytes": "1886309"
+        }
+      },
+      {
+        "stage": "live-api-day-benchmark",
+        "sample": 5,
+        "ownSyntheticSave": true,
+        "existingUserSaveAccessed": false,
+        "from": {
+          "year": 2027,
+          "day": 107,
+          "date": "2027-04-17"
+        },
+        "to": {
+          "year": 2027,
+          "day": 108,
+          "date": "2027-04-18"
+        },
+        "timing": {
+          "loadMs": 0,
+          "nativeMigration": false,
+          "inputFormat": "server-json-v1",
+          "cacheHit": true,
+          "cacheMode": "native-owned-archives",
+          "restoreMs": 16,
+          "engineReused": true,
+          "engineMs": 2366,
+          "packMs": 27,
+          "deltaMs": 94,
+          "storageFormat": "server-json-v1",
+          "changedFields": 95,
+          "removedFields": 0,
+          "totalFields": 152,
+          "reusedArchiveFields": 35,
+          "cacheMs": 114,
+          "responseDelta": {
+            "fullBytes": 5600616,
+            "compactBytes": 1944369,
+            "patchFields": 69,
+            "largest": [
+              {
+                "field": "beServerPart_gameResults_33",
+                "bytes": 177280
+              },
+              {
+                "field": "beServerPart_gameResults_31",
+                "bytes": 167623
+              },
+              {
+                "field": "beServerPart_gameResults_30",
+                "bytes": 158272
+              },
+              {
+                "field": "beServerPart_gameResults_34",
+                "bytes": 153738
+              }
+            ]
+          },
+          "wireMs": 180,
+          "compressionMs": 57,
+          "memory": {
+            "rssMiB": 625,
+            "heapUsedMiB": 74
+          },
+          "writeMs": 92,
+          "serviceMs": 2890
+        },
+        "http": {
+          "responseMs": 3902,
+          "headersMs": 3512,
+          "serverTiming": "be-json;dur=15.84, be-gzip;dur=12.75",
+          "transferBytes": "290115",
+          "jsonBytes": "1949697"
+        }
+      }
+    ],
+    "additionalPhaseSample": {
+      "ownSyntheticSave": true,
+      "existingUserSaveAccessed": false,
+      "day": {
+        "from": {
+          "year": 2027,
+          "day": 108,
+          "date": "2027-04-18"
+        },
+        "to": {
+          "year": 2027,
+          "day": 109,
+          "date": "2027-04-19"
+        },
+        "enginePhases": {
+          "엔진 준비": 8,
+          "allStarVotingDay": 0,
+          "seasonExhibitionDay": 0,
+          "repairClubRosterState": 13,
+          "financeMonth": 0,
+          "retireUnsignedReleasedPlayers": 0,
+          "highSchoolBaseballDay": 349,
+          "collegeBaseballDay": 601,
+          "independentBaseballDay": 329,
+          "minorLeagueDay": 432,
+          "positionTrainingDay": 4,
+          "coachDevelopmentDay": 32,
+          "reviewUnsignedFaMarket": 0,
+          "finalizeAwards": 0,
+          "simulateLeagueDay": 2270,
+          "nationalTeamPreparationDay": 2,
+          "nationalTeamTournamentDay": 2
+        },
+        "timing": {
+          "loadMs": 0,
+          "nativeMigration": false,
+          "inputFormat": "server-json-v1",
+          "cacheHit": true,
+          "cacheMode": "native-owned-archives",
+          "restoreMs": 27,
+          "engineReused": true,
+          "engineMs": 2282,
+          "packMs": 28,
+          "deltaMs": 69,
+          "storageFormat": "server-json-v1",
+          "changedFields": 95,
+          "removedFields": 0,
+          "totalFields": 157,
+          "reusedArchiveFields": 39,
+          "cacheMs": 86,
+          "responseDelta": {
+            "fullBytes": 5523443,
+            "compactBytes": 1851277,
+            "patchFields": 68,
+            "largest": [
+              {
+                "field": "beServerPart_gameResults_36",
+                "bytes": 154037
+              },
+              {
+                "field": "beServerPart_gameResults_37",
+                "bytes": 138261
+              },
+              {
+                "field": "beServerPart_gameResults_38",
+                "bytes": 137613
+              },
+              {
+                "field": "beServerPart_players_0",
+                "bytes": 132758
+              }
+            ]
+          },
+          "wireMs": 236,
+          "compressionMs": 61,
+          "memory": {
+            "rssMiB": 626,
+            "heapUsedMiB": 75
+          },
+          "writeMs": 89,
+          "serviceMs": 2817
+        }
+      },
+      "http": {
+        "responseMs": 3975,
+        "headersMs": 3421,
+        "serverTiming": "be-json;dur=16.54, be-gzip;dur=12.09",
+        "transferBytes": "277763",
+        "jsonBytes": "1856606"
+      }
+    }
+  },
+  "graphics": {
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "oldBytes": 501654,
+    "newBytes": 412640,
+    "heightCases": 24,
+    "skinAlphaUnchanged": true,
+    "batterStrikeZone210over160": 1.3125,
+    "sourceAlphaRepairPending": true
+  }
+}
