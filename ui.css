@@ -20954,3 +20954,22 @@ main.game-shell .record-room { padding: 26px !important; }
 .be-analysis-actions article{padding:16px;border-radius:12px;background:#f0f6f5;border:1px solid #d8e7e3}
 .be-analysis-actions h3{margin:0 0 8px;color:#285e56}
 .be-analysis-actions small{display:block;margin-top:10px;color:#637482}
+
+.be-batting-comparison.card{margin:12px 0;padding:20px}
+.be-batting-comparison>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.be-batting-comparison h4{margin:0;color:#17375a}
+.be-batting-comparison>header>span{font-size:12px;color:#376d66;background:#edf6f3;padding:5px 9px;border-radius:7px}
+.be-batting-comparison-intro{font-size:12px;color:#647687;margin:10px 0 20px}
+.be-batting-comparison-metric+.be-batting-comparison-metric{border-top:1px solid #e5ecef;margin-top:20px;padding-top:20px}
+.be-batting-comparison-heading{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;margin-bottom:12px}
+.be-batting-comparison-heading h5{font-size:14px;color:#244b5c;margin:0}
+.be-batting-comparison-heading>span{font-size:12px;color:#526b76;font-variant-numeric:tabular-nums}
+.be-batting-comparison-row{display:grid;grid-template-columns:56px minmax(0,1fr) 64px;gap:10px;align-items:center;margin-top:10px}
+.be-batting-comparison-row>span{font-size:12px;color:#627787}
+.be-batting-comparison-row>strong{font-size:17px;text-align:right;color:#244453;font-variant-numeric:tabular-nums}
+.be-batting-comparison-track{height:11px;background:#edf1f4;border-radius:6px;overflow:hidden}
+.be-batting-comparison-track i{display:block;height:100%;border-radius:6px}
+.be-batting-comparison-track .is-player{background:#277e73}
+.be-batting-comparison-track .is-average{background:#748899}
+.be-batting-comparison-note{font-size:11px;line-height:1.75;color:#6b7d89;margin:18px 0 0;overflow-wrap:anywhere}
+@media(max-width:420px){.be-batting-comparison.card{padding:16px}.be-batting-comparison-row{gap:8px;grid-template-columns:52px minmax(0,1fr) 60px}}
