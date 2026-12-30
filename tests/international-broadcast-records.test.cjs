@@ -1,10 +1,10 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
 const c=require('./helpers/game-context.cjs')(),run=s=>vm.runInContext(s,c);
 
-// Real pitch-by-pitch international output, then the same JSON round trip as a save.
+// Real pitch-by-pitch output; round seed 2 begins with the single used by the missing-event regression.
 run(`state=world(0);state.day=100;state.gameResults=[];
  const recordRoster=state.players.filter(p=>p.teamId===0&&!p.foreignPlayer&&!p.retired&&p.level==='1군');
- const recordGame={round:'조별리그',date:'2027-04-10',...internationalOpeningGame(2027,'올림픽',recordRoster,'JP',1)};
+ const recordGame={round:'조별리그',date:'2027-04-10',...internationalOpeningGame(2027,'올림픽',recordRoster,'JP',2)};
  state.nationalTeamResults={'2027-올림픽':{year:2027,event:'올림픽',matchResults:[recordGame],otherMatches:[]}};
  const recordBefore=JSON.stringify(recordGame);state=JSON.parse(JSON.stringify(state));state.year=2040;
  const savedRecord=state.nationalTeamResults['2027-올림픽'].matchResults[0];
@@ -26,7 +26,7 @@ const all=run('[...savedRecord.awayPitchers,...savedRecord.homePitchers]');
 const row=(html,label)=>html.match(new RegExp('<span>'+label+'</span><strong>(.*?)</strong>'))?.[1];
 for(const [label,key] of [['승리투수','win'],['패전투수','loss'],['세이브','save'],['홀드','hold']]){
  const expected=all.filter(p=>p[key]).map(p=>p.name).join(', ')||'없음';
- assert.equal(row(run('actualCard'),label),expected,'final card uses the saved '+key+' decision');
+ c.expectedDisplayName=expected;assert.equal(row(run('actualCard'),label),run('beForeignNameKorean(expectedDisplayName)'),'final card uses the saved '+key+' decision');
 }
 assert.doesNotMatch(run('actualCard'),/기록 없음|미기록/,'new actual games have complete final records');
 assert.ok(run('internationalMatchDetails(savedRecord)').includes(run('actualCard')),'international article uses the same final card');

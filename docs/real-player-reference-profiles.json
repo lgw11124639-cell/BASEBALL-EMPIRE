@@ -1,0 +1,687 @@
+{
+  "scope": "새 게임 국내 실명 50명 · 프로필 사실 정보와 참고 기록은 KBO 공개 자료 · 능력치는 게임용 추정 · 실제 통산기록 미수입",
+  "recordSources": [
+    "https://www.koreabaseball.com/Record/Player/HitterBasic/Basic1.aspx",
+    "https://www.koreabaseball.com/Record/Player/PitcherBasic/Basic1.aspx"
+  ],
+  "profiles": [
+    {
+      "name": "김도영",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52605",
+      "birthDate": "2003-10-02",
+      "height": 183,
+      "weight": 85,
+      "position": "내야수(우투우타)",
+      "career": "광주대성초-광주동성중-광주동성고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 496,
+        "hits": 153,
+        "homeRuns": 45
+      }
+    },
+    {
+      "name": "구자욱",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62404",
+      "birthDate": "1993-02-12",
+      "height": 189,
+      "weight": 75,
+      "position": "외야수(우투좌타)",
+      "career": "본리초-경복중-대구고-삼성-상무",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 420,
+        "hits": 156,
+        "homeRuns": 15
+      }
+    },
+    {
+      "name": "양의지",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=76232",
+      "birthDate": "1987-06-05",
+      "height": 180,
+      "weight": 95,
+      "position": "포수(우투우타)",
+      "career": "송정동초-무등중-진흥고-두산-경찰-두산-NC",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "문동주",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52701",
+      "birthDate": "2003-12-23",
+      "height": 188,
+      "weight": 97,
+      "position": "투수(우투우타)",
+      "career": "광주화정초-무등중-진흥고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "고영표",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64001",
+      "birthDate": "1991-09-16",
+      "height": 187,
+      "weight": 88,
+      "position": "투수(우언우타)",
+      "career": "광주대성초-광주동성중-화순고-동국대",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 3.28,
+        "games": 29,
+        "strikeouts": 183
+      }
+    },
+    {
+      "name": "박민우",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62907",
+      "birthDate": "1993-02-06",
+      "height": 185,
+      "weight": 80,
+      "position": "내야수(우투좌타)",
+      "career": "마포초(용산구리틀)-선린중-휘문고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 484,
+        "hits": 155,
+        "homeRuns": 7
+      }
+    },
+    {
+      "name": "강백호",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68050",
+      "birthDate": "1999-07-29",
+      "height": 184,
+      "weight": 98,
+      "position": "내야수(우투좌타)",
+      "career": "부천북초-서울이수중-서울고-KT",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 508,
+        "hits": 145,
+        "homeRuns": 34
+      }
+    },
+    {
+      "name": "김현수",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=76290",
+      "birthDate": "1988-01-12",
+      "height": 188,
+      "weight": 105,
+      "position": "외야수(우투좌타)",
+      "career": "쌍문초-신일중-신일고-두산-볼티모어-필라델피아-LG",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 555,
+        "hits": 159,
+        "homeRuns": 14
+      }
+    },
+    {
+      "name": "최원준",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=66606",
+      "birthDate": "1997-03-23",
+      "height": 178,
+      "weight": 85,
+      "position": "외야수(우투좌타)",
+      "career": "연현초-서울경원중-서울고-KIA-상무-KIA-NC",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 585,
+        "hits": 208,
+        "homeRuns": 9
+      }
+    },
+    {
+      "name": "박성한",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=67893",
+      "birthDate": "1998-03-30",
+      "height": 180,
+      "weight": 77,
+      "position": "내야수(우투좌타)",
+      "career": "순천북초-여수중-효천고-SK-상무-SK",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 530,
+        "hits": 175,
+        "homeRuns": 5
+      }
+    },
+    {
+      "name": "김지찬",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50458",
+      "birthDate": "2001-03-08",
+      "height": 163,
+      "weight": 64,
+      "position": "외야수(우투좌타)",
+      "career": "백사초(이천시리틀)-모가중-라온고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 448,
+        "hits": 141,
+        "homeRuns": 0
+      }
+    },
+    {
+      "name": "김민석",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53554",
+      "birthDate": "2004-05-09",
+      "height": 185,
+      "weight": 83,
+      "position": "외야수(우투좌타)",
+      "career": "신도초-휘문중-휘문고-롯데",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 455,
+        "hits": 141,
+        "homeRuns": 5
+      }
+    },
+    {
+      "name": "서건창",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=78168",
+      "birthDate": "1989-08-22",
+      "height": 176,
+      "weight": 84,
+      "position": "내야수(우투좌타)",
+      "career": "송정동초-충장중-광주제일고-LG-히어로즈-키움-LG-KIA",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 386,
+        "hits": 119,
+        "homeRuns": 3
+      }
+    },
+    {
+      "name": "한동희",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=68525",
+      "birthDate": "1999-06-01",
+      "height": 182,
+      "weight": 108,
+      "position": "내야수(우투우타)",
+      "career": "부산대연초-경남중-경남고-롯데-상무",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 412,
+        "hits": 126,
+        "homeRuns": 25
+      }
+    },
+    {
+      "name": "나성범",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62947",
+      "birthDate": "1989-10-03",
+      "height": 183,
+      "weight": 100,
+      "position": "외야수(좌투좌타)",
+      "career": "광주대성초-진흥중-진흥고-연세대-NC",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 508,
+        "hits": 154,
+        "homeRuns": 31
+      }
+    },
+    {
+      "name": "최형우",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=72443",
+      "birthDate": "1983-12-16",
+      "height": 180,
+      "weight": 106,
+      "position": "외야수(우투좌타)",
+      "career": "진북초-전주동중-전주고-삼성-경찰-삼성-KIA",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 491,
+        "hits": 148,
+        "homeRuns": 18
+      }
+    },
+    {
+      "name": "박건우",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79215",
+      "birthDate": "1990-09-08",
+      "height": 184,
+      "weight": 80,
+      "position": "외야수(우투우타)",
+      "career": "역삼초-서울이수중-서울고-두산-경찰-두산",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 432,
+        "hits": 130,
+        "homeRuns": 20
+      }
+    },
+    {
+      "name": "김성윤",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=67449",
+      "birthDate": "1999-02-02",
+      "height": 163,
+      "weight": 62,
+      "position": "외야수(좌투좌타)",
+      "career": "창신초(부산진구리틀)-원동중-포항제철고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 424,
+        "hits": 127,
+        "homeRuns": 6
+      }
+    },
+    {
+      "name": "문현빈",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53764",
+      "birthDate": "2004-04-20",
+      "height": 174,
+      "weight": 82,
+      "position": "외야수(우투좌타)",
+      "career": "대전유천초-온양중-북일고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 516,
+        "hits": 153,
+        "homeRuns": 15
+      }
+    },
+    {
+      "name": "이우성",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=63260",
+      "birthDate": "1994-07-17",
+      "height": 182,
+      "weight": 95,
+      "position": "외야수(우투우타)",
+      "career": "대전유천초-한밭중-대전고-두산-상무-두산-NC-KIA",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 415,
+        "hits": 122,
+        "homeRuns": 7
+      }
+    },
+    {
+      "name": "박재현",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=55636",
+      "birthDate": "2006-12-08",
+      "height": 180,
+      "weight": 73,
+      "position": "외야수(우투좌타)",
+      "career": "동막초-재능중-인천고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 515,
+        "hits": 151,
+        "homeRuns": 19
+      }
+    },
+    {
+      "name": "황성빈",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50500",
+      "birthDate": "1997-12-19",
+      "height": 172,
+      "weight": 76,
+      "position": "외야수(우투좌타)",
+      "career": "관산초-안산중앙중-소래고-경남대",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 461,
+        "hits": 133,
+        "homeRuns": 0
+      }
+    },
+    {
+      "name": "박해민",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62415",
+      "birthDate": "1990-02-24",
+      "height": 180,
+      "weight": 75,
+      "position": "외야수(우투좌타)",
+      "career": "영중초-양천중-신일고-한양대-삼성",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 496,
+        "hits": 143,
+        "homeRuns": 5
+      }
+    },
+    {
+      "name": "고승민",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69517",
+      "birthDate": "2000-08-11",
+      "height": 189,
+      "weight": 92,
+      "position": "내야수(우투좌타)",
+      "career": "군산신풍초-천안북중-북일고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 445,
+        "hits": 128,
+        "homeRuns": 16
+      }
+    },
+    {
+      "name": "김선빈",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=78603",
+      "birthDate": "1989-12-18",
+      "height": 165,
+      "weight": 77,
+      "position": "내야수(우투우타)",
+      "career": "화순초-화순중-화순고-KIA-상무",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 456,
+        "hits": 130,
+        "homeRuns": 1
+      }
+    },
+    {
+      "name": "노시환",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69737",
+      "birthDate": "2000-12-03",
+      "height": 185,
+      "weight": 105,
+      "position": "내야수(우투우타)",
+      "career": "부산수영초-경남중-경남고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 505,
+        "hits": 143,
+        "homeRuns": 29
+      }
+    },
+    {
+      "name": "박찬호",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64646",
+      "birthDate": "1995-06-05",
+      "height": 178,
+      "weight": 72,
+      "position": "내야수(우투우타)",
+      "career": "신답초-건대부중-장충고-KIA",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "atBats": 537,
+        "hits": 152,
+        "homeRuns": 5
+      }
+    },
+    {
+      "name": "최민석",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=55268",
+      "birthDate": "2006-07-02",
+      "height": 188,
+      "weight": 84,
+      "position": "투수(우투우타)",
+      "career": "중대초-양천중-서울고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 3.2,
+        "games": 27,
+        "strikeouts": 129
+      }
+    },
+    {
+      "name": "구창모",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=65933",
+      "birthDate": "1997-02-17",
+      "height": 183,
+      "weight": 85,
+      "position": "투수(좌투좌타)",
+      "career": "천안남산초-덕수중-울산공고-NC-상무",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 4.03,
+        "games": 29,
+        "strikeouts": 133
+      }
+    },
+    {
+      "name": "김진욱",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=51516",
+      "birthDate": "2002-07-05",
+      "height": 185,
+      "weight": 90,
+      "position": "투수(좌투좌타)",
+      "career": "수원신곡초-춘천중-강릉고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 4.12,
+        "games": 26,
+        "strikeouts": 123
+      }
+    },
+    {
+      "name": "나균안",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=67539",
+      "birthDate": "1998-03-16",
+      "height": 186,
+      "weight": 109,
+      "position": "투수(우투우타)",
+      "career": "무학초-창원신월중-용마고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 4.27,
+        "games": 26,
+        "strikeouts": 128
+      }
+    },
+    {
+      "name": "임찬규",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=61101",
+      "birthDate": "1992-11-20",
+      "height": 185,
+      "weight": 80,
+      "position": "투수(우투우타)",
+      "career": "가동초-청원중-휘문고-LG-경찰",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 4.46,
+        "games": 31,
+        "strikeouts": 102
+      }
+    },
+    {
+      "name": "원태인",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=69446",
+      "birthDate": "2000-04-06",
+      "height": 183,
+      "weight": 92,
+      "position": "투수(우투우타)",
+      "career": "율하초(중구리틀)-경복중-경북고",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 4.52,
+        "games": 26,
+        "strikeouts": 117
+      }
+    },
+    {
+      "name": "박세웅",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=64021",
+      "birthDate": "1995-11-30",
+      "height": 182,
+      "weight": 85,
+      "position": "투수(우투우타)",
+      "career": "대구경운초-경운중-경북고-KT",
+      "referenceSeason": 2026,
+      "referenceStats": {
+        "era": 4.64,
+        "games": 27,
+        "strikeouts": 127
+      }
+    },
+    {
+      "name": "최정",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=75847",
+      "birthDate": "1987-02-28",
+      "height": 180,
+      "weight": 90,
+      "position": "내야수(우투우타)",
+      "career": "대일초-평촌중-유신고-SK",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "김광현",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=77829",
+      "birthDate": "1988-07-22",
+      "height": 188,
+      "weight": 88,
+      "position": "투수(좌투좌타)",
+      "career": "덕성초(안산리틀)-안산중앙중-안산공고-SK-세인트루이스",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "양현종",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=77637",
+      "birthDate": "1988-03-01",
+      "height": 183,
+      "weight": 91,
+      "position": "투수(좌투좌타)",
+      "career": "학강초-광주동성중-광주동성고-KIA-텍사스",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "전준우",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=78513",
+      "birthDate": "1986-02-25",
+      "height": 184,
+      "weight": 98,
+      "position": "외야수(우투우타)",
+      "career": "흥무초-경주중-경주고-건국대-롯데-경찰",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "장성우",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=78548",
+      "birthDate": "1990-01-17",
+      "height": 187,
+      "weight": 100,
+      "position": "포수(우투우타)",
+      "career": "감천초-경남중-경남고-롯데-경찰-롯데",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "오지환",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=79109",
+      "birthDate": "1990-03-12",
+      "height": 185,
+      "weight": 80,
+      "position": "내야수(우투좌타)",
+      "career": "군산초-자양중-경기고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "홍창기",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=66108",
+      "birthDate": "1993-11-21",
+      "height": 189,
+      "weight": 94,
+      "position": "외야수(우투좌타)",
+      "career": "대일초-매송중-안산공고-건국대-LG-경찰",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "김상민",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52402",
+      "birthDate": "2003-12-06",
+      "height": 183,
+      "weight": 83,
+      "position": "외야수(우투좌타)",
+      "career": "부산대연초-부산중-부산고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "조민성",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52405",
+      "birthDate": "2003-10-22",
+      "height": 181,
+      "weight": 88,
+      "position": "내야수(우투우타)",
+      "career": "서울학동초-휘문중-휘문고-삼성-상무",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "윤동희",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52591",
+      "birthDate": "2003-09-18",
+      "height": 187,
+      "weight": 85,
+      "position": "외야수(우투우타)",
+      "career": "현산초-대원중-야탑고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "정해영",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=50662",
+      "birthDate": "2001-08-23",
+      "height": 189,
+      "weight": 98,
+      "position": "투수(우투우타)",
+      "career": "광주대성초-광주동성중-광주제일고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "안현민",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=52001",
+      "birthDate": "2003-08-22",
+      "height": 183,
+      "weight": 90,
+      "position": "외야수(우투우타)",
+      "career": "임호초(김해리틀)-개성중-마산고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "김원중",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=62528",
+      "birthDate": "1993-06-14",
+      "height": 192,
+      "weight": 96,
+      "position": "투수(우투좌타)",
+      "career": "학강초-광주동성중-광주동성고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "김택연",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=54263",
+      "birthDate": "2005-06-03",
+      "height": 181,
+      "weight": 88,
+      "position": "투수(우투우타)",
+      "career": "동막초-상인천중-인천고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "김서현",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=53754",
+      "birthDate": "2004-05-31",
+      "height": 188,
+      "weight": 86,
+      "position": "투수(우투우타)",
+      "career": "효제초-자양중-서울고",
+      "referenceSeason": null,
+      "referenceStats": null
+    },
+    {
+      "name": "임창민",
+      "source": "https://www.koreabaseball.com/Record/Player/HitterDetail/Basic.aspx?playerId=78352",
+      "birthDate": "1985-08-25",
+      "height": 183,
+      "weight": 94,
+      "position": "투수(우투우타)",
+      "career": "광주대성초-광주동성중-광주동성고-연세대-히어로즈-경찰-히어로즈-NC-두산-키움-삼성",
+      "referenceSeason": null,
+      "referenceStats": null
+    }
+  ]
+}
