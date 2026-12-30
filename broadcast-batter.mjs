@@ -1,6 +1,6 @@
 import {normalizeAppearance,tintSkinPixels} from './broadcast-appearance.mjs?v=20261101-speed3d01';
 // Register complete generated poses by their shoes, inside the painted batting box.
-import {uniformAtlas} from './broadcast-actors.mjs?v=20261101-matteip01';
+import {uniformAtlas} from './broadcast-actors.mjs?v=20261101-wardrobe01';
 const cache=new Map();
 async function loadKit(id,motion,skinTone='source'){
  const key=id+':'+motion+':'+skinTone;if(cache.has(key))return cache.get(key);
@@ -20,7 +20,7 @@ export async function createBatter(canvas,id){
  let frames=await loadKit(id,'swing'),ready=frames,kit=id,motion='swing',appearance=normalizeAppearance({},180),index=0,renderScale=1,layout={min:608,max:644,feet:260,height:80,distant:true,mirror:false},request=0,disposed=false;
  function draw(){if(disposed)return;const {shoe}=frames[index],mirror=layout.mirror,min=mirror?384-shoe.max:shoe.min,max=mirror?384-shoe.min:shoe.max;
   const scale=Math.min(80/(384*.9),(layout.max-layout.min-8)/Math.max(1,...ready.map(f=>f.shoe.max-f.shoe.min)))*layout.height/80,x=(layout.min+layout.max)/2-(min+max)/2*scale,y=layout.feet-shoe.bottom*scale;
-  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1440,1040);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.setTransform(2,0,0,2,0,0);ctx.save();
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,1440,1040);ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.setTransform(2,0,0,2,0,0);ctx.save();
   if(mirror){ctx.translate(x+384*scale,y);ctx.scale(-1,1);ctx.drawImage(frames[index].canvas,0,0,384*scale,384*scale);}else ctx.drawImage(frames[index].canvas,x,y,384*scale,384*scale);
   ctx.restore();renderScale=scale;canvas.dataset.frame=String(index);canvas.dataset.footMin=String(x+min*scale);canvas.dataset.footMax=String(x+max*scale);canvas.dataset.feet=String(layout.feet);
  }

@@ -353,7 +353,7 @@
   "sourceSha256": "502f8d17118ea661d6e69741a9da8bd620aafaf26d768a1368ca549eb7a972cf",
   "referenceFile": "assets/broadcast/uniforms/club-9.webp",
   "referenceSha256": "8033ad90f6b211d269010ab9d727fc8833fe15f9f803f24fc6f5d9aa7589c349",
-  "sha256": "dfefede36f5bc10bbadf9733274ab69c28729a726efe9ec2087f64b10c26ce5f",
+  "sha256": "f21c14dbe377894c74002dbe14bb73068af016ab6920af0b4abcc5be3e35bc94",
   "renderScaleByDelivery": [
     2.072421052631579,
     1.4266666666666667,
@@ -366,5 +366,54 @@
     "originalSha256": "f462adb9c84fecb237dfde8ddaf4ab1da5cc2e0303f0ec88df267b8036ffb636",
     "rgbUnchanged": true,
     "outerAlphaUnchanged": true
+  },
+  "wardrobeRepair": {
+    "method": "registered-existing-trousers-and-edge-finish",
+    "sourceSha256": "258cc7586f0ad53036554bd6710029b8f0f701afb10c0636c5f11c1c24ebc040",
+    "reconstructedFrames": [
+      {
+        "row": 1,
+        "frame": 3
+      },
+      {
+        "row": 3,
+        "frame": 5
+      }
+    ],
+    "semanticKneeGaps": true,
+    "edgeFinish": true,
+    "finalCorrections": [
+      {
+        "row": 0,
+        "frame": 1,
+        "gapClearedPixels": 74
+      },
+      {
+        "row": 0,
+        "frame": 2,
+        "gapClearedPixels": 72
+      },
+      {
+        "row": 1,
+        "frame": 1,
+        "gapClearedPixels": 311
+      },
+      {
+        "row": 2,
+        "frame": 1,
+        "gapClearedPixels": 416
+      },
+      {
+        "row": 3,
+        "frame": 1,
+        "gapClearedPixels": 366
+      },
+      {
+        "row": 3,
+        "frame": 2,
+        "gapClearedPixels": 544
+      }
+    ],
+    "authoredShoeEdgesPreserved": 2
   }
 }

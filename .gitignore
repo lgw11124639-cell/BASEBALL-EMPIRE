@@ -19,3 +19,7 @@ test-results/
 /test-baseline.apk
 /test-legacy.apk
 /signing.local.json
+
+# Offline image preparation caches
+__pycache__/
+*.pyc

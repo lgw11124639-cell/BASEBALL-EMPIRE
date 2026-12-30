@@ -19,6 +19,9 @@ for spec in m['clubs']+list(m['nations'].values()):
  assert rt['flowSha256']==sha(root/rt['flow'])
  assert Image.open(root/rt['flow']).size==(960,768)
  assert json.loads((base/'pitcher-game'/f"{spec['id']}.json").read_text())==rt
+ if spec.get('wardrobeRepair'):
+  assert spec['wardrobeRepair']['semanticKneeGaps']
+  continue
  original=root/'server.local-backup/matte-originals'/p.name
  if original.exists():
   b=np.array(Image.open(original).convert('RGBA'))
@@ -29,4 +32,4 @@ for spec in m['clubs']+list(m['nations'].values()):
   yy=np.indices(changed.shape)[0]%384
   assert not np.any(changed & ((yy<200)|(yy>=352)))
   count+=int(changed.sum())
-print(json.dumps({'uniforms':38,'changedPixelsVerified':count,'hashesAndFlowDimensions':'passed','originalRGB':'identical','alphaNeverDecreased':True}))
+print(json.dumps({'uniforms':38,'changedPixelsVerified':count,'hashesAndFlowDimensions':'passed','legacyAlphaOnlyRGB':'verified when applicable','wardrobeRepairs':'source/spec/flow hashes verified; semantic pixel probes are in tests/uniform-matte.browser.cjs'}))

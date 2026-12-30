@@ -1,0 +1,38 @@
+{
+  "release": "2.3.52",
+  "pitcherUniforms": 38,
+  "pitcherAuthoredPoses": 1520,
+  "registeredMotionFields": 2736,
+  "reconstructedTrouserOrShoePoses": 520,
+  "batterAtlases": 76,
+  "batterPoses": 304,
+  "semanticKneeGaps": 228,
+  "wholeSameWardrobePoseFallback": [
+    {
+      "kit": 0,
+      "target": [
+        2,
+        8
+      ],
+      "source": [
+        1,
+        8
+      ]
+    }
+  ],
+  "browserPixelProbes": [
+    "club-2 white highlight remains opaque",
+    "AU missing trouser fabric restored",
+    "club-0 complete navy cap",
+    "PR dark authored shoe",
+    "club-5 true transparent raised-knee gap"
+  ],
+  "timing": [
+    "count unchanged through windup/flight",
+    "pause does not commit judgement",
+    "ball and strike applied at mitt arrival",
+    "static preview does not throw a hidden first pitch"
+  ],
+  "calendar": "recorded future scores, result articles and replay actions hidden through displayed date boundary",
+  "renderer": "one registered wardrobe renderer for every club/country; no Eagles-only native override"
+}
