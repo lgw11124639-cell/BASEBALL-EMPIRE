@@ -20973,3 +20973,36 @@ main.game-shell .record-room { padding: 26px !important; }
 .be-batting-comparison-track .is-average{background:#748899}
 .be-batting-comparison-note{font-size:11px;line-height:1.75;color:#6b7d89;margin:18px 0 0;overflow-wrap:anywhere}
 @media(max-width:420px){.be-batting-comparison.card{padding:16px}.be-batting-comparison-row{gap:8px;grid-template-columns:52px minmax(0,1fr) 60px}}
+
+/* Weekly analysis dossier: compact summaries, accessible scrollable tables, lazy evidence. */
+.be-analysis,.be-analysis-report-section,.be-analysis-lazy{min-width:0;max-width:100%}
+.be-analysis-document-header{position:static;padding-bottom:18px;border-bottom:1px solid #dce6e9}
+.be-analysis-document-header h2{margin:8px 0;color:#22495a}
+.be-analysis-document-header>p,.be-analysis-period{font-size:12px;color:#607581;line-height:1.8}
+.be-analysis-staff{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:11px;color:#647885}
+.be-analysis-report-section{padding:16px 0}
+.be-analysis-report-section>h3{margin:26px 0 12px;font-size:16px;line-height:1.5;color:#274e5c}
+.be-analysis-report-section>h4{margin:20px 0 10px}
+.be-analysis-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:10px;margin:16px 0 22px}
+.be-analysis-kpis>article{padding:14px;background:#f0f6f5;border:1px solid #dae8e4;border-radius:11px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.be-analysis-kpis small,.be-analysis-kpis span{color:#627b83;font-size:11px;line-height:1.5}
+.be-analysis-kpis strong{font-size:25px;color:#285c56;font-variant-numeric:tabular-nums}
+.be-analysis-table-wrap{width:100%;max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;margin:12px 0;border:1px solid #dbe5e9;border-radius:10px;background:#fff}
+.be-analysis-table-wrap:focus-visible{outline:2px solid #2a8074;outline-offset:2px}
+.be-analysis-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.be-analysis-table caption{text-align:left;color:#4f6a78;font-size:12px;padding:13px 14px;background:#f5f8fa;caption-side:top}
+.be-analysis-table th,.be-analysis-table td{padding:11px 14px;border-bottom:1px solid #e7edef;line-height:1.6;white-space:nowrap;vertical-align:top}
+.be-analysis-table thead th{background:#edf3f5;color:#315564;font-weight:700}
+.be-analysis-table tbody th{position:sticky;left:0;z-index:1;background:#fff;text-align:left;color:#264e5e;min-width:90px;box-shadow:1px 0 #e4ecef}
+.be-analysis-table thead th:first-child{position:sticky;left:0;z-index:2;text-align:left;box-shadow:1px 0 #e0e8eb}
+.be-analysis-table tr:last-child>*{border-bottom:0}
+.be-analysis-table td:last-child{white-space:normal;min-width:110px;max-width:260px;text-align:left}
+.be-analysis-note{font-size:11px;line-height:1.85;color:#657c87;margin:12px 0;overflow-wrap:anywhere}
+.be-analysis .be-analysis-detail>.be-analysis-lazy{padding:14px;line-height:1.7}
+.be-analysis .be-analysis-detail>summary{line-height:1.65;font-size:13px;overflow-wrap:anywhere}
+.be-analysis-recommendation{background:#f0f6f4;border-left:3px solid #659b8e;padding:14px;border-radius:8px;margin:4px 0 16px}
+.be-analysis-recommendation h4{font-size:13px;margin:0 0 9px;color:#426b65}
+.be-analysis-recommendation p{font-size:12px;margin:6px 0;line-height:1.8;overflow-wrap:anywhere}
+.be-analysis-recommendation small{font-size:11px;color:#637b84}
+.be-analysis-method>.be-analysis-report-section{padding:14px;font-size:12px;line-height:1.9}
+@media(max-width:480px){.be-analysis-kpis strong{font-size:22px}.be-analysis-table th,.be-analysis-table td{padding:10px 12px}.be-analysis .be-analysis-detail>.be-analysis-lazy{padding:10px}.be-analysis-report-section>h3{font-size:15px}}
