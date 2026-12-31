@@ -21070,3 +21070,28 @@ main.game-shell .record-room { padding: 26px !important; }
  #be-replay-overlay .be-replay-scoreboard .be-replay-team>div>span{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;line-height:20px!important}
  #be-replay-overlay .be-replay-scoreboard .club-logo,#be-replay-overlay .be-replay-scoreboard .be-replay-national-mark{flex:0 0 24px!important;width:24px!important;height:28px!important}
 }
+
+.be-replay-board-toggle{display:none!important}
+@media(min-width:1000px){
+ #be-replay-overlay>.be-replay-controls{grid-template-columns:minmax(360px,1fr) minmax(180px,1fr) 140px!important;grid-template-rows:46px!important;gap:8px 14px!important;padding:8px 20px 10px!important}
+ #be-replay-overlay .be-replay-options{grid-column:1!important;grid-row:1!important}
+ #be-replay-overlay #be-replay-next{grid-column:2!important;grid-row:1!important}
+ #be-replay-overlay #be-replay-auto{grid-column:3!important;grid-row:1!important}
+ #be-replay-overlay>.be-replay-dialog{grid-template-columns:minmax(0,1fr) 240px;grid-template-rows:46px minmax(0,1fr);gap:8px 14px;padding-bottom:8px!important}
+ #be-replay-overlay .be-replay-dialog>header{grid-column:1;grid-row:1;gap:8px;padding:4px 0!important}
+ #be-replay-overlay .be-replay-dialog>header>div{flex:1;min-width:0}
+ #be-replay-overlay .be-replay-board-toggle{display:inline-flex!important;flex:none}
+ #be-replay-overlay .be-replay-scoreboard{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr)!important;min-height:0!important;padding:4px 6px!important;gap:5px!important}
+ #be-replay-overlay .be-replay-score{min-width:64px!important;gap:0!important}
+ #be-replay-overlay .be-replay-score>strong{white-space:nowrap!important;line-height:1!important;font-size:24px!important}
+ #be-replay-overlay .be-replay-stage{grid-column:1/-1;grid-row:2;grid-template-columns:minmax(0,1fr) 240px;gap:14px}
+ #be-replay-overlay .be-stadium-scene{width:min(100%,calc((100dvh - 210px)*18/13))!important}
+ #be-replay-overlay .be-stadium-footer{padding:6px 10px;gap:3px 8px}
+ #be-replay-overlay #be-pitch-records{max-height:30px}
+ #be-replay-overlay .be-stadium-caption{font-size:10px;line-height:1.2}
+ #be-replay-overlay .be-stadium .be-stadium-result{font-size:18px!important;padding:3px!important}
+ #be-replay-overlay .be-replay-history{grid-row:2;grid-column:2}
+ #be-replay-overlay .be-replay-innings{display:none!important;position:absolute!important;top:58px;left:20px;right:274px;width:auto!important;z-index:80;box-shadow:0 10px 30px #102b4b33}
+ #be-replay-overlay.be-board-open .be-replay-innings{display:block!important}
+ #be-replay-overlay #be-replay-finish{grid-row:3}
+}
