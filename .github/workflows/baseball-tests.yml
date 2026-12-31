@@ -23,7 +23,7 @@ jobs:
       - name: All regression files including KPBL governance and scope
         run: node tests/run-all.cjs
       - name: Native archive writes and complete engine parity
-        run: node --test server/archive-write-tracker.test.mjs server/tracked-engine-parity.test.mjs server/compact-native-delta.test.mjs
+        run: node --test server/archive-write-tracker.test.mjs server/tracked-engine-parity.test.mjs server/compact-native-delta.test.mjs server/native-lazy-snapshot.test.mjs server/native-save-codec.test.mjs
       - name: Actual two-season 1440-game KPBL audit
         run: KPBL_AUDIT_REPORT=kpbl-1440-report.json node tests/audit-kpbl-seasons.cjs
       - uses: actions/upload-artifact@v4

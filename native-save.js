@@ -9,7 +9,7 @@ export function packNativeSave(state,{reuseNode=null,reusePart=null}={}){
  const wire={},fields={};
  function part(path,index,value){const name=PREFIX+path.map(segment).join('_')+'_'+index;const old=reusePart?.(value,path,index,name);Object.defineProperty(wire,name,{value:old?.value??value,enumerable:true,writable:true,configurable:true});return name}
  function node(value,path,depth=0){
-  const reused=reuseNode?.(value,path);if(reused){for(const key of partKeys(reused.descriptor))wire[key]=reused.wire[key];return reused.descriptor}
+  const reused=reuseNode?.(value,path);if(reused&&!(path.length===1&&path[0]==='nationalTeamResults'&&reused.descriptor.kind==='map')){for(const key of partKeys(reused.descriptor))wire[key]=reused.wire[key];return reused.descriptor}
   if(value===null||typeof value!=='object')return {kind:'value',value:typeof value==='number'&&!Number.isFinite(value)?null:value};
   if(typeof value.toJSON==='function')return node(value.toJSON(),path,depth);
   if(Array.isArray(value)){
@@ -18,7 +18,9 @@ export function packNativeSave(state,{reuseNode=null,reusePart=null}={}){
    return {kind:'array',length:value.length,parts};
   }
   const keys=Object.keys(value).filter(key=>value[key]!==undefined&&typeof value[key]!=='function'&&typeof value[key]!=='symbol');
-  if(keys.length>128){
+  // Keep the tournament directory as metadata. A 129th event must not
+  // collapse every historical match into a single eager map payload.
+  if(keys.length>128&&!(path.length===1&&path[0]==='nationalTeamResults')){
    const parts=[];for(let i=0;i<keys.length;i+=128)parts.push(part(path,i/128,keys.slice(i,i+128).map(key=>[key,value[key]])));
    return {kind:'map',length:keys.length,parts};
   }
@@ -126,11 +128,15 @@ export function compressedNativeWire(encoded,{decode,maxChars=4000000,onDecode=(
    return entry.value;
   };
   let summary=null;
-  const read=key.startsWith(PREFIX+'players_')?()=>{if(!summary)summary=load();return summary}:key.startsWith(PREFIX+'gameResults_')?()=>{
+  // Preserve lightweight game facts after decompression-cache eviction. The
+  // wire schema and complete replay payload stay unchanged.
+  const gamePart=key.startsWith(PREFIX+'gameResults_')||/^beServerPart_(?:nationalTeamResults|minorLeague|postseasons|springCamps|clubScrimmages|history|international)_.+_(?:games|matchResults|otherMatches)_\d+$/.test(key);
+  const read=key.startsWith(PREFIX+'players_')?()=>{if(!summary)summary=load();return summary}:gamePart?()=>{
    if(summary)return summary;
    summary=load().map((game,i)=>{
+    if(!game||typeof game!=='object'||Array.isArray(game))return game;
     const view={};for(const field of Object.keys(game)){
-     if(field==='broadcastEvents')Object.defineProperty(view,field,{enumerable:true,configurable:true,get:()=>load()[i][field],set(value){Object.defineProperty(this,field,{value,writable:true,enumerable:true,configurable:true})}});
+     if(field==='broadcastEvents'||field==='bePackedBroadcastGzip')Object.defineProperty(view,field,{enumerable:true,configurable:true,get:()=>load()[i][field],set(value){Object.defineProperty(this,field,{value,writable:true,enumerable:true,configurable:true})}});
      else Object.defineProperty(view,field,{value:game[field],writable:true,enumerable:true,configurable:true});
     }return view;
    });return summary;

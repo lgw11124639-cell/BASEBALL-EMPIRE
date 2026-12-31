@@ -1,0 +1,7 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),c=require('./helpers/game-context.cjs')(),run=s=>vm.runInContext(s,c);
+run(`state=world(0);state.year=2027;state.seasonStartDate='2027-01-01';state.day=110;var scans=0;state.gameResults=Array.from({length:720},()=>({year:2027,get awayPitchers(){scans++;throw Error('Unnecessary full-season read')},homePitchers:[],awayBatters:[],homeBatters:[]}));`);
+run('nationalTeamPreparationDay()');assert.equal(run('scans'),0,'no upcoming selection must not index the season');
+run(`state.year=2026;state.seasonStartDate='2026-01-01';state.day=40;state.nationalTeamPreparations={'2026-WBC':{year:2026,event:'WBC',stages:[60,30,14]}};`);run('nationalTeamPreparationDay()');assert.equal(run('scans'),0,'already completed selection stages must not rebuild the form index');
+run(`state.year=2027;state.seasonStartDate='2027-01-01';state.day=110;state.gameResults=[];var originalScorer=createNationalTeamFormScorer,scorers=0;createNationalTeamFormScorer=()=>{scorers++;return originalScorer()};nationalTeamPreparationDay();`);assert.equal(run('scorers'),0);
+run(`state.year=2026;state.seasonStartDate='2026-01-01';state.day=1;state.nationalTeamPreparations={};nationalTeamPreparationDay();`);assert.equal(run('scorers'),1);assert.ok(run("state.nationalTeamPreparations['2026-WBC'].preliminary.length")>=18);
+console.log('PASS no full-season reads on ordinary days or completed selection stages; actual selection still builds a fresh form index once');

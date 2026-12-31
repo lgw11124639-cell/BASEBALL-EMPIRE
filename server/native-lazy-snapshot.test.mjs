@@ -42,3 +42,18 @@ test('live player identity and local profile edits survive repeated directory sc
  const next=restoreNativeSave(nextWire,{previousWire:wire,previousState:state,changedKeys:[part]});
  assert.equal(next.players[0].name,'Updated');assert.equal(next.players[129],state.players[129]);assert.equal(reads,before,'daily updates reuse unchanged player chunks without inflating them again');
 });
+test('international and minor game facts survive replay eviction without repeated archive inflation',()=>{
+ const game=day=>({day,year:2046,homeRuns:day%8,awayRuns:2,homePitchers:[{id:1,name:'투수',outs:18,strikeouts:6}],homeBatters:[{id:2,name:'타자',hits:2}],broadcastEvents:Array.from({length:10},(_,i)=>({outcome:'안타',pitchSequence:[{number:i,zoneX:40,zoneY:60}]}))});
+ const games=Array.from({length:130},(_,i)=>game(i+1));const original={year:2046,players:[{id:1}],nationalTeamResults:{'2046-WBC':{year:2046,event:'WBC',matchResults:games,otherMatches:games.slice(0,70)}},minorLeague:{2046:{games}},postseasons:{2046:{games:games.slice(0,8)}}};let reads=0;
+ const wire=compressedNativeWire(encode(packNativeSave(original)),{decode:b=>gunzipSync(Buffer.from(b,'base64')).toString(),maxChars:1,onDecode:()=>reads++}),state=restoreNativeSave(wire);
+ assert.equal(reads,0);const scan=()=>{let sum=0;for(const rows of [state.nationalTeamResults['2046-WBC'].matchResults,state.nationalTeamResults['2046-WBC'].otherMatches,state.minorLeague[2046].games,state.postseasons[2046].games])for(const g of rows)sum+=g.homeRuns+g.homePitchers[0].strikeouts;return sum};
+ const expected=scan(),firstReads=reads;assert.equal(firstReads,9,'only the nine accessed compressed game parts are decoded');for(let n=0;n<8;n++)assert.equal(scan(),expected);assert.equal(reads,firstReads,'facts remain stable after a deliberately tiny replay cache evicts every other payload');
+ const first=state.nationalTeamResults['2046-WBC'].matchResults[0];assert.equal(first,state.nationalTeamResults['2046-WBC'].matchResults[0]);assert.deepEqual(first.broadcastEvents,original.nationalTeamResults['2046-WBC'].matchResults[0].broadcastEvents);assert.equal(reads,firstReads+1,'explicit replay access still loads the full stored events');
+ assert.deepEqual(JSON.parse(JSON.stringify(state)),original,'all tournament and minor boxes, replays and JSON fields are retained');
+ const next=copyNativeWire(wire,{day:3}),before=reads;const restored=restoreNativeSave(next,{previousWire:wire,previousState:state,changedKeys:['day']});scan();assert.equal(restored.nationalTeamResults,state.nationalTeamResults);assert.equal(reads,before,'unchanged game arrays retain their summary objects across daily responses');
+});
+test('more than 128 tournaments stay metadata-only until a chosen match is opened',()=>{
+ const original={year:2160,nationalTeamResults:Object.fromEntries(Array.from({length:130},(_,i)=>[(2030+i)+'-WBC',{year:2030+i,event:'WBC',finished:true,matchResults:[{homeRuns:1,awayRuns:0,broadcastEvents:[{outcome:'안타'}]}]}]))};let reads=0;
+ const state=restoreNativeSave(compressedNativeWire(encode(packNativeSave(original)),{decode:b=>gunzipSync(Buffer.from(b,'base64')).toString(),onDecode:()=>reads++}));
+ assert.equal(Object.values(state.nationalTeamResults).filter(r=>r.matchResults.length&&r.year<2160).length,130);assert.equal(reads,0,'enumerating tournament metadata must not hydrate played matches');assert.equal(state.nationalTeamResults['2159-WBC'].matchResults[0].homeRuns,1);assert.equal(reads,1,'only the selected tournament is opened');assert.deepEqual(state.nationalTeamResults['2159-WBC'].matchResults[0].broadcastEvents,[{outcome:'안타'}]);
+});
