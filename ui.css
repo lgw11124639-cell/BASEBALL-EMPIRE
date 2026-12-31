@@ -21022,3 +21022,12 @@ main.game-shell .record-room { padding: 26px !important; }
 .be-analysis-recommendation small{font-size:11px;color:#637b84}
 .be-analysis-method>.be-analysis-report-section{padding:14px;font-size:12px;line-height:1.9}
 @media(max-width:480px){.be-analysis-kpis strong{font-size:22px}.be-analysis-table th,.be-analysis-table td{padding:10px 12px}.be-analysis .be-analysis-detail>.be-analysis-lazy{padding:10px}.be-analysis-report-section>h3{font-size:15px}}
+
+/* Desktop reports use the full application viewport, including their tables. */
+@media(min-width:900px){
+ #game-news-overlay.front-report-overlay .game-news-dialog>header{padding:22px 32px!important}
+ #game-news-overlay.front-report-overlay .game-news-dialog>.front-report-article{width:100%!important;max-width:none!important;margin:0!important;padding:28px 32px 72px!important}
+ #game-news-overlay.front-report-overlay .be-analysis{width:100%;max-width:none;margin:0;box-sizing:border-box}
+ #game-news-overlay.front-report-overlay .be-analysis-table{display:table!important;width:100%!important;max-width:none!important}
+ #game-news-overlay.front-report-overlay .be-analysis-table caption{width:auto!important}
+}

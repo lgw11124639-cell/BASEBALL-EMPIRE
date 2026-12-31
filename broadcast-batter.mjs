@@ -1,5 +1,5 @@
-import {markUniformAtlas,uniformIdentity} from './broadcast-markings.mjs?v=20261101-marking01';
-import {normalizeAppearance,tintSkinPixels} from './broadcast-appearance.mjs?v=20261101-speed3d01';
+import {markUniformAtlas,uniformIdentity,uniformSkinCoverage} from './broadcast-markings.mjs?v=20261101-clothmark02';
+import {normalizeAppearance,tintSkinPixels} from './broadcast-appearance.mjs?v=20261101-clothmark02';
 // Register complete generated poses by their shoes, inside the painted batting box.
 import {uniformAtlas} from './broadcast-actors.mjs?v=20261101-wardrobe01';
 const cache=new Map();
@@ -8,7 +8,7 @@ async function loadKit(id,motion,skinTone='source',identity=uniformIdentity()){
  const pending=(async()=>{const image=new Image();image.src=await uniformAtlas(id,motion);await image.decode();const marked=markUniformAtlas(image,identity,'batter',motion),frames=[];
   for(let n=0;n<4;n++){
    const canvas=document.createElement('canvas');canvas.width=canvas.height=384;const c=canvas.getContext('2d',{willReadFrequently:true});c.drawImage(marked,n%2*384,Math.floor(n/2)*384,384,384,0,0,384,384);
-   const pixels=c.getImageData(0,0,384,384);if(skinTone!=='source'){tintSkinPixels(pixels.data,skinTone);c.putImageData(pixels,0,0);}const data=pixels.data;let bottom=0;
+   const pixels=c.getImageData(0,0,384,384);if(skinTone!=='source'){tintSkinPixels(pixels.data,skinTone,i=>uniformSkinCoverage(i%384,Math.floor(i/384),null,'batter'));c.putImageData(pixels,0,0);}const data=pixels.data;let bottom=0;
    for(let y=230;y<384;y++)for(let x=0;x<384;x++){const at=(y*384+x)*4;if(data[at+3]>160&&Math.max(data[at],data[at+1],data[at+2])<160)bottom=Math.max(bottom,y);}
    let min=384,max=0;for(let y=Math.max(230,bottom-42);y<=bottom;y++)for(let x=0;x<384;x++){const at=(y*384+x)*4;if(data[at+3]>160&&Math.max(data[at],data[at+1],data[at+2])<160){min=Math.min(min,x);max=Math.max(max,x);}}
    if(min>max||!bottom)throw Error('Batter shoes unavailable: '+key+'/'+n);frames.push({canvas,shoe:{min,max,bottom}});

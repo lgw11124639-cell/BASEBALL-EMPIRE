@@ -12,20 +12,52 @@ const pitchPanels=[
 ];
 const wholePanels=[[187,211,24,-.1],[188,211,24,-.06],[194,211,25,0],[204,207,20,.1],[205,207,19,.15],[202,208,25,.2],[202,207,28,.22],[206,205,30,.22]];
 const batPanels={swing:[[213,145,22,-.2],[213,146,22,-.2],[221,147,22,-.15],[210,145,22,.1]],bunt:[[213,145,22,-.2],[213,145,22,-.2],[213,145,22,-.2],[213,145,22,-.2]]};
+export function uniformPanel(kind,index,motion='swing',geometry=null){
+ const panel=kind==='whole'?wholePanels[index]:kind==='batter'?batPanels[motion]?.[index]:pitchPanels[Math.floor(index/10)]?.[index%10];if(!panel)return null;let [x,y,width,angle]=panel;
+ if(geometry){const row=kind==='whole'?0:Math.floor(index/10),frame=kind==='whole'?5+index/7:index%10,lo=Math.floor(frame),hi=Math.ceil(frame),t=frame-lo,mix=rows=>rows[row][lo].map((v,k)=>v+(rows[row][hi][k]-v)*t),from=mix(geometry.reference),to=mix(geometry.bounds),sx=(to[2]-to[0])/(from[2]-from[0]),sy=(to[3]-to[1])/(from[3]-from[1]);x=to[0]+(x-from[0])*sx;y=to[1]+(y-from[1])*sy;width*=Math.min(1.25,Math.max(.65,sx));}
+ return [x,y,width,angle];
+}
+export function uniformSkinCoverage(x,y,panel,kind='pitcher'){
+ if(kind==='batter')return y<192&&!(x>=162&&x<=258&&y>=85);
+ const [cx,cy,w,a]=panel,dx=x-cx,dy=y-cy,lx=Math.cos(a)*dx+Math.sin(a)*dy,ly=-Math.sin(a)*dx+Math.cos(a)*dy;
+ return ly<=28&&!(Math.abs(lx)<Math.max(28,w*1.5)&&ly>-32);
+}
+const jerseyDigits={
+ '0':'M12 0H68L80 12V128L68 140H12L0 128V12Z M24 24V116H56V24Z',
+ '1':'M24 0H56V116H76V140H8V116H28V28H4V12Z',
+ '2':'M12 0H68L80 12V66L24 110V116H80V140H0V98L56 54V24H24V42H0V12Z',
+ '3':'M0 0H68L80 12V58L68 70L80 82V128L68 140H0V116H56V84H24V58H56V24H0Z',
+ '4':'M44 0H74V86H80V110H74V140H48V110H0V86Z M28 86H48V40Z',
+ '5':'M0 0H80V24H24V54H68L80 66V128L68 140H0V116H56V80H0Z',
+ '6':'M12 0H80V24H24V54H68L80 66V128L68 140H12L0 128V12Z M24 80V116H56V80Z',
+ '7':'M0 0H80V28L42 140H14L54 24H0Z',
+ '8':'M12 0H68L80 12V58L68 70L80 82V128L68 140H12L0 128V82L12 70L0 58V12Z M24 24V56H56V24Z M24 84V116H56V84Z',
+ '9':'M12 0H68L80 12V128L68 140H0V116H56V86H12L0 74V12Z M24 24V60H56V24Z'
+};
+function makeStamp(identity,light){
+ const stamp=document.createElement('canvas');stamp.width=256;stamp.height=288;const c=stamp.getContext('2d');c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';c.fillStyle=light?'#152b43':'#fffdf2';c.strokeStyle=light?'#f8f6ee':'#17283b';c.lineWidth=2;
+ if(identity.name){const letters=[...identity.name],step=228/letters.length;c.font='800 72px "Noto Sans CJK KR", "Malgun Gothic", sans-serif';for(let i=0;i<letters.length;i++){const t=letters.length===1?0:i/(letters.length-1)-.5;c.save();c.translate(128+(i-(letters.length-1)/2)*step,46+32*t*t);c.rotate(t*.3);c.strokeText(letters[i],0,0,step*.92);c.fillText(letters[i],0,0,step*.92);c.restore()}}
+ if(identity.number){const digits=[...identity.number],scaleX=Math.min(1.3,222/(digits.length*88-8)),scaleY=1.28,total=(digits.length*88-8)*scaleX;c.save();c.translate((256-total)/2,102);c.scale(scaleX,scaleY);for(let i=0;i<digits.length;i++){const path=new Path2D(jerseyDigits[digits[i]]);c.save();c.translate(i*88,0);c.stroke(path);c.fill(path,'evenodd');c.restore()}c.restore()}
+ return c.getImageData(0,0,256,288).data;
+}
+const luminance=(data,i)=>(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722)/255;
+// Inverse cylindrical projection plus measured cloth-light gradients. Alpha is untouched.
 export function markUniformAtlas(image,identity,kind='pitcher',motion='swing',geometry=null){
- if(!identity.number&&!identity.name)return image;
+ if(kind==='batter'||!identity.number&&!identity.name)return image;
  const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
- const columns=canvas.width/384,count=canvas.height/384*columns;
- for(let i=0;i<count;i++){
-  const panel=kind==='whole'?wholePanels[i]:kind==='batter'?batPanels[motion]?.[i]:pitchPanels[Math.floor(i/10)]?.[i%10];if(!panel)continue;
-  let [x,y,width,angle]=panel;
-  if(geometry){const row=kind==='whole'?0:Math.floor(i/10),frame=kind==='whole'?5+i/7:i%10,lo=Math.floor(frame),hi=Math.ceil(frame),t=frame-lo,mix=rows=>rows[row][lo].map((v,k)=>v+(rows[row][hi][k]-v)*t),from=mix(geometry.reference),to=mix(geometry.bounds),sx=(to[2]-to[0])/(from[2]-from[0]),sy=(to[3]-to[1])/(from[3]-from[1]);x=to[0]+(x-from[0])*sx;y=to[1]+(y-from[1])*sy;width*=Math.min(1.25,Math.max(.65,sx));}
-  const ox=i%columns*384,oy=Math.floor(i/columns)*384,pixel=ctx.getImageData(Math.round(ox+x),Math.round(oy+y),1,1).data;if(pixel[3]<180)continue;
-  const light=(pixel[0]*.2126+pixel[1]*.7152+pixel[2]*.0722)>160;
-  ctx.save();ctx.translate(ox+x,oy+y);ctx.transform(Math.cos(angle),Math.sin(angle),kind==='pitcher'&&i%10>=7&&i%10<=8?-.3:0,1,0,0);ctx.beginPath();ctx.rect(-width/2-2,-18,width+4,34);ctx.clip();ctx.scale(identity.mirror?-1:1,1);ctx.globalCompositeOperation='source-atop';ctx.globalAlpha=.87;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.fillStyle=light?'#14273d':'#fff9e9';ctx.strokeStyle=light?'#f7f3e8':'#162333';
-  if(kind!=='batter'&&identity.name){ctx.font='700 5.5px "Noto Sans CJK KR", "Malgun Gothic", sans-serif';ctx.lineWidth=.35;ctx.strokeText(identity.name,0,-8.5,width*.88);ctx.fillText(identity.name,0,-8.5,width*.88)}
-  if(identity.number){ctx.font='900 '+(kind==='batter'?12:16)+'px Arial, sans-serif';ctx.lineWidth=.55;ctx.strokeText(identity.number,0,3,width*.82);ctx.fillText(identity.number,0,3,width*.82)}
-  ctx.restore();
+ const columns=canvas.width/384,count=canvas.height/384*columns,stamps=new Map();
+ for(let frame=0;frame<count;frame++){
+  const panel=uniformPanel(kind,frame,motion,geometry);if(!panel||kind==='pitcher'&&[3,4,5].includes(frame%10)||kind==='whole'&&frame<5)continue;const [cx,cy,baseWidth,angle]=panel,ox=frame%columns*384,oy=Math.floor(frame/columns)*384,source=ctx.getImageData(ox,oy,384,384),original=source.data,out=new Uint8ClampedArray(original),center=(Math.round(cy)*384+Math.round(cx))*4;if(original[center+3]<180)continue;
+  const mid=luminance(original,center),light=mid>.62,key=String(light);if(!stamps.has(key))stamps.set(key,makeStamp(identity,light,kind==='batter'));const stamp=stamps.get(key),width=Math.min(43,Math.max(21,baseWidth*1.24)),height=40,cos=Math.cos(angle),sin=Math.sin(angle),bend=.64;
+  const sample=(x,y,ch)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,at=(iy*256+ix)*4+ch;return (stamp[at]*(1-fx)+stamp[at+4]*fx)*(1-fy)+(stamp[at+1024]*(1-fx)+stamp[at+1028]*fx)*fy};
+  for(let y=Math.max(1,Math.floor(cy-40));y<Math.min(383,cy+40);y++)for(let x=Math.max(1,Math.floor(cx-43));x<Math.min(383,cx+43);x++){
+   const at=(y*384+x)*4;if(original[at+3]<210)continue;const dx=x-cx,dy=y-cy,lx=cos*dx+sin*dy,ly=-sin*dx+cos*dy,v0=ly/height,perspective=1-.12*(v0+.5),argument=lx/(width*.5*perspective)*Math.sin(bend);if(Math.abs(argument)>=Math.sin(bend))continue;
+   const lum=luminance(original,at),gx=luminance(original,at+4)-luminance(original,at-4),gy=luminance(original,at+1536)-luminance(original,at-1536),u=Math.asin(argument)/(2*bend),v=v0-.11*(u*u-.12)+Math.max(-.045,Math.min(.045,gy*.2));let su=u+Math.max(-.035,Math.min(.035,gx*.14)),sv=v;
+   if(identity.mirror)su=-su;const tx=(su+.5)*255,ty=(sv+.5)*287;if(tx<1||tx>=254||ty<1||ty>=286)continue;
+   const alpha=sample(tx,ty,3)/255*.97;if(alpha<.01)continue;const shade=Math.max(.48,Math.min(1.12,lum/Math.max(.15,mid))),inkShade=.52+.48*shade;
+   for(let c=0;c<3;c++)out[at+c]=Math.round(original[at+c]*(1-alpha)+Math.min(255,sample(tx,ty,c)*inkShade)*alpha);
+  }
+  source.data.set(out);ctx.putImageData(source,ox,oy);
  }
  return canvas;
 }
