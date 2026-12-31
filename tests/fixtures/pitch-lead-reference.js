@@ -1,6 +1,6 @@
 function bePitchLeadReference(pitcherId,batterId,batHand,type,calling,count,profile){
  const balls=Number(count?.balls)||0,strikes=Number(count?.strikes)||0,index=Number(count?.pitchIndex)||0,previous=count?.previous;
- const left=batHand==='좌타',outside=left?68:32,trait=pitchTrait(type),best=Number(profile?.best??-1);
+ const left=batHand==='좌타',outside=left?32:68,trait=pitchTrait(type),best=Number(profile?.best??-1);
  let seed=2166136261;for(const c of [pitcherId,batterId,type,balls,strikes,index,previous?.zoneX,previous?.zoneY].join('|'))seed=Math.imul(seed^c.charCodeAt(0),16777619)>>>0;
  const candidates=[];
  for(const x of [32,50,68])for(const y of [32,50,68]){

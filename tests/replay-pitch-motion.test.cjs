@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),crypto=require('node:crypto'),c=require('./helpers/game-context.cjs')(),run=s=>vm.runInContext(s,c);
 assert.ok(run("beBroadcastPitchPath({type:'슬라이더',delivery:'언더핸드',throwHand:'좌투',releaseX:581.25,releaseY:442.5},330,290,360,210)").startsWith('M581.3 442.5 C'));
-assert.equal(run("beReplayLeadLabel({x:32,y:50},'우타')"),'바깥쪽');
-assert.equal(run("beReplayLeadLabel({x:68,y:50},'좌타')"),'바깥쪽');
+assert.equal(run("beReplayLeadLabel({x:32,y:50},'우타')"),'몸쪽');
+assert.equal(run("beReplayLeadLabel({x:68,y:50},'좌타')"),'몸쪽');
 (async()=>{
  const {pitchFrame,framePlacement,PITCH_SHEET,PITCH_UNIFORM_MANIFEST,PITCH_FRAME_PHASES}=await import('../broadcast-actors.mjs');
  const original=fs.readFileSync('assets/broadcast/motion/pitcher-complete.png');

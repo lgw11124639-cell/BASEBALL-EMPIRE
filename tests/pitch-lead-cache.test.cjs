@@ -4,4 +4,4 @@ vm.runInContext(`state=world(0);var originalState=JSON.stringify(state);var type
 assert.equal(vm.runInContext('matches',c),30000);
 assert.equal(vm.runInContext('JSON.stringify(state)===originalState',c),true,'memoization cannot write game state');
 assert.ok(vm.runInContext('bePitchLeadCandidates.size<=256&&bePitchLeadSeeds.size<=1024',c),'all pure caches remain bounded after eviction');
-console.log('PASS 30,000 pitch targets identical to prior engine across count, pitch, batter, command, sequence, best-zone and cache evictions; no game state writes');
+console.log('PASS 30,000 pitch targets match the uncached current-coordinate reference across count, pitch, batter, command, sequence, best-zone and cache evictions; no game state writes');

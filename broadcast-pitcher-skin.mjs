@@ -7,3 +7,13 @@ export const PITCHER_SKIN_SHADER=`uniform sampler2D beSkinReferenceArt;uniform f
 vec4 beTintReferenceSkin(vec4 c,vec2 q){if(c.a<.001||beSkinEnabled<.5)return c;q=q*beSkinMap.xy+beSkinMap.zw;vec4 ref=texture2D(beSkinReferenceArt,(vec2(mod(frame,columns),floor(frame/columns))*384.+q)/atlasSize);if(ref.a<.8)return c;vec3 rgb=ref.rgb/ref.a;if(!(rgb.r>rgb.g&&rgb.g>rgb.b&&rgb.r>0.))return c;float sat=(rgb.r-rgb.b)/rgb.r;
 float w=smoothstep(.10,.18,sat)*(1.-smoothstep(.68,.78,sat))*smoothstep(.012,.035,rgb.r-rgb.g)*smoothstep(.008,.025,rgb.g-rgb.b)*(1.-smoothstep(1.9,2.25,rgb.r/max(rgb.g,.01)));
 float shade=clamp(dot(rgb,vec3(.2126,.7152,.0722))/max(.1,beSkinLevel),.52,1.18);return vec4(mix(c.rgb/c.a,clamp(beSkinTarget*shade,0.,1.),w)*c.a,c.a);}`;
+
+// Restrict restoration to neutral fill added in the inter-leg void. Opaque
+// original cloth, skin, and pixels outside the reference leg gap are untouched.
+export const PITCHER_GAP_SHADER=`uniform sampler2D beOriginalAlpha;uniform float beGapRepair,beReferenceHip;
+float beReferenceAlpha(vec2 q){return texture2D(beSkinReferenceArt,(vec2(mod(frame,columns),floor(frame/columns))*384.+q)/atlasSize).a;}
+vec4 beRepairPantsGap(vec4 c,vec2 q){if(beGapRepair<.5||c.a<.4)return c;vec2 r=q*beSkinMap.xy+beSkinMap.zw;if(r.y<beReferenceHip+16.)return c;vec3 rgb=c.rgb/c.a;if(abs(rgb.r-rgb.g)>.06||abs(rgb.g-rgb.b)>.08)return c;
+float original=texture2D(beOriginalAlpha,(vec2(mod(frame,columns),floor(frame/columns))*384.+q)/atlasSize).a;if(original>.2)return c;
+float gap=beReferenceAlpha(r);if(gap>.08)return c;
+float left=max(max(beReferenceAlpha(r-vec2(8.,0.)),beReferenceAlpha(r-vec2(16.,0.))),max(beReferenceAlpha(r-vec2(32.,0.)),beReferenceAlpha(r-vec2(64.,0.))));
+float right=max(max(beReferenceAlpha(r+vec2(8.,0.)),beReferenceAlpha(r+vec2(16.,0.))),max(beReferenceAlpha(r+vec2(32.,0.)),beReferenceAlpha(r+vec2(64.,0.))));return left>.6&&right>.6?vec4(0.):c;}`;

@@ -21151,3 +21151,68 @@ main.game-shell .record-room { padding: 26px !important; }
  .lineup-grid-cell,[role=table] :is([role=cell],[role=columnheader]){text-align:center!important;justify-content:center!important;border-inline-end:1px solid #c6d6e1!important}
  .lineup-grid-cell:last-child{border-inline-end:0!important}
 }
+/* Replay logs and duplicate catcher instructions are intentionally out of view. */
+#be-replay-overlay .be-replay-history,#be-replay-overlay #be-catcher-lead,#be-replay-overlay .be-zone-lead-note{display:none!important}
+#be-replay-overlay .be-stadium[data-pitch-hand=left] .be-broadcast-zone-grid,#be-replay-overlay .be-live-zone-zoom[data-camera=left] .be-live-zone-grid{direction:rtl}
+#be-replay-overlay .be-broadcast-zone-grid>span,#be-replay-overlay .be-live-zone-grid>span{direction:ltr}
+@layer be-count-layout{
+ #be-replay-overlay .be-replay-side-count{position:static!important;inset:auto!important;transform:none!important;width:100%!important;max-width:none!important;display:grid!important;grid-template-columns:64px minmax(0,1fr);grid-column:1/-1;gap:8px;align-items:center;padding:10px!important;margin:0;box-shadow:none;pointer-events:auto}
+ #be-replay-overlay .be-broadcast-duel>.be-replay-side-count{grid-column:1;grid-row:4}
+ #be-replay-overlay .be-replay-side-count #be-replay-bases{position:relative;width:58px;height:48px;margin:0;flex:none}
+ #be-replay-overlay .be-replay-side-count .be-diamond-base{width:13px;height:13px;border-color:#a5c0cb;background:#4c6479}
+ #be-replay-overlay .be-replay-side-count .be-diamond-base.on{background:#f1c568;border-color:#fff0b8}
+ #be-replay-overlay .be-replay-side-count .be-diamond-plate{color:#e9f1ec;font-size:11px}
+ #be-replay-overlay .be-replay-side-count #be-replay-inning{display:block;font-size:14px!important;line-height:1.5;color:#fff!important}
+ #be-replay-overlay .be-replay-side-count #be-replay-count{display:block;margin:0 0 3px;font-size:12px!important;color:#dcebf0}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps{display:flex;gap:3px;margin:0;font-size:12px;color:#dcebf0}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps>span{display:flex;align-items:center;gap:7px}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps i{width:9px;height:9px;background:#557082;border:0}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps>span:nth-child(1) i.on{background:#85d4ad}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps>span:nth-child(2) i.on{background:#f0d17e}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps>span:nth-child(3) i.on{background:#ed9994}
+}
+@media(min-width:1000px) and (max-height:850px){
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom{padding:8px}
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom .be-live-zone-plot{width:112px!important;height:145.6px!important}
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom summary{padding-bottom:6px}
+}
+@layer be-count-layout{#be-replay-overlay .be-replay-side-count .be-count-lamps{flex-direction:column!important}}
+#be-replay-overlay .be-live-zone-grid{left:25.384615%!important;top:25.384615%!important;width:49.230769%!important;height:49.230769%!important}
+#be-replay-overlay .be-live-zone-grid>span{font-size:12px!important}
+#be-replay-overlay .be-zone-lead-target{filter:drop-shadow(0 0 1px #001521)}
+@media(min-width:1000px){#be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom .be-live-zone-plot{width:190px!important;height:247px!important}}
+@media(min-width:1000px) and (max-height:850px){#be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom .be-live-zone-plot{width:130px!important;height:169px!important}#be-replay-overlay .be-live-zone-grid>span{font-size:10px!important}}
+@layer be-table-layout{
+ .lineup-grid-head{align-items:stretch!important}
+ .lineup-grid-head>span{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;border-inline-end:1px solid #c6d6e1!important}
+ .lineup-grid-head>span:last-child{border-inline-end:0!important}
+ .lineup-grid-columns .lineup-grid-section :is(.lineup-grid-head,.lineup-grid-row){padding:0 2px!important;column-gap:0!important}
+ .lineup-grid-head>span,.lineup-grid-cell{padding:10px 4px!important;box-sizing:border-box!important}
+ .lineup-grid-section>h3,table>caption{text-align:center!important}
+}
+#be-replay-overlay.be-game-complete>.be-replay-controls,#be-replay-overlay.be-game-complete .be-broadcast-duel,#be-replay-overlay.be-game-complete .be-stadium-scene,#be-replay-overlay.be-game-complete .be-stadium-footer{display:none!important}
+#be-replay-overlay.be-game-complete .be-replay-stage{display:block!important}
+#be-replay-overlay.be-game-complete .be-game-end-overlay{position:relative!important;inset:auto!important;min-height:clamp(320px,calc(100dvh - 180px),700px);box-sizing:border-box;padding:32px 20px;gap:18px;background:linear-gradient(135deg,#092337,#18495b)!important;pointer-events:auto}
+#be-replay-overlay .be-game-end-overlay>strong{font-size:clamp(30px,4vw,54px)}
+#be-replay-overlay .be-game-end-score{font-size:clamp(24px,3vw,40px);font-variant-numeric:tabular-nums}
+#be-replay-overlay .be-game-end-records{max-width:760px;gap:18px}
+#be-replay-overlay .be-game-end-records p{padding:18px 12px;background:#ffffff0d}
+#be-replay-overlay .be-game-end-records small{font-size:13px}
+#be-replay-overlay .be-game-end-records b{font-size:21px}
+#be-replay-overlay .be-game-end-records span{font-size:15px}
+#be-replay-overlay .be-end-records-button{padding:11px 24px;border:1px solid #b8d5df;border-radius:8px;background:#f3fafc;color:#174557;font-size:14px;font-weight:700}
+@layer be-count-layout{
+ #be-replay-overlay .be-replay-side-count .be-count-lamps{line-height:14px!important}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps>span{height:14px;min-height:0;margin:0}
+}
+@layer be-count-layout{
+ #be-replay-overlay .be-replay-side-count #be-replay-inning{margin:0!important}
+ #be-replay-overlay .be-replay-side-count #be-replay-count{margin:0 0 3px!important;line-height:16px!important}
+ #be-replay-overlay .be-replay-side-count .be-count-lamps{display:flex!important;gap:3px!important}
+ #be-replay-overlay .be-replay-side-count #be-replay-bases{width:58px!important;height:53px!important;position:relative!important;inset:auto!important;transform:none!important}
+ #be-replay-overlay .be-replay-side-count .be-diamond-base{width:13px!important;height:13px!important}
+ #be-replay-overlay .be-replay-side-count .be-diamond-second{left:24px!important;top:0!important}
+ #be-replay-overlay .be-replay-side-count .be-diamond-third{left:3px!important;top:20px!important}
+ #be-replay-overlay .be-replay-side-count .be-diamond-first{left:45px!important;top:20px!important;right:auto!important}
+ #be-replay-overlay .be-replay-side-count .be-diamond-plate{left:25px!important;top:38px!important;bottom:auto!important;transform:none!important}
+}

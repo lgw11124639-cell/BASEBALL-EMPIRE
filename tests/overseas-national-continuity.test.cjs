@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),c=require('./helpers/game-context.cjs')(),run=s=>vm.runInContext(s,c);
+run(`state=world(0);state.year=2026;state.seasonStartDate='2026-01-01';state.day=1;const p=state.players.find(p=>p.position==='P'&&!p.foreignPlayer);ensureProfile(p);p.age=25;p.profile.skills.stuff=95;p.nationalTeamHistory=[{year:2025,event:'WBC'}];const original=structuredClone(p),transfer={id:p.id,name:p.name,position:p.position,nationality:'KR',fromTeamId:p.teamId,league:'MLB',club:'해외 구단',startYear:2026,contract:{years:3},player:p};state.players=state.players.filter(x=>x.id!==p.id);state.international={overseasTransfers:[transfer]};const before=JSON.stringify(p);`);
+assert.equal(run('beStoredPlayer(p.id)===p'),true);assert.equal(run('beNationalPlayerPool().includes(p)'),true);
+assert.equal(run('beNationalClubName(p)'),'MLB 해외 구단');
+const detail=run('playerDetail(p)');for(const name of ['overview','scout','record','career','medical'])assert.ok(detail.includes('data-profile-tab="'+name+'"'));assert.ok(detail.includes('MLB · 해외 구단'));assert.ok(detail.includes('선수 인적 사항'));assert.equal(run('JSON.stringify(p)'),run('before'));
+run('nationalTeamPreparationDay()');assert.equal(run("state.nationalTeamPreparations['2026-WBC'].preliminary.includes(p.id)"),true);
+assert.equal(run('beStoredPlayer(p.id).nationalTeamHistory[0].year'),2025);
+run('p.profile.injury={days:10}');assert.equal(run('beNationalPlayerPool().includes(p)'),false);run('p.profile.injury.days=0;p.retired=true');assert.equal(run('beNationalPlayerPool().includes(p)'),false);run('p.retired=false;transfer.status="복귀"');assert.equal(run('beNationalPlayerPool().includes(p)'),false);
+run(`delete transfer.status;state.seasonStartDate='2026-01-01';state.day=60;nationalTeamTournamentDay();`);
+assert.equal(run("state.nationalTeamResults['2026-WBC'].players.includes(p.id)"),true);assert.equal(run("p.nationalTeamHistory.some(h=>h.year===2026&&h.event==='WBC')"),true);assert.equal(run('beStoredPlayer(p.id)===p'),true);
+console.log('PASS overseas Korean call-up eligibility, original profile/history identity, five profile tabs and injury/retirement/return exclusions');
