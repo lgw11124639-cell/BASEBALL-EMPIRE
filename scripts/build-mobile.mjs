@@ -26,7 +26,8 @@ export function mobileSource(source){
  // Observe a loaded world through the existing title menu rather than auto-entering.
  replaceOnce("await cloudGate(async data=>{state=data;if(data){entryMode='game';tab='home';render()}else{entryMode='title';render()}})","await cloudGate(async data=>{state=data;entryMode='title';tab='home';render()})");
  replaceOnce("async function advanceSeason(holdGameDay=false,source='manual'){", "async function advanceSeason(holdGameDay=false,source='manual'){if(window.beOfflineMobile&&!holdGameDay)return beAdvanceMobileDay(source);");
- replaceOnce("function toggleAutoSeason(){if(autoSeasonRunning){stopAutoSeason();beRefreshAutoProgress();return}","function toggleAutoSeason(){if(autoSeasonRunning){stopAutoSeason();if(!seasonStepBusy&&!document.querySelector('#game-news-overlay, #player-overlay'))render();beRefreshAutoProgress();return}");
+ // The shared range controller waits for the worker commit and preserves open articles.
+ if(!source.includes('function beStopProgress(){')||!source.includes('function beCompleteProgress(reason){'))throw Error('Mobile progress controller boundary changed');
  const boot=source.lastIndexOf('(async()=>{try{app.innerHTML=');
  if(boot<0)throw Error('Mobile bootstrap missing');
  return source.slice(0,boot)+dayUi+'\n'+backupUi+'\n'+source.slice(boot);

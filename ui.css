@@ -21216,3 +21216,10 @@ main.game-shell .record-room { padding: 26px !important; }
  #be-replay-overlay .be-replay-side-count .be-diamond-first{left:45px!important;top:20px!important;right:auto!important}
  #be-replay-overlay .be-replay-side-count .be-diamond-plate{left:25px!important;top:38px!important;bottom:auto!important;transform:none!important}
 }
+/* Calendar-range actions stay visible while the authoritative day is saved. */
+.be-season-controls{flex-wrap:wrap}
+.be-range-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.be-range-controls button{white-space:nowrap;min-height:42px;padding:10px 15px}
+.be-progress-status{padding:12px 16px;margin:10px 0;border:1px solid #b6d5ce;border-radius:10px;background:#edf7f3;color:#245b4e;font-weight:700;font-variant-numeric:tabular-nums}
+.be-progress-status[hidden],#progress-stop[hidden]{display:none!important}
+@media(max-width:600px){.be-season-controls .be-range-controls{width:100%;display:grid;grid-template-columns:1fr 1fr}.be-range-controls #progress-next-event{grid-column:1/-1}.be-range-controls #progress-stop{grid-column:1/-1}.be-range-controls button{padding:11px 8px;min-width:0}.be-progress-status{font-size:13px;line-height:1.6}}
