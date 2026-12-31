@@ -12,6 +12,9 @@ const pitchPanels=[
 ];
 const wholePanels=[[187,211,24,-.1],[188,211,24,-.06],[194,211,25,0],[204,207,20,.1],[205,207,19,.15],[202,208,25,.2],[202,207,28,.22],[206,205,30,.22]];
 const batPanels={swing:[[213,145,22,-.2],[213,146,22,-.2],[221,147,22,-.15],[210,145,22,.1]],bunt:[[213,145,22,-.2],[213,145,22,-.2],[213,145,22,-.2],[213,145,22,-.2]]};
+export function uniformPanelScale(kind,index,geometry=null){
+ if(!geometry)return [1,1];const row=kind==='whole'?0:Math.floor(index/10),frame=kind==='whole'?5+index/7:index%10,lo=Math.floor(frame),hi=Math.ceil(frame),t=frame-lo,mix=rows=>rows[row][lo].map((v,k)=>v+(rows[row][hi][k]-v)*t),from=mix(geometry.reference),to=mix(geometry.bounds);return [(to[2]-to[0])/(from[2]-from[0]),(to[3]-to[1])/(from[3]-from[1])];
+}
 export function uniformPanel(kind,index,motion='swing',geometry=null){
  const panel=kind==='whole'?wholePanels[index]:kind==='batter'?batPanels[motion]?.[index]:pitchPanels[Math.floor(index/10)]?.[index%10];if(!panel)return null;let [x,y,width,angle]=panel;
  if(geometry){const row=kind==='whole'?0:Math.floor(index/10),frame=kind==='whole'?5+index/7:index%10,lo=Math.floor(frame),hi=Math.ceil(frame),t=frame-lo,mix=rows=>rows[row][lo].map((v,k)=>v+(rows[row][hi][k]-v)*t),from=mix(geometry.reference),to=mix(geometry.bounds),sx=(to[2]-to[0])/(from[2]-from[0]),sy=(to[3]-to[1])/(from[3]-from[1]);x=to[0]+(x-from[0])*sx;y=to[1]+(y-from[1])*sy;width*=Math.min(1.25,Math.max(.65,sx));}
@@ -40,6 +43,9 @@ function makeStamp(identity,light){
  if(identity.number){const digits=[...identity.number],scaleX=Math.min(1.3,222/(digits.length*88-8)),scaleY=1.28,total=(digits.length*88-8)*scaleX;c.save();c.translate((256-total)/2,102);c.scale(scaleX,scaleY);for(let i=0;i<digits.length;i++){const path=new Path2D(jerseyDigits[digits[i]]);c.save();c.translate(i*88,0);c.stroke(path);c.fill(path,'evenodd');c.restore()}c.restore()}
  return c.getImageData(0,0,256,288).data;
 }
+export function uniformBackVisible(kind,index){return kind!=='batter'&&!(kind==='pitcher'&&[3,4,5].includes(index%10))&&!(kind==='whole'&&index<5)}
+export function uniformMarkingTexture(identity){const canvas=document.createElement('canvas');canvas.width=512;canvas.height=288;const ctx=canvas.getContext('2d');for(let i=0;i<2;i++){const image=ctx.createImageData(256,288);image.data.set(makeStamp(identity,Boolean(i)));ctx.putImageData(image,i*256,0)}return canvas}
+
 const luminance=(data,i)=>(data[i]*.2126+data[i+1]*.7152+data[i+2]*.0722)/255;
 // Inverse cylindrical projection plus measured cloth-light gradients. Alpha is untouched.
 export function markUniformAtlas(image,identity,kind='pitcher',motion='swing',geometry=null){
@@ -48,7 +54,7 @@ export function markUniformAtlas(image,identity,kind='pitcher',motion='swing',ge
  const columns=canvas.width/384,count=canvas.height/384*columns,stamps=new Map();
  for(let frame=0;frame<count;frame++){
   const panel=uniformPanel(kind,frame,motion,geometry);if(!panel||kind==='pitcher'&&[3,4,5].includes(frame%10)||kind==='whole'&&frame<5)continue;const [cx,cy,baseWidth,angle]=panel,ox=frame%columns*384,oy=Math.floor(frame/columns)*384,source=ctx.getImageData(ox,oy,384,384),original=source.data,out=new Uint8ClampedArray(original),center=(Math.round(cy)*384+Math.round(cx))*4;if(original[center+3]<180)continue;
-  const mid=luminance(original,center),light=mid>.62,key=String(light);if(!stamps.has(key))stamps.set(key,makeStamp(identity,light,kind==='batter'));const stamp=stamps.get(key),width=Math.min(43,Math.max(21,baseWidth*1.24)),height=40,cos=Math.cos(angle),sin=Math.sin(angle),bend=.64;
+  const mid=luminance(original,center),light=mid>.62,key=String(light);if(!stamps.has(key))stamps.set(key,makeStamp(identity,light,kind==='batter'));const stamp=stamps.get(key),panelScale=uniformPanelScale(kind,frame,geometry),width=Math.min(43*panelScale[0],Math.max(15*panelScale[0],baseWidth*1.15)),height=36*panelScale[1],cos=Math.cos(angle),sin=Math.sin(angle),bend=.64;
   const sample=(x,y,ch)=>{const ix=Math.floor(x),iy=Math.floor(y),fx=x-ix,fy=y-iy,at=(iy*256+ix)*4+ch;return (stamp[at]*(1-fx)+stamp[at+4]*fx)*(1-fy)+(stamp[at+1024]*(1-fx)+stamp[at+1028]*fx)*fy};
   for(let y=Math.max(1,Math.floor(cy-40));y<Math.min(383,cy+40);y++)for(let x=Math.max(1,Math.floor(cx-43));x<Math.min(383,cx+43);x++){
    const at=(y*384+x)*4;if(original[at+3]<210)continue;const dx=x-cx,dy=y-cy,lx=cos*dx+sin*dy,ly=-sin*dx+cos*dy,v0=ly/height,perspective=1-.12*(v0+.5),argument=lx/(width*.5*perspective)*Math.sin(bend);if(Math.abs(argument)>=Math.sin(bend))continue;

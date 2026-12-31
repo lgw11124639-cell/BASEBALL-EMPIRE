@@ -21031,3 +21031,42 @@ main.game-shell .record-room { padding: 26px !important; }
  #game-news-overlay.front-report-overlay .be-analysis-table{display:table!important;width:100%!important;max-width:none!important}
  #game-news-overlay.front-report-overlay .be-analysis-table caption{width:auto!important}
 }
+
+/* Desktop live broadcast: use the viewport and keep the camera proportions. */
+@media(min-width:1000px){
+ #be-replay-overlay>.be-replay-dialog{width:100%!important;max-width:none!important;margin:0!important;padding:0 20px 18px!important}
+ #be-replay-overlay>.be-replay-controls{padding:8px 20px 10px!important}
+ #be-replay-overlay .be-replay-stage{display:grid!important;grid-template-columns:minmax(0,1fr) 280px;align-items:start;gap:16px;width:100%;max-width:none!important}
+ #be-replay-overlay .be-stadium{width:100%!important;max-width:none!important;margin:0!important;border-radius:10px}
+ #be-replay-overlay .be-stadium-scene{width:min(100%,calc((100dvh - 310px)*18/13))!important;max-width:none!important;margin-inline:auto;aspect-ratio:18/13}
+ #be-replay-overlay .be-broadcast-duel{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px;margin:0!important;align-self:stretch;align-content:start}
+ #be-replay-overlay .be-broadcast-duel>section{min-width:0}
+ #be-replay-overlay .be-replay-dialog>header{padding:14px 0!important}
+}
+@media(min-width:1000px){
+ #be-replay-overlay>.be-replay-dialog{display:grid!important;grid-template-columns:minmax(0,1fr) 280px;grid-template-rows:60px 86px minmax(0,1fr);gap:12px 16px;align-content:stretch}
+ #be-replay-overlay .be-replay-dialog>header{grid-column:1/-1;grid-row:1;margin:0!important;padding:8px 0!important;min-height:0!important;box-sizing:border-box}
+ #be-replay-overlay .be-replay-dialog>header h2{margin:2px 0!important;font-size:20px!important}
+ #be-replay-overlay .be-replay-scoreboard{grid-column:2;grid-row:2;margin:0!important;padding:8px!important;gap:8px!important;min-width:0}
+ #be-replay-overlay .be-replay-scoreboard .club-logo,#be-replay-overlay .be-replay-national-mark{width:28px!important;height:32px!important;font-size:16px!important}
+ #be-replay-overlay .be-replay-team{gap:5px!important}
+ #be-replay-overlay .be-replay-team>div>span{font-size:12px!important}
+ #be-replay-overlay .be-replay-team small,#be-replay-overlay .be-replay-score>span{display:none!important}
+ #be-replay-overlay .be-replay-score>strong{font-size:24px!important}
+ #be-replay-overlay .be-replay-innings{grid-column:1;grid-row:2;margin:0!important;min-width:0}
+ #be-replay-overlay .be-replay-innings :is(th,td){padding:6px 10px!important}
+ #be-replay-overlay .be-replay-stage{grid-column:1/-1;grid-row:3;margin:0!important;min-height:0;align-items:start}
+ #be-replay-overlay .be-stadium-scene{width:min(100%,calc((100dvh - 380px)*18/13))!important}
+ #be-replay-overlay #be-replay-status{display:none!important}
+ #be-replay-overlay .be-replay-history{grid-column:2;grid-row:3;align-self:end;z-index:10;max-height:35%;overflow:auto;margin:0;background:#eef2f5}
+ #be-replay-overlay #be-replay-finish{grid-column:1/-1;grid-row:4}
+}
+@media(min-width:1000px){
+ #be-replay-overlay .be-inning-row{height:27px!important;min-height:0!important}
+ #be-replay-overlay .be-inning-row>*{height:27px!important;min-height:0!important;box-sizing:border-box;padding:3px 5px!important;line-height:20px!important}
+ #be-replay-overlay .be-replay-scoreboard .be-replay-team{display:flex!important;min-width:0!important;gap:4px!important;justify-content:flex-start!important}
+ #be-replay-overlay .be-replay-scoreboard .be-replay-team--home{justify-content:flex-end!important}
+ #be-replay-overlay .be-replay-scoreboard .be-replay-team>div{display:block!important;min-width:0!important;flex:1}
+ #be-replay-overlay .be-replay-scoreboard .be-replay-team>div>span{display:block!important;white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;line-height:20px!important}
+ #be-replay-overlay .be-replay-scoreboard .club-logo,#be-replay-overlay .be-replay-scoreboard .be-replay-national-mark{flex:0 0 24px!important;width:24px!important;height:28px!important}
+}
