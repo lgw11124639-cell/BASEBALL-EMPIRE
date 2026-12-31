@@ -1,0 +1,563 @@
+{
+  "version": "2.3.75",
+  "build": "20261101-mobile-wrap01",
+  "mobileWidths": [
+    320,
+    360,
+    390,
+    430
+  ],
+  "screenChecks": 88,
+  "pageOverflow": false,
+  "unhandledErrors": 0,
+  "analysisWidths": [
+    320,
+    360,
+    390,
+    430,
+    1280,
+    1920
+  ],
+  "analysisTitleCentered": true,
+  "analysisTitleClearsCloseButton": true,
+  "analysisStickyContextColumn": true,
+  "analysisCaptionRemainsVisible": true,
+  "analysisSaveUnchanged": true,
+  "profileWidths": [
+    1080,
+    390,
+    320
+  ],
+  "profileTabsAndScrollPreserved": true,
+  "mobilePackageTestsPassed": 25,
+  "screens": [
+    {
+      "width": 320,
+      "label": "home",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "roster",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "news",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "league",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "fa",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "national",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "home-progress",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-finance",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-marketing",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-departments",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-staff",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-analysis",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "ops-reports",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "replay",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "profile-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "profile-scout",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "profile-record",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "profile-career",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "profile-medical",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "fa-choice",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 320,
+      "label": "fa-protection",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "home",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "roster",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "news",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "league",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "fa",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "national",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "home-progress",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-finance",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-marketing",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-departments",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-staff",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-analysis",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "ops-reports",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "replay",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "profile-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "profile-scout",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "profile-record",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "profile-career",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "profile-medical",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "fa-choice",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 360,
+      "label": "fa-protection",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "home",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "roster",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "news",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "league",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "fa",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "national",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "home-progress",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-finance",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-marketing",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-departments",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-staff",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-analysis",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "ops-reports",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "replay",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "profile-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "profile-scout",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "profile-record",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "profile-career",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "profile-medical",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "fa-choice",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 390,
+      "label": "fa-protection",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "home",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "roster",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "news",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "league",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "fa",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "national",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "home-progress",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-finance",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-marketing",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-departments",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-staff",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-analysis",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "ops-reports",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "replay",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "profile-overview",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "profile-scout",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "profile-record",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "profile-career",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "profile-medical",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "fa-choice",
+      "pageOverflow": false,
+      "issues": []
+    },
+    {
+      "width": 430,
+      "label": "fa-protection",
+      "pageOverflow": false,
+      "issues": []
+    }
+  ]
+}

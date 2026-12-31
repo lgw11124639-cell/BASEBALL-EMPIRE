@@ -1,0 +1,3 @@
+const assert=require('node:assert/strict'),vm=require('node:vm'),c=require('./helpers/game-context.cjs')();
+for(const amount of [0,5000,33000000,798070000,1234567891234,-123456789,100000000,1000000000000]){c.amount=amount;const html=vm.runInContext('beMoneyMarkup(amount)',c),plain=vm.runInContext('formatKoreanWon(amount)',c);assert.equal(html.replace(/<[^>]+>/g,''),plain,'display grouping must preserve exact currency');assert.ok(!html.includes('>원<'),'currency suffix never stands alone');assert.ok(html.includes('be-money-part'));}
+console.log('PASS exact Korean currency values with unbroken numeric-unit groups');

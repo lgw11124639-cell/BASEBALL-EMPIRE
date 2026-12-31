@@ -21240,3 +21240,54 @@ html body nav.nav.shell-navigation{grid-template-columns:repeat(7,minmax(0,1fr))
 @media(max-width:700px){.be-club-home{grid-template-columns:1fr}.be-club-home-main,.be-club-home aside{padding:22px}.be-club-home h2{font-size:24px}.be-club-home-name{gap:14px}.be-club-home-record{gap:12px;font-size:12px}.be-club-home-record strong{font-size:22px}.be-club-home aside{display:none}.be-ops-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.be-ops-kpis>div{padding:14px 9px}.be-ops-kpis strong{font-size:17px}.be-ops-tabs button{padding:10px 14px}.be-jersey-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.be-owner-identity{gap:14px}.be-owner-identity h4{font-size:20px}.be-owner-monogram{width:65px;height:65px;font-size:20px}}
 
 @media(max-width:700px){.be-club-home aside{display:block;padding:18px 22px}.be-club-home aside>p{font-size:12px}.be-home-star{margin:10px 0}.be-home-star-number{font-size:44px}.be-home-star strong{font-size:20px}}
+/* Keep numeric values attached to their Korean currency units on narrow screens. */
+.be-money-part{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ .game-shell .game-header{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:start!important}
+ .game-shell .header-brand,.be-club-home-name>div,.be-owner-identity>div,.front-office-screen .fo-balance>div,.be-ops-kpis>div{min-width:0}
+ .game-shell .header-actions{width:auto!important;flex-direction:row!important;align-items:center!important;justify-content:flex-end!important}
+ .game-shell .header-actions .owner-label{display:none}
+ .front-office-screen .fo-balance strong{font-size:clamp(20px,5.2vw,27px)!important;line-height:1.55}
+ .be-club-home h2,.be-owner-identity h4,.be-ops-content h3,.be-ops-content h4{word-break:keep-all;overflow-wrap:anywhere}
+ .be-ops-kpis strong,.fo-finance-metric dd{word-break:normal;overflow-wrap:normal;line-height:1.65}
+ .be-ops-tabs button,.be-fa-choice-buttons button{white-space:normal;word-break:keep-all;line-height:1.5}
+ .be-club-home-links button{min-width:0;white-space:normal;word-break:keep-all;line-height:1.5}
+ .be-fa-choice-buttons button{flex-basis:100%;min-width:0}
+}
+@media(max-width:700px){
+ .game-shell .header-actions{display:contents!important}
+ .game-shell .header-brand{grid-column:1;grid-row:1}
+ .game-shell .header-actions .back-menu{grid-column:2;grid-row:1;justify-self:end}
+ .game-shell .header-actions .be-auto-progress:not([hidden]){grid-column:1/-1;grid-row:2;width:100%;white-space:normal;word-break:keep-all}
+}
+/* Mobile analysis keeps readable numbers and a sticky context column. */
+.be-analysis-table-wrap{container-type:inline-size}
+@media(max-width:700px){
+ .be-analysis{--be-analysis-label-col:112px;--be-analysis-number-col:78px;--be-analysis-wide-col:180px;--be-analysis-text-col:138px}
+ .be-analysis-document-header .section-kicker{display:block;line-height:1.7;overflow-wrap:anywhere}
+ .be-analysis-document-header h2,.be-analysis h3,.be-analysis h4{text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+ .be-analysis-document-header>p,.be-analysis-period,.be-analysis-note,.be-analysis-recommendation p{word-break:keep-all;overflow-wrap:anywhere;line-height:1.9}
+ .be-analysis-kpis{gap:9px}.be-analysis-kpis>article{padding:12px;align-items:center;text-align:center}.be-analysis-kpis strong{font-size:21px;line-height:1.4}.be-analysis-kpis span{overflow-wrap:anywhere}
+ .be-analysis .be-analysis-table :is(th,td){padding:10px 8px;line-height:1.75;font-size:12px}
+ .be-analysis .be-analysis-table thead th{white-space:normal;word-break:keep-all;overflow-wrap:anywhere;font-size:11px}
+ .be-analysis .be-analysis-table tbody th{white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+ .be-analysis .be-analysis-table caption{position:sticky;left:0;width:calc(100vw - 60px);width:100cqw;box-sizing:border-box;padding:12px 10px;white-space:normal;word-break:keep-all;text-align:center;line-height:1.7}
+ .be-analysis .be-analysis-detail>summary{padding:12px 10px;word-break:keep-all;overflow-wrap:anywhere}
+ .be-analysis .be-analysis-detail>.be-analysis-lazy{padding:10px}
+ #game-news-overlay .be-analysis-reader{padding:12px!important;max-width:100%!important}
+}
+.be-analysis-scroll-hint{display:none}
+@media(max-width:700px){
+ .be-club-operations .front-office-hero{text-align:center;align-items:center}
+ .be-club-operations .fo-heading,.be-club-operations .section-title{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+ .be-club-operations .fo-heading>div,.be-club-operations .section-title>div{width:100%;text-align:center}
+ .be-club-operations :is(.fo-heading,.section-title) :is(h2,h3,.section-kicker){text-align:center}
+ .be-club-operations :is(.fo-heading,.section-title)>span{display:block;margin:0;text-align:center}
+ .be-analysis-document-header{text-align:center}.be-analysis-staff{justify-content:center}.be-analysis-document-header>p{text-align:center}
+ .be-analysis-scroll-hint{display:block;padding:10px 12px;margin:14px 0 0;background:#f0f5f7;border-radius:8px;color:#4e6b78;font-size:11px;line-height:1.8;word-break:keep-all}
+ #game-news-overlay.front-report-overlay .game-news-dialog>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:start}
+ #game-news-overlay.front-report-overlay .game-news-dialog>header>div{display:contents}
+ #game-news-overlay.front-report-overlay .game-news-dialog>header small{grid-column:1;grid-row:1;align-self:center;word-break:keep-all;overflow-wrap:anywhere}
+ #game-news-overlay.front-report-overlay .game-news-dialog>header>button{grid-column:2;grid-row:1}
+ #game-news-overlay.front-report-overlay .game-news-dialog>header h2{grid-column:1/-1;grid-row:2;margin:0!important;width:100%;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+}

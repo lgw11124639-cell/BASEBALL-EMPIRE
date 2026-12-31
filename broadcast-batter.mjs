@@ -1,5 +1,5 @@
-import {markUniformAtlas,uniformIdentity,uniformSkinCoverage} from './broadcast-markings.mjs?v=20261101-club-ops01';
-import {normalizeAppearance,tintSkinPixels} from './broadcast-appearance.mjs?v=20261101-club-ops01';
+import {markUniformAtlas,uniformIdentity,uniformSkinCoverage} from './broadcast-markings.mjs?v=20261101-mobile-wrap01';
+import {normalizeAppearance,tintSkinPixels} from './broadcast-appearance.mjs?v=20261101-mobile-wrap01';
 // Register complete generated poses by their shoes, inside the painted batting box.
 import {uniformAtlas} from './broadcast-actors.mjs?v=20261101-wardrobe01';
 const cache=new Map();

@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
 const source=fs.readFileSync('app.js','utf8'),boot=source.lastIndexOf('(async()=>');
 const harness=source.slice(0,boot).replace(/^import .*;\s*$/m,'')+`
 state=world(0);state.day=10;state.beWatchedCompletedDay=10;for(const p of state.players)ensureProfile(p);
-state.history.retiredNumbers=[{playerId:13,name:state.players[12].name,teamId:0,number:7,year:2026}];state.history.hallOfFame=[{playerId:1,name:state.players[0].name,year:2026,teamId:1}];
+state.history.retiredNumbers=[{playerId:13,name:state.players[12].name,teamId:0,number:7,year:2026}];state.history.hallOfFame=[{playerId:1,name:state.players[0].name,year:2026,teamId:0}];
 const bat=(id,order)=>({id,name:state.players.find(p=>p.id===id).name,battingOrder:order,position:'지명타자 (임시)',atBats:4,hits:1,doubles:0,triples:0,homeRuns:0,runsBattedIn:1,runs:1,walks:0,stolenBases:0,groundedIntoDoublePlays:0,sacrificeFlies:0,fieldingErrors:0});
 const arm=id=>({id,name:state.players.find(p=>p.id===id).name,role:'선발',outs:21,strikeouts:7,hits:4,walks:1,earnedRuns:2,pitchCount:94,win:true});
 const game={day:9,year:2027,away:0,home:1,awayRuns:3,homeRuns:2,awayInnings:[0,0,0,3,0,0,0,0,0],homeInnings:[0,0,0,0,0,0,2,0,0],awayBatters:Array.from({length:9},(_,i)=>bat(13+i,i+1)),homeBatters:Array.from({length:9},(_,i)=>bat(83+i,i+1)),awayPitchers:[arm(1)],homePitchers:[arm(71)],broadcastEvents:[]};
