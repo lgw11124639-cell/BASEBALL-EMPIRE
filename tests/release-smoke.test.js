@@ -21,6 +21,9 @@ assert.ok(html.includes('update.js?v='+version.build),'updater cache key matches
 assert.ok(updater.includes("CURRENT='"+version.version+"'"),'displayed version matches manifest');
 assert.ok(updater.includes("BUILD='"+version.build+"'"),'updater build matches manifest');
 console.log('PASS: consistent versioned PWA app entry and updater');
+const deploy=fs.readFileSync(path.join(root,'.github/workflows/deploy-pages.yml'),'utf8'),mobileBuild=fs.readFileSync(path.join(root,'scripts/build-mobile.mjs'),'utf8');
+for(const file of ['broadcast-game-actor.mjs','broadcast-batter.mjs','broadcast-markings.mjs','broadcast-appearance.mjs','broadcast-pitcher-skin.mjs']){assert.ok(fs.existsSync(path.join(root,file)),file+' exists');assert.ok(deploy.includes(file),file+' is deployed to Pages');assert.ok(mobileBuild.includes(file),file+' is packaged for mobile');}
+console.log('PASS: complete renderer dependencies in web and mobile releases');
 for(const file of ['pitching-awards.test.js','minor-record-audit.test.js','minor-season-totals.test.js','inning-progression.test.js','day-save.test.js']){
   const result=spawnSync(process.execPath,[path.join(__dirname,file)],{encoding:'utf8',timeout:30000});
   if(result.stdout)process.stdout.write(result.stdout);

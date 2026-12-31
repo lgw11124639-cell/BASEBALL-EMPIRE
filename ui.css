@@ -21095,3 +21095,59 @@ main.game-shell .record-room { padding: 26px !important; }
  #be-replay-overlay.be-board-open .be-replay-innings{display:block!important}
  #be-replay-overlay #be-replay-finish{grid-row:3}
 }
+
+/* Bench instructions occupy their own row; camera readouts stay unobstructed. */
+#be-replay-overlay .be-stadium-footer>.be-manager-call{position:static!important;transform:none!important;width:auto!important;max-width:none!important;grid-column:1/-1;grid-row:auto;box-shadow:none;margin:0 0 3px;padding:5px 9px;font-size:11px;line-height:1.35}
+@media(min-width:1000px){
+ #be-replay-overlay .be-stadium-scene{width:100%!important;height:auto!important;max-height:clamp(300px,calc(100dvh - 250px),900px)!important;aspect-ratio:18/13!important;margin:0!important}
+ #be-replay-overlay .be-stadium[data-view=pitch] .be-stadium-pitch-background{object-fit:fill!important}
+ #be-replay-overlay .be-stadium-top{padding:14px 130px!important}
+ #be-replay-overlay #be-stadium-velocity{font-size:clamp(25px,3vw,44px)!important;line-height:1.15!important}
+ #be-replay-overlay #be-stadium-pitch-type{font-size:clamp(16px,1.4vw,22px)!important}
+}
+@media(min-width:1000px){
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom{display:block!important;position:relative;grid-column:1;align-self:start;padding:12px;margin:0;border:1px solid #c9dbe3;border-radius:10px;background:#f5f9fb;color:#21465a;z-index:1}
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom summary{pointer-events:none;cursor:default;border:0;padding:0 0 10px;font:700 12px system-ui,sans-serif;color:#21465a;white-space:normal}
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom .be-live-zone-plot{position:relative!important;inset:auto!important;width:150px!important;height:195px!important;margin:auto;box-shadow:none}
+}
+#be-replay-overlay .be-live-zone-zoom .be-zone-key,#be-replay-overlay .be-live-zone-zoom .be-zone-lead-note{display:none}
+@media(min-width:1000px){
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom :is(.be-zone-key,.be-zone-lead-note){display:block;margin:9px 0 0;font-size:11px;line-height:1.5;color:#36576b}
+ #be-replay-overlay .be-zone-key>span{color:#176c73;font-weight:700}
+}
+@media(min-width:1000px){
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom{grid-column:1!important;grid-row:3!important}
+ #be-replay-overlay .be-broadcast-duel>.be-live-zone-zoom[open] summary{background:transparent}
+ #be-replay-overlay .be-stadium[data-view=pitch] .be-stadium-footer{grid-template-columns:minmax(0,1fr) minmax(220px,1fr)}
+ #be-replay-overlay .be-stadium[data-view=pitch] .be-stadium-result{grid-column:1}
+ #be-replay-overlay .be-stadium[data-view=pitch] .be-pitch-record-panel{grid-column:2}
+}
+/* A pitch is one readable row: pitch number, call, velocity and pitch type. */
+#be-replay-overlay #be-pitch-records li{display:flex!important;align-items:center;gap:9px;padding:3px 0;white-space:nowrap}
+#be-replay-overlay #be-pitch-records li>b{flex:0 0 auto;min-width:32px;width:auto;height:23px;padding:2px 6px;box-sizing:border-box;border-radius:5px;font:800 13px/19px system-ui,sans-serif;text-align:center;color:#102c40}
+#be-replay-overlay #be-pitch-records li>div{display:flex!important;flex-direction:row!important;align-items:baseline;gap:10px;min-width:0}
+#be-replay-overlay #be-pitch-records strong{font-size:16px!important;line-height:1.4;color:#fff;font-weight:800}
+#be-replay-overlay #be-pitch-records small{display:inline!important;font-size:14px!important;line-height:1.4;color:#e2edf5;white-space:nowrap}
+#be-replay-overlay #be-pitch-records .be-pitch-records-empty{font-size:12px;color:#d2e1ec}
+@media(max-width:999px){
+ #be-replay-overlay .be-stadium[data-view=pitch] .be-pitch-record-panel{grid-column:1/-1!important;grid-row:2!important}
+ #be-replay-overlay #be-pitch-records strong{font-size:15px!important}
+ #be-replay-overlay #be-pitch-records small{font-size:13px!important}
+}
+
+/* Important rules in a layer override older, unlayered table exceptions. */
+@layer be-table-layout{
+ table{border-collapse:collapse!important;border:1px solid #c6d6e1}
+ table :is(th,td){text-align:center!important;vertical-align:middle!important;border-inline-end:1px solid #c6d6e1!important;border-bottom:1px solid #d7e2e9!important}
+ table :is(th,td):last-child{border-inline-end:0!important}
+ table :is(th,td)>:is(button,a,div){text-align:center!important;justify-content:center!important}
+ .be-inning-row>*{text-align:center!important;border-inline-end:1px solid #c6d6e1!important}
+ .be-inning-row>:last-child{border-inline-end:0!important}
+}
+@layer be-table-layout{
+ .league-row{align-items:stretch!important;padding-block:0!important}
+ .league-row>span{display:flex!important;align-items:center!important;justify-content:center!important;text-align:center!important;padding-block:10px;border-inline-end:1px solid #c6d6e1!important}
+ .league-row>span:last-child{border-inline-end:0!important}
+ .lineup-grid-cell,[role=table] :is([role=cell],[role=columnheader]){text-align:center!important;justify-content:center!important;border-inline-end:1px solid #c6d6e1!important}
+ .lineup-grid-cell:last-child{border-inline-end:0!important}
+}

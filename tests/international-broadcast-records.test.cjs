@@ -1,10 +1,11 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
 const c=require('./helpers/game-context.cjs')(),run=s=>vm.runInContext(s,c);
 
-// Real pitch-by-pitch output; round seed 2 begins with the single used by the missing-event regression.
+// Select a real pitch-by-pitch fixture whose first event is the single removed below.
+// Country name pools can change player profiles without invalidating this regression.
 run(`state=world(0);state.day=100;state.gameResults=[];
  const recordRoster=state.players.filter(p=>p.teamId===0&&!p.foreignPlayer&&!p.retired&&p.level==='1군');
- const recordGame={round:'조별리그',date:'2027-04-10',...internationalOpeningGame(2027,'올림픽',recordRoster,'JP',2)};
+ let recordGame;for(let seed=1;seed<=64&&!recordGame;seed++){const candidate=internationalOpeningGame(2027,'올림픽',recordRoster,'JP',seed);if(candidate.broadcastEvents[0]?.outcome==='안타')recordGame={round:'조별리그',date:'2027-04-10',...candidate};}if(!recordGame)throw Error('Single-first international fixture unavailable');
  state.nationalTeamResults={'2027-올림픽':{year:2027,event:'올림픽',matchResults:[recordGame],otherMatches:[]}};
  const recordBefore=JSON.stringify(recordGame);state=JSON.parse(JSON.stringify(state));state.year=2040;
  const savedRecord=state.nationalTeamResults['2027-올림픽'].matchResults[0];
