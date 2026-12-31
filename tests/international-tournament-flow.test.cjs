@@ -15,7 +15,7 @@ const record={year:2028,event:'올림픽',finished:false,players:['1'],start:'20
 const state={day:0,players,teams:[{id:0}],nationalTeamResults:{'2028-올림픽':record}};
 let current=new Date(2028,7,1,12);
 const context=vm.createContext({
- state,beNationalPlayerPool:()=>players,kpblPermanentlyExpelled:()=>false,beInternationalNameScope:null,seasonDate:()=>current,Date,Math,Map,Set,String,Number,
+ state,beStoredPlayer:id=>players.find(p=>String(p.id)===String(id)),beNationalPlayerPool:()=>players,kpblPermanentlyExpelled:()=>false,beInternationalNameScope:null,seasonDate:()=>current,Date,Math,Map,Set,String,Number,
  internationalGroupStandings:(r,i)=>r.groups[i].map(code=>({code})),
  internationalRivalResult:(year,event,round,home,away)=>({round,home,away,winner:home,homeRuns:4,awayRuns:1}),
  internationalOpeningGame:(year,event,roster,opponent)=>({homeRuns:3,awayRuns:1,opponent,homeBatters:[],homePitchers:[]}),

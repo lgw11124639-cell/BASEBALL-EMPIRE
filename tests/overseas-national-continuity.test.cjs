@@ -8,4 +8,6 @@ assert.equal(run('beStoredPlayer(p.id).nationalTeamHistory[0].year'),2025);
 run('p.profile.injury={days:10}');assert.equal(run('beNationalPlayerPool().includes(p)'),false);run('p.profile.injury.days=0;p.retired=true');assert.equal(run('beNationalPlayerPool().includes(p)'),false);run('p.retired=false;transfer.status="복귀"');assert.equal(run('beNationalPlayerPool().includes(p)'),false);
 run(`delete transfer.status;state.seasonStartDate='2026-01-01';state.day=60;nationalTeamTournamentDay();`);
 assert.equal(run("state.nationalTeamResults['2026-WBC'].players.includes(p.id)"),true);assert.equal(run("p.nationalTeamHistory.some(h=>h.year===2026&&h.event==='WBC')"),true);assert.equal(run('beStoredPlayer(p.id)===p'),true);
+run(`p.profile.injury.days=10;for(let day=61;day<=90&&!state.nationalTeamResults['2026-WBC'].finished;day++){state.day=day;nationalTeamTournamentDay();}`);
+assert.equal(run("state.nationalTeamResults['2026-WBC'].finished"),true);assert.notEqual(run("p.nationalTeamHistory.find(h=>h.year===2026&&h.event==='WBC').result"),'대회 진행 중');
 console.log('PASS overseas Korean call-up eligibility, original profile/history identity, five profile tabs and injury/retirement/return exclusions');
