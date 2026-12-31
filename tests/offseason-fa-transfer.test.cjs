@@ -11,7 +11,7 @@ const state={year:2026,day:350,teamId:0,players:[player],teams:[{id:0,name:'Old'
 const ledger=[];
 const context=vm.createContext({state,Math,Number,Map,Set,kpblPermanentlyExpelled:()=>false,
  seasonDate:day=>{const d=new Date('2026-01-01T12:00:00');d.setDate(d.getDate()+day-1);return d},
- reviewInactiveRoster:()=>{},awardsFinished:()=>true,snapshotOverseasInterest:()=>{},processOverseasPosting:()=>{},resolveOverseasNegotiations:()=>{},saveSeasonSnapshot:()=>{},renewStaffContracts:()=>{},hireRetiredCoaches:()=>{},
+ beFaCapMemo:null,beFaOfferCap:()=>({used:0,tax:0,marginalTax:0}),beSettleSalaryCapYear:()=>{},beOwnerPolicy:()=>({reserve:1,fa:1}),beSalaryCapSnapshot:()=>({used:0,tax:0}),reviewInactiveRoster:()=>{},awardsFinished:()=>true,snapshotOverseasInterest:()=>{},processOverseasPosting:()=>{},resolveOverseasNegotiations:()=>{},saveSeasonSnapshot:()=>{},renewStaffContracts:()=>{},hireRetiredCoaches:()=>{},
  rng:()=>()=>0.1,ensureProfile:p=>p.profile,creditFaSeason:()=>{},
  faServiceStatus:p=>({eligible:true,record:p.faService}),
  bePlayerEvaluation:()=>85,

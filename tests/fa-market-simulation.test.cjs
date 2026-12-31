@@ -5,7 +5,7 @@ vm.runInContext(`state=world(0);state.year=2027;state.day=314;state.seasonStartD
  state.postseasons={2027:{finished:true}};awardsFinished=()=>true;
  snapshotOverseasInterest=processOverseasPosting=resolveOverseasNegotiations=saveSeasonSnapshot=renewStaffContracts=hireRetiredCoaches=honorRetiredPlayers=publishReserveRoster=()=>{};
  // Keep retirement out of this isolated negotiation experiment; retirement has its own suite.
- playerRetirementProbability=()=>0;
+ playerRetirementProbability=()=>0;reviewClosedFaRetirement=()=>false;
  const candidates=[];
  for(const team of state.teams){
   team.budget=25000000000;
@@ -48,7 +48,7 @@ for(const p of x.players){
 }
 assert.ok(x.teams.every(t=>t.budget>=0));
 assert.ok(vm.runInContext("state.teams.every(t=>state.players.filter(p=>p.teamId===t.id&&p.level==='1군'&&!p.retired).length<=28)",context),'FA signing does not exceed major roster registration capacity');
-assert.equal(x.initialBudget-x.teams.reduce((n,t)=>n+t.budget,0),bonus,'bonuses are paid once; internal compensation transfers conserve money');
+const tax=vm.runInContext('Object.values(state.salaryCapSeasons?.[2027]?.teams||{}).reduce((n,x)=>n+(x.paid||0),0)',context);assert.equal(x.initialBudget-x.teams.reduce((n,t)=>n+t.budget,0),bonus+tax,'bonuses and assessed cap tax paid once; internal compensation transfers conserve money');
 console.log('Ten-club real FA market:',JSON.stringify({candidates:x.records.length,signed:signed.length,pending:pending.length,
  playerRefusals:x.records.reduce((n,r)=>n+r.negotiationHistory.filter(h=>h.offers.length&&!h.signedTeamId&&h.signedTeamId!==0).length,0),
  signed40:x.players.filter(p=>p.age===40&&p.profile.faContract).map(p=>({years:p.profile.faContract.years,total:p.profile.faContract.totalValue})),

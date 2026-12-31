@@ -14,6 +14,14 @@ export function validateGameCommand(input){
   if(Object.keys(input).some(k=>!['type','playerIds'].includes(k))||!Array.isArray(input.playerIds)||!input.playerIds.length||input.playerIds.length>24||input.playerIds.some(id=>!['string','number'].includes(typeof id)||typeof id==='number'&&!Number.isFinite(id)||!String(id)||String(id).length>64)||new Set(input.playerIds.map(String)).size!==input.playerIds.length)throw Error('Invalid all-star ballot');
   return {type:input.type,playerIds:input.playerIds.map(String).sort()};
  }
+ if(input.type==='fa-protection'){
+  if(Object.keys(input).some(k=>!['type','compensationId','playerIds'].includes(k))||typeof input.compensationId!=='string'||!input.compensationId||input.compensationId.length>200||!Array.isArray(input.playerIds)||input.playerIds.length>25||input.playerIds.some(id=>!['string','number'].includes(typeof id)||typeof id==='number'&&!Number.isFinite(id)||!String(id)||String(id).length>64)||new Set(input.playerIds.map(String)).size!==input.playerIds.length)throw Error('Invalid FA protection');
+  return {type:input.type,compensationId:input.compensationId,playerIds:input.playerIds.map(String).sort()};
+ }
+ if(input.type==='fa-compensation'){
+  if(Object.keys(input).some(k=>!['type','compensationId','choice','playerId'].includes(k))||typeof input.compensationId!=='string'||!input.compensationId||input.compensationId.length>200||!['cash','player'].includes(input.choice)||input.choice==='cash'&&input.playerId!=null||input.choice==='player'&&(!['string','number'].includes(typeof input.playerId)||typeof input.playerId==='number'&&!Number.isFinite(input.playerId)||!String(input.playerId)||String(input.playerId).length>64))throw Error('Invalid FA compensation');
+  return {type:input.type,compensationId:input.compensationId,choice:input.choice,...(input.choice==='player'?{playerId:String(input.playerId)}:{})};
+ }
  if(input.type==='club-hall-vote'){
   if(Object.keys(input).some(k=>!['type','voteId','choice'].includes(k))||typeof input.voteId!=='string'||!input.voteId||input.voteId.length>200||!['yes','no'].includes(input.choice))throw Error('Invalid fan vote');
   return {type:input.type,voteId:input.voteId,choice:input.choice};
@@ -34,6 +42,10 @@ export function runOriginalEngineCommand(save,command,{appSource,timeoutMs=12000
    ensureProfile(player).photoData=command.photo;
   }else if(command.type==='all-star-vote'){
    if(!castAllStarBallot(command.playerIds))throw Error('All-star voting is closed, already cast, or exceeds a position quota');
+  }else if(command.type==='fa-protection'){
+   if(!faSubmitProtection(command.compensationId,command.playerIds))throw Error('FA protection is unavailable or invalid');
+  }else if(command.type==='fa-compensation'){
+   if(!faResolveCompensation(command.compensationId,command.choice,command.playerId))throw Error('FA compensation is unavailable or invalid');
   }else if(command.type==='club-hall-vote'){
    if(!castClubHallFanVote(command.voteId,command.choice))throw Error('Fan vote is not open or already cast');
   }

@@ -78,7 +78,7 @@ vm.runInContext(`candidate.age=40;candidate.faPreferences={money:1,security:1,pl
  state.faMarket=[{...baseRecord}];const beforeBudgets=state.teams.map(t=>t.budget);
  // Exercise the refusal lifecycle explicitly: competitive real offers may now be accepted.
  const originalFaEvaluateOffer=faEvaluateOffer;
- faEvaluateOffer=(...args)=>({...originalFaEvaluateOffer(...args),accepted:false,reason:'연봉 조건 차이'});
+ faEvaluateOffer=(...args)=>({...originalFaEvaluateOffer(...args),accepted:false,utility:.5,reason:'연봉 조건 차이'});
  negotiateFaContract(candidate,state.faMarket[0]);`,context);
 let state=vm.runInContext('state',context),market=state.faMarket[0];
 assert.equal(p.level,'FA대기');assert.equal(p.faService.faUses,0);

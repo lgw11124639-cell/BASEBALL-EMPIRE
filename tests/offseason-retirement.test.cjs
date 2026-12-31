@@ -10,7 +10,7 @@ const player={id:1,name:'Veteran',age:40,position:'OF',teamId:0,level:'1군',ret
 const state={year:2026,teamId:0,players:[player],teams:[{id:0,name:'Club'}],postseasons:{2026:{finished:true}},history:{seasons:{2026:{complete:true,players:[{id:1,hits:150}]}}},freeAgents:[],retiredPlayers:undefined};
 const notices=[];let snapshotCalls=0,faCredits=0;
 const context=vm.createContext({state,Math,Number,Map,Set,kpblPermanentlyExpelled:()=>false,
- awardsFinished:()=>true,
+ awardsFinished:()=>true,beSettleSalaryCapYear:()=>{},
  snapshotOverseasInterest:()=>{},processOverseasPosting:()=>{},resolveOverseasNegotiations:()=>{},
  reviewInactiveRoster:()=>{},saveSeasonSnapshot:()=>snapshotCalls++,renewStaffContracts:()=>{},hireRetiredCoaches:()=>{},
  rng:()=>()=>0,ensureProfile:p=>p.profile,
