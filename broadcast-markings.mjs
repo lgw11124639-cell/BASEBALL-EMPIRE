@@ -20,6 +20,22 @@ export function uniformPanel(kind,index,motion='swing',geometry=null){
  if(geometry){const row=kind==='whole'?0:Math.floor(index/10),frame=kind==='whole'?5+index/7:index%10,lo=Math.floor(frame),hi=Math.ceil(frame),t=frame-lo,mix=rows=>rows[row][lo].map((v,k)=>v+(rows[row][hi][k]-v)*t),from=mix(geometry.reference),to=mix(geometry.bounds),sx=(to[2]-to[0])/(from[2]-from[0]),sy=(to[3]-to[1])/(from[3]-from[1]);x=to[0]+(x-from[0])*sx;y=to[1]+(y-from[1])*sy;width*=Math.min(1.25,Math.max(.65,sx));}
  return [x,y,width,angle];
 }
+// Calibrated torso planes, not whole-player bounding boxes. A/B are independent
+// shoulder and spine axes so a bent back shears instead of shifting onto an arm.
+const backPlanes=[
+ {0:[121,201,18,36,0,0,1],1:[131,202,13,34,0,0,1],2:[130,202,12,34,0,0,1],6:[199,208,27,34,-.18,-.25,1],7:[235,204,31,31,.12,-.45,1],8:[248,201,29,29,.10,-.50,1],9:[246,195,25,33,.12,-.30,1]},
+ {0:[121,201,18,36,0,0,1],1:[146,202,14,34,0,0,1],2:[135,201,13,34,-.03,0,1],6:[194,211,24,34,-.20,-.25,1],7:[212,205,30,30,-.08,-.45,1],8:[224,201,27,28,.15,-.65,1],9:[219,190,27,34,.10,-.30,1]},
+ {0:[122,201,18,36,0,0,1],1:[133,202,13,34,0,0,1],2:[142,202,13,34,-.02,0,1],6:[221,235,33,34,.08,-.45,1],7:[241,231,34,29,.10,-.60,1],8:[250,228,30,26,.20,-.60,1],9:[239,211,29,35,.15,-.45,1]},
+ {0:[122,201,18,36,0,0,1],1:[124,202,13,34,-.05,-.05,1],2:[141,203,12,34,-.02,-.08,1],6:[207,253,24,38,.90,-1,.35],7:[213,249,26,38,.95,-1.2,.25],8:[233,236,24,28,.65,-.90,.40],9:[230,205,28,34,.15,-.45,1]}
+];
+const wholeBackPlanes={5:[197,211,24,31,-.15,-.20,1],6:[198,210,26,32,-.15,-.23,1],7:backPlanes[0][6]};
+export function uniformBackPanel(kind,index,geometry=null){
+ const p=kind==='whole'?wholeBackPlanes[index]:kind==='pitcher'?backPlanes[Math.floor(index/10)]?.[index%10]:null;if(!p)return null;
+ let [x,y,width,height,angle,shear,vertical]=p;const [sx,sy]=uniformPanelScale(kind,index,geometry);
+ if(geometry){const row=kind==='whole'?0:Math.floor(index/10),frame=kind==='whole'?5+index/7:index%10,lo=Math.floor(frame),hi=Math.ceil(frame),t=frame-lo,mix=rows=>rows[row][lo].map((v,k)=>v+(rows[row][hi][k]-v)*t),from=mix(geometry.reference),to=mix(geometry.bounds);x=to[0]+(x-from[0])*sx;y=to[1]+(y-from[1])*sy;}
+ return {center:[x,y],size:[width,height],basis:[Math.cos(angle)*sx,Math.sin(angle)*sy,shear*sx,vertical*sy]};
+}
+export function uniformMarkingLight(spec){const hex=spec?.wardrobeColors?.[0];if(typeof hex!=='string'||!/^#[0-9a-f]{6}$/i.test(hex))return null;return ([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).reduce((v,c,i)=>v+c*[.2126,.7152,.0722][i],0))>.62;}
 export function uniformSkinCoverage(x,y,panel,kind='pitcher'){
  if(kind==='batter')return y<192&&!(x>=162&&x<=258&&y>=85);
  const [cx,cy,w,a]=panel,dx=x-cx,dy=y-cy,lx=Math.cos(a)*dx+Math.sin(a)*dy,ly=-Math.sin(a)*dx+Math.cos(a)*dy;
