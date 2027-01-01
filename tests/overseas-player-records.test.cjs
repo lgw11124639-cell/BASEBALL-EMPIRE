@@ -15,7 +15,7 @@ assert.ok(run('overseasPlayersPanel()').includes('data-fa-player="'+run('osPlaye
 assert.equal(run('JSON.stringify(state)'),run('osBefore'),'record rendering never edits saved or archived players');
 // Returning players retain their overseas records; unavailable stats stay unknown.
 run('state.players.push(structuredClone(osPlayer));osTransfer.status="복귀";osTransfer.returnYear=2027');
-assert.equal(run('overseasPlayerSeasonRows(osPlayer.id).length'),1);
+assert.equal(run('overseasPlayerSeasonRows(osPlayer.id).length'),1);assert.ok(!run('overseasPlayersPanel()').includes('data-fa-player="'+run('osPlayer.id')+'"'),'returned player is excluded from active overseas list');
 // Tracking compact career rows must not discard the thirteenth and later season.
 run(`osTransfer.status=null;delete osTransfer.returnYear;osTransfer.seasons=Array.from({length:13},(_,i)=>({year:2010+i,league:'MLB',club:'Test Club',games:20,era:3}));trackExportedPlayerSeasons(2027)`);
 assert.equal(run('osTransfer.seasons.length'),14);

@@ -1,4 +1,4 @@
-import { cloudGate, cloudSave } from './cloud-only.js?v=20261101-franchise-roles01';
+import { cloudGate, cloudSave } from './cloud-only.js?v=20261101-overseas-lifecycle01';
 import { selectUnannouncedTests, investigationCalendar } from './kpbl-investigation-policy.js';
 const TEAMS=[['서울','로열스','#3978d4'],['부산','마리너스','#1e9f9c'],['인천','웨이브스','#4495ce'],['대구','타이탄즈','#d86a54'],['광주','피닉스','#dc9a4c'],['대전','이글스','#9b83dd'],['수원','나이츠','#79899e'],['창원','스톰','#5eaf83'],['울산','샤크스','#318fbd'],['청주','블레이즈','#c57852']];
 const BALLPARKS=['서울 로열스 파크','부산 마리너스 파크','인천 웨이브스 필드','대구 타이탄즈 파크','광주 피닉스 파크','대전 이글스 파크','수원 나이츠 파크','창원 스톰 파크','울산 샤크스 파크','청주 블레이즈 파크'];
@@ -3474,6 +3474,23 @@ function trackExportedPlayerSeasons(year){
   // Keep every recorded overseas season; these compact rows preserve career history.
  }
 }
+function beOverseasCareerNotice(t,kind,title,body){
+ const key=[t.id,t.startYear,kind].join(':');t.careerNotices=t.careerNotices||{};if(t.careerNotices[kind])return;
+ if(!(state.clubNotices||[]).some(n=>n.overseasCareerKey===key)){clubNotice(kind,title,body,[t.fromTeamId],[t.id],{overseasCareerKey:key});const notice=state.clubNotices.at(-1);if(notice?.overseasCareerKey===key)notice.playerSnapshots=[{id:t.id,name:t.name,teamId:t.fromTeamId,teamName:t.league+' '+t.club}];}
+ t.careerNotices[kind]={year:state.year,day:state.day};
+}
+function beRetireOverseasPlayer(t,year){
+ if(t.status==='은퇴')return true;const p=t.player;if(!p)return false;const age=(Number(p.age)||25)+Math.max(0,year-Number(t.startYear)+1),last=(t.seasons||[]).filter(x=>Number(x.year)<=year).sort((a,b)=>Number(b.year)-Number(a.year))[0];
+ // Contract-expiry review: age and actual overseas workload/production, with a stable per-player draw.
+ let chance=age<35?0:age<38?.02+(age-35)*.02:age<41?.10+(age-38)*.08:Math.min(.95,.4+(age-41)*.12);
+ if(last){const productive=p.position==='P'?Number(last.inningsPitched)>=60&&Number(last.era)<=4:Number(last.atBats)>=250&&Number(last.avg)>=.260;if(productive)chance*=.45;else if(Number(last.games)<15)chance=Math.min(.97,chance+.12);}
+ const roll=rng((year*87041+String(t.id).split('').reduce((n,c)=>n*31+c.charCodeAt(0),0))>>>0)();
+ if(!p.retired&&roll>=chance)return false;
+ t.status='은퇴';t.retiredYear=year;p.retired=true;p.retirementYear=year;p.level='은퇴';p.age=age;p.overseasContract=null;
+ state.retiredPlayers=state.retiredPlayers||[];if(!state.retiredPlayers.some(x=>String(x.id)===String(p.id)))state.retiredPlayers.push({id:p.id,name:p.name,year,age,teamId:t.fromTeamId,jerseyNumber:p.jerseyNumber,reason:'해외 현역 생활 마감',overseasLeague:t.league,overseasClub:t.club});
+ const roster=state.international?.overseas?.rosters?.[t.league]?.[t.club];if(Array.isArray(roster)){const i=roster.findIndex(x=>String(x.id)==='KBO-'+String(t.id));if(i>=0)roster.splice(i,1);}
+ beOverseasCareerNotice(t,'해외 은퇴',t.name+', '+t.league+'에서 현역 은퇴',t.name+' 선수가 '+t.league+' '+t.club+'에서 현역 생활을 마감했다. '+age+'세로 해외 계약 종료 시점에 은퇴를 결정했으며 국내 복귀 등록은 하지 않는다. KPBL과 해외 시즌별 경력은 선수 상세에 보존된다.');return true;
+}
 function registerOverseasTransfers(year){
  const intl=state.international||{},decisions=intl.postingDecisions?.[year]||[];
  intl.overseasTransfers=intl.overseasTransfers||[];
@@ -3492,7 +3509,7 @@ function registerOverseasTransfers(year){
   if(slot>=0)roster[slot]=foreign;else roster.push(foreign);
   state.players=state.players.filter(x=>String(x.id)!==String(p.id));
   entry.stage='해외 등록 완료';
-  clubNotice('해외 진출',p.name+' 해외 구단 등록 완료',p.name+' 선수가 '+entry.league+' '+entry.club+'에 등록됐다. '+(year+1)+'시즌부터 해외에서 뛰며 KPBL 시절 기록은 이적 보관 자료에 유지된다.',[oldTeam],[p.id]);
+  beOverseasCareerNotice(transfer,'해외 진출',p.name+' 해외 구단 등록 완료',p.name+' 선수가 '+entry.league+' '+entry.club+'에 등록됐다. '+(year+1)+'시즌부터 해외에서 뛰며 KPBL 시절 기록은 이적 보관 자료에 유지된다.');
  }
 }
 function resolveOverseasContractExpiry(year){
@@ -3501,8 +3518,10 @@ function resolveOverseasContractExpiry(year){
  for(const transfer of transfers){
   if(kpblPermanentlyExpelled(transfer.player||{id:transfer.id})){kpblRevokePlayerContracts(transfer.player||{id:transfer.id});continue;}
   if(transfer.status==='복귀'||transfer.status==='은퇴')continue;
+  if(state.players.some(x=>String(x.id)===String(transfer.id))){transfer.status='복귀';continue;}
   const endYear=Number(transfer.startYear)+Number(transfer.contract?.years||2)-1;
   if(year<endYear)continue;
+  if(beRetireOverseasPlayer(transfer,year))continue;
   if(r()<.35&&Number(transfer.player?.age||30)+Math.max(0,year-Number(transfer.startYear))<36){
    const extension=createOverseasContractTerms(transfer.player||{id:transfer.id},transfer.league,transfer.club,year+1,2);
    if(transfer.contract.annualSalary!=null){extension.currency=transfer.contract.currency||'KRW';extension.annualSalary=transfer.contract.annualSalary;extension.signingBonus=0;extension.totalValue=extension.annualSalary*2;extension.annualSalaryWon=transfer.contract.annualSalaryWon??extension.annualSalary*(extension.currency==='USD'?1400:extension.currency==='JPY'?9:1);extension.totalValueWon=extension.annualSalaryWon*2;}
@@ -3533,7 +3552,7 @@ function resolveOverseasContractExpiry(year){
   transfer.returnYear=year+1;
   const roster=intl.overseas?.rosters?.[transfer.league]?.[transfer.club];
   if(Array.isArray(roster)){const idx=roster.findIndex(x=>String(x.id)==='KBO-'+String(transfer.id));if(idx>=0)roster.splice(idx,1)}
-  clubNotice('해외 복귀',transfer.name+' KPBL 복귀',transfer.league+' '+transfer.club+'와의 계약 종료 후 '+team.name+'에 복귀했다. 기존 KPBL 기록과 해외 경력은 별도로 보존된다.',[team.id],[transfer.id]);
+  beOverseasCareerNotice(transfer,'해외 복귀',transfer.name+' KPBL 복귀',transfer.league+' '+transfer.club+'와의 계약 종료 후 '+team.name+'에 복귀했다. 기존 KPBL 기록과 해외 경력은 별도로 보존된다.');
  }
 }
 function beginNextSeason(){if(!awardsFinished())return false;simulateOverseasSeason(state.year);trackExportedPlayerSeasons(state.year);snapshotInternationalPool(state.year);saveSeasonSnapshot();resolveOverseasContractExpiry(state.year);registerOverseasTransfers(state.year);const oldYear=state.year;const rr=rng((oldYear*77891+state.players.length*13)>>>0);state.retiredPlayers=state.retiredPlayers||[];state.freeAgents=state.freeAgents||[];for(const p of state.players){if(p.minorStats?.seasonYear!=null&&Number(p.minorStats.seasonYear)<=oldYear){archiveMinorStats(p);if(!p.retired)p.minorStats={seasonYear:oldYear+1,games:0,atBats:0,hits:0,homeRuns:0,innings:0,strikeouts:0}}if(p.retired)continue;const profile=ensureProfile(p);p.age=(Number(p.age)||24)+1;p.serviceYears=(p.serviceYears||0)+1;if(p.age>=33)rr()<.45&&beDevelopPlayerSkills(p,-1,rr);else if(p.age<=26&&rr()<.4)beDevelopPlayerSkills(p,1,rr);for(const key of ['games','atBats','plateAppearances','hits','doubles','triples','homeRuns','runs','runsBattedIn','walks','stolenBases','groundedIntoDoublePlays','sacrificeFlies','fieldingErrors','inningsPitched','earnedRuns','hitsAllowed','homeRunsAllowed','walksAllowed','battersFaced','gamesStarted','completeGames','shutouts','blownSaves','pitchingWins','pitchingLosses','pitchingStrikeouts','saves','holds','qualityStarts'])if(typeof p[key]==='number')p[key]=0;for(const key of ['caughtStealing','hitByPitch','sacrificeBunts','strikeouts','runsAllowed','totalPitches'])if(typeof p[key]==='number')p[key]=0}state.year++;leagueOfficeSeason();state.day=1;state.seasonStartDate=state.year+'-01-01';beClubOwnershipReview(state.year);for(const t of state.teams){t.wins=0;t.losses=0;t.draws=0}advanceStaffCalendar();state.gameResults=[];if(typeof window!=='undefined')window.beGameResultsRevision=(window.beGameResultsRevision||0)+1;state.events=[];clubNotice('시즌 개막',state.year+' 정규시즌 개막','선수 나이·계약·FA·은퇴 및 시즌 기록을 갱신했습니다.',state.teams.map(t=>t.id),[]);compactPastReplays();return true}
@@ -6108,7 +6127,7 @@ function beOpenGameReplay(day,away,overrideGame=null,overrideTeams=null){
  speedSelect.onchange=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=setInterval(advance,frameInterval());}};
  document.querySelector('#be-replay-overlay').addEventListener('click',e=>{if(e.target.id==='be-replay-overlay')beCloseGameReplay()});window.beBroadcastStop=()=>{replayAudio.destroy();stopFlight();stadiumResize?.disconnect();if(stadiumResizeFrame!=null)cancelAnimationFrame(stadiumResizeFrame);if(autoTimer)clearInterval(autoTimer);autoTimer=null;stadium.querySelector('.be-motion-pitcher')._actor?.dispose();stadium.querySelector('.be-motion-batter')._actor?.dispose()};
  const actorNode=stadium.querySelector('.be-motion-pitcher');btn.disabled=true;status.textContent='중계 화면 준비 중';
- import('./broadcast-actors.mjs?v=20261101-franchise-roles01').then(async module=>{window.beBroadcastActors=module;const kitIds=[beReplayUniformKey(g,'away',overrideTeams||false),beReplayUniformKey(g,'home',overrideTeams||false)],actor=await module.createPitcher(actorNode.querySelector('canvas'),kitIds.at(-1));if(!actorNode.isConnected){actor.dispose();return;}actorNode._actor=actor;actorNode.querySelector('canvas').dataset.ready='true';const batterNode=stadium.querySelector('.be-motion-batter'),batterCanvas=document.createElement('canvas');batterNode.replaceChildren(batterCanvas);const batterModule=await import('./broadcast-batter.mjs?v=20261101-franchise-roles01');const labelModule=await import('./broadcast-labels.mjs?v=20261107-live86');stadium._labelLayout=labelModule.updateFieldLabels;batterNode._actor=await batterModule.createBatter(batterCanvas,kitIds[0]);if(!actorNode.isConnected){batterNode._actor.dispose();return;}stadium.dataset.batterRegistered='true';await Promise.all([batterModule.prepareBatterKits(kitIds),...kitIds.flatMap(id=>[module.uniformAtlas(id),module.uniformAtlas(id,'bunt')]),module.preparePitcherKits(kitIds),stadium.querySelector('.be-stadium-pitch-background').decode()]);btn.disabled=false;status.textContent='중계 준비';if(visibleFrame)drawStadium(visibleFrame);else{const rect=stadium.querySelector('.be-stadium-scene').getBoundingClientRect();actor.resize(rect.width,rect.height);actor.setKit(kitIds.at(-1));actor.pose(0);if(events[0]){drawStadium({kind:'pitch',preview:true,e:events[0],pitch:events[0].pitchSequence?.[0],eventIndex:0,pitchIndex:0});write('be-stadium-result','PLAY BALL');}}}).catch(error=>{console.error('중계 모델 준비 실패',error);status.textContent='투수 화면을 불러오지 못했습니다';btn.disabled=false;});
+ import('./broadcast-actors.mjs?v=20261101-overseas-lifecycle01').then(async module=>{window.beBroadcastActors=module;const kitIds=[beReplayUniformKey(g,'away',overrideTeams||false),beReplayUniformKey(g,'home',overrideTeams||false)],actor=await module.createPitcher(actorNode.querySelector('canvas'),kitIds.at(-1));if(!actorNode.isConnected){actor.dispose();return;}actorNode._actor=actor;actorNode.querySelector('canvas').dataset.ready='true';const batterNode=stadium.querySelector('.be-motion-batter'),batterCanvas=document.createElement('canvas');batterNode.replaceChildren(batterCanvas);const batterModule=await import('./broadcast-batter.mjs?v=20261101-overseas-lifecycle01');const labelModule=await import('./broadcast-labels.mjs?v=20261107-live86');stadium._labelLayout=labelModule.updateFieldLabels;batterNode._actor=await batterModule.createBatter(batterCanvas,kitIds[0]);if(!actorNode.isConnected){batterNode._actor.dispose();return;}stadium.dataset.batterRegistered='true';await Promise.all([batterModule.prepareBatterKits(kitIds),...kitIds.flatMap(id=>[module.uniformAtlas(id),module.uniformAtlas(id,'bunt')]),module.preparePitcherKits(kitIds),stadium.querySelector('.be-stadium-pitch-background').decode()]);btn.disabled=false;status.textContent='중계 준비';if(visibleFrame)drawStadium(visibleFrame);else{const rect=stadium.querySelector('.be-stadium-scene').getBoundingClientRect();actor.resize(rect.width,rect.height);actor.setKit(kitIds.at(-1));actor.pose(0);if(events[0]){drawStadium({kind:'pitch',preview:true,e:events[0],pitch:events[0].pitchSequence?.[0],eventIndex:0,pitchIndex:0});write('be-stadium-result','PLAY BALL');}}}).catch(error=>{console.error('중계 모델 준비 실패',error);status.textContent='투수 화면을 불러오지 못했습니다';btn.disabled=false;});
 }
 function beCloseGameReplay(){const stop=window.beBroadcastStop;window.beBroadcastStop=null;stop?.();document.querySelector('#be-replay-overlay')?.remove();if(beReplayDialogContext){const context=beReplayDialogContext;beReplayDialogContext=null;document.body.style.overflow=context.overflow;document.documentElement.style.overflow=context.htmlOverflow??'';if(context.focus?.isConnected)context.focus.focus({preventScroll:true})}}
 window.beOpenGameReplay=beOpenGameReplay;window.beCloseGameReplay=beCloseGameReplay;
@@ -6846,8 +6865,8 @@ function showOverseasPlayer(id){
 }
 function overseasPlayersPanel(){
  const unique=new Map();for(const t of (state.international?.overseasTransfers||[]).slice().sort((a,b)=>Number(a.startYear)-Number(b.startYear)))unique.set(String(t.id),t);
- const transfers=[...unique.values()].sort((a,b)=>Number(b.startYear)-Number(a.startYear)||String(a.name).localeCompare(String(b.name)));
- return '<section class="dashboard-section overseas-players"><div class="record-section-heading"><div><span class="section-kicker">OVERSEAS CAREERS</span><h3>해외 진출 선수</h3><p class="support-text">해외 등록 선수의 시즌 성적 · KPBL 보관 기록 · 이적 정보</p></div><span class="record-scope">'+transfers.length+'명</span></div>'+(transfers.length?'<div class="overseas-player-grid">'+transfers.map(t=>{const rows=overseasPlayerSeasonRows(t.id),last=rows[0],pitcher=(t.position||t.player?.position)==='P';return '<button type="button" class="overseas-player-card" data-fa-player="'+esc(t.id)+'"><span class="overseas-player-league">'+esc(t.league)+' · '+esc(t.status||'해외 활동')+'</span><strong>'+esc(t.name)+'</strong><span>'+esc(t.club)+' · '+esc(t.startYear)+'시즌 진출</span><small>'+(last?esc(last.year)+'시즌 · '+esc(last.games??'—')+'경기 · '+(pitcher?'ERA '+esc(last.era==null?'—':Number(last.era).toFixed(2)):'타율 '+esc(last.avg==null?'—':Number(last.avg).toFixed(3))+' · '+esc(last.hr??'—')+'홈런'):'해외 시즌 기록 집계 전')+'</small><b>선수 기록 보기 ↗</b></button>'}).join('')+'</div>':'<p class="profile-note">해외 구단 등록이 완료된 선수가 아직 없습니다. 포스팅 자격 충족만으로 이적이 확정되지는 않습니다.</p>')+'<p class="record-method-note">해외 시즌 기록은 시즌 종료 후 집계합니다.</p></section>';
+ const domestic=new Set(state.players.map(p=>String(p.id))),transfers=[...unique.values()].filter(t=>!domestic.has(String(t.id))&&!t.returnYear&&!['복귀','은퇴','기록만 보관','제명'].includes(t.status)&&!t.player?.retired).sort((a,b)=>Number(b.startYear)-Number(a.startYear)||String(a.name).localeCompare(String(b.name)));
+ return '<section class="dashboard-section overseas-players"><div class="record-section-heading"><div><span class="section-kicker">OVERSEAS CAREERS</span><h3>해외 진출 선수</h3><p class="support-text">해외 등록 선수의 시즌 성적 · KPBL 보관 기록 · 이적 정보</p></div><span class="record-scope">'+transfers.length+'명</span></div>'+(transfers.length?'<div class="overseas-player-grid">'+transfers.map(t=>{const rows=overseasPlayerSeasonRows(t.id),last=rows[0],pitcher=(t.position||t.player?.position)==='P';return '<button type="button" class="overseas-player-card" data-fa-player="'+esc(t.id)+'"><span class="overseas-player-league">'+esc(t.league)+' · '+esc(t.status||'해외 활동')+'</span><strong>'+esc(t.name)+'</strong><span>'+esc(t.club)+' · '+esc(t.startYear)+'시즌 진출</span><small>'+(last?esc(last.year)+'시즌 · '+esc(last.games??'—')+'경기 · '+(pitcher?'ERA '+esc(last.era==null?'—':Number(last.era).toFixed(2)):'타율 '+esc(last.avg==null?'—':Number(last.avg).toFixed(3))+' · '+esc(last.hr??'—')+'홈런'):'해외 시즌 기록 집계 전')+'</small><b>선수 기록 보기 ↗</b></button>'}).join('')+'</div>':'<p class="profile-note">현재 해외 구단에서 활동 중인 선수가 없습니다. 복귀·은퇴 선수의 해외 경력은 선수 상세에 보존합니다.</p>')+'<p class="record-method-note">해외 시즌 기록은 시즌 종료 후 집계합니다.</p></section>';
 }
 function overseasCareerTable(p){
  const transfers=(state.international?.overseasTransfers||[]).filter(t=>String(t.id)===String(p.id));if(!transfers.length)return '';
@@ -8048,7 +8067,7 @@ let lastRenderPreparedState=null;function newsHub(){
  const seenNotices=new Set();
  // Only public-facing baseball events belong in News. All internal reports,
  // front-office investments, training plans and calendar notices stay outside it.
- const publicKinds=new Set(['KPBL 인사','KPBL 정책','KPBL 공인구','KPBL 선수협회','KPBL 징계','FA 특집','FA 협상','FA 계약','FA 잔류','FA 보상','FA 미신청','트레이드','방출','방출선수 영입','웨이버 공시','웨이버 결과','보류선수 명단','신인 드래프트','드래프트 결과','드래프트 전망','외국인 영입','외국인 시즌 중 영입','외국인 교체','외국인 계약 종료','외국인 재계약','아시아쿼터 영입','아시아쿼터 재계약','아시아쿼터 계약 종료','육성선수 영입','1군 콜업','1군 말소','부상 복귀','부상자 명단','선수 부상','감독 교체','지도자 교체','지도자 재계약','지도자 은퇴','감독 자진사퇴','코치 선임','은퇴','명예의 전당','영구결번','시즌 시상','시즌 개막','포스트시즌','포스트시즌 경기','한국시리즈 우승','대기록','국가대표','국가대표 기사','국가대표 복귀','포스팅','해외 진출','해외 복귀']);
+ const publicKinds=new Set(['KPBL 인사','KPBL 정책','KPBL 공인구','KPBL 선수협회','KPBL 징계','FA 특집','FA 협상','FA 계약','FA 잔류','FA 보상','FA 미신청','트레이드','방출','방출선수 영입','웨이버 공시','웨이버 결과','보류선수 명단','신인 드래프트','드래프트 결과','드래프트 전망','외국인 영입','외국인 시즌 중 영입','외국인 교체','외국인 계약 종료','외국인 재계약','아시아쿼터 영입','아시아쿼터 재계약','아시아쿼터 계약 종료','육성선수 영입','1군 콜업','1군 말소','부상 복귀','부상자 명단','선수 부상','감독 교체','지도자 교체','지도자 재계약','지도자 은퇴','감독 자진사퇴','코치 선임','은퇴','명예의 전당','영구결번','시즌 시상','시즌 개막','포스트시즌','포스트시즌 경기','한국시리즈 우승','대기록','국가대표','국가대표 기사','국가대표 복귀','포스팅','해외 진출','해외 복귀','해외 은퇴']);
  const isOfficeNews=n=>n.kpbl===true||/^KPBL\s/.test(String(n.kind||'').trim());
  const isPublicNews=n=>isOfficeNews(n)||publicKinds.has(String(n.kind||'').trim())||/^(FA 계약|FA 계약 체결|외국인 영입|아시아쿼터 영입)$/.test(String(n.kind||'').trim());
  const notices=groupReleaseNews([...(state.clubNotices||[]),...Object.values(state.clubTransactionArchive||{}).flat()].filter(n=>{if(!bePublicRecordAvailable(n)||Number(n.year)!==Number(state.year)||!isPublicNews(n))return false;const key=String(n.year)+':'+String(n.id);if(seenNotices.has(key))return false;seenNotices.add(key);return true;}));
@@ -8056,7 +8075,7 @@ let lastRenderPreparedState=null;function newsHub(){
  const category=['office','game','transfer','club','national'].includes(window.beNewsCategory)?window.beNewsCategory:'office';
  const selectedClub=window.beNewsClub==='all'?'all':String(window.beNewsClub??'all');
  const clubId=n=>{const ids=(n.teams||n.teamIds||[]).map(String);if(ids.length)return ids;return (n.players||[]).map(id=>state.players.find(p=>String(p.id)===String(id))?.teamId).filter(x=>x!=null).map(String);};
- const classify=n=>isOfficeNews(n)?'office':/FA|포스팅|해외 진출|트레이드|방출|웨이버|영입/.test(String(n.kind))?'transfer':/국가대표|WBC|올림픽|아시안게임/.test(String(n.kind))?'national':'club';
+ const classify=n=>isOfficeNews(n)?'office':/FA|포스팅|해외 진출|해외 복귀|해외 은퇴|트레이드|방출|웨이버|영입/.test(String(n.kind))?'transfer':/국가대표|WBC|올림픽|아시안게임/.test(String(n.kind))?'national':'club';
  // Show one current negotiation report per player. Keep historical records intact for the FA panel.
  const signedFaPlayers=new Set(notices.filter(n=>['FA 계약','FA 잔류','FA 특집'].includes(String(n.kind))).flatMap(n=>(n.players||[]).map(String)));
  const latestNegotiations=new Map();
