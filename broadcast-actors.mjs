@@ -98,7 +98,7 @@ async function preparedKit(id) {
   return entry.promise;
 }
 export async function preparePitcherKits(ids) {
-  const module=await import('./broadcast-game-actor.mjs?v=20261101-overseas-lifecycle02');await module.prepareGamePitcherKits(ids);
+  const module=await import('./broadcast-game-actor.mjs?v=20261101-fa-career01');await module.prepareGamePitcherKits(ids);
 }
 export async function createSpritePitcher(canvas, initialKit = 0) {
   initialKit=normalizeUniformKey(initialKit);
@@ -235,4 +235,4 @@ export async function createSpritePitcher(canvas, initialKit = 0) {
   return api;
 }
 
-export async function createPitcher(canvas,initialKit=0){const module=await import('./broadcast-game-actor.mjs?v=20261101-overseas-lifecycle02');return module.createGamePitcher(canvas,initialKit);}
+export async function createPitcher(canvas,initialKit=0){const module=await import('./broadcast-game-actor.mjs?v=20261101-fa-career01');return module.createGamePitcher(canvas,initialKit);}
