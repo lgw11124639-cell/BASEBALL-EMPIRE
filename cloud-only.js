@@ -1,4 +1,4 @@
-import {isNativeSave,restoreNativeSave,applyNativeValuePatch,compressedNativeWire,copyNativeWire} from './native-save.js?v=20261101-overseas-lifecycle01';
+import {isNativeSave,restoreNativeSave,applyNativeValuePatch,compressedNativeWire,copyNativeWire} from './native-save.js?v=20261101-overseas-lifecycle02';
 import {createServerSaveClient} from './server-save-client.js';
 import {createServerDayClient} from './server-day-client.js';
 // Cloud-only save transport. Never persists game state to local storage.
