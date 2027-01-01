@@ -6,5 +6,5 @@ let previous=-1;for(let t=0;t<1500;t+=10){const p=r(`beBroadcastPitcherPhase(${t
 const point=(type,t=.65,hand='우투',scale=1)=>JSON.parse(r(`JSON.stringify(beBroadcastPitchPoint({type:${JSON.stringify(type)},throwHand:${JSON.stringify(hand)},releaseX:125,releaseY:300,projectionScale:${scale}},470,250,420,210,${t}))`));
 const base=point('직구');assert.ok(base.y-point('커브').y>23);assert.ok(base.y-point('포크볼').y>40);assert.ok(point('스위퍼').x-base.x>27);assert.ok(point('스위퍼').x>point('슬라이더').x);
 for(const type of ['커브','포크볼','슬라이더','스위퍼','너클볼']){assert.deepEqual(point(type,0),{x:125,y:300});assert.deepEqual(point(type,1),{x:470,y:250});}
-assert.ok(Math.abs((point('스위퍼').x-base.x)+(point('스위퍼',.65,'좌투').x-base.x))<1e-8,'break follows actual throwing hand');assert.ok(Math.abs((base.y-point('포크볼',.65,'우투',.4).y)/(base.y-point('포크볼').y)-.4)<1e-8);
+assert.ok(Math.abs((point('스위퍼').x-base.x)+(point('스위퍼',.65,'좌투').x-base.x))<1e-8,'break follows actual throwing hand');assert.ok(Math.abs((point('직구',.65,'우투',.4).y-point('포크볼',.65,'우투',.4).y)/(base.y-point('포크볼').y)-.4)<1e-8);
 console.log('PASS faster continuous delivery, inverse-velocity flight, stronger distinct breaks, mirrored hands, perspective and exact recorded endpoints');
