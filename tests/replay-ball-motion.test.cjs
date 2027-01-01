@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict'),vm=require('node:vm'),c=require('./helpers/game-context.cjs')(),run=s=>vm.runInContext(s,c);
 run(`var ground={outcome:'안타',battedBall:{sprayAngle:15,launchAngle:2,exitVelocity:80,ground:true}},line={...ground,battedBall:{...ground.battedBall,launchAngle:14,ground:false}},fly={...ground,battedBall:{...ground.battedBall,launchAngle:32,ground:false}};`);
 assert.equal(run("beBroadcastBallPath(ground.battedBall,ground.outcome).flight"),'ground');assert.equal(run("beBroadcastBallPath(line.battedBall,line.outcome).flight"),'line');assert.equal(run("beBroadcastBallPath(fly.battedBall,fly.outcome).flight"),'fly');
-for(const name of ['line','fly'])assert.equal(run(`(beBroadcastBallPath(${name}.battedBall,${name}.outcome).path.match(/Q/g)||[]).length`),1,'airborne hits cannot bounce in midair');
+for(const name of ['line','fly'])assert.equal(run(`(beBroadcastBallPath(${name}.battedBall,${name}.outcome).path.match(/Q/g)||[]).length`),2,'airborne hits land before a low ground hop and pickup');
 assert.notEqual(run('beBroadcastBallPath(line.battedBall,line.outcome).path'),run('beBroadcastBallPath(fly.battedBall,fly.outcome).path'));
 run(`var a={...ground,battedBall:{...ground.battedBall,exitVelocity:65}},b={...ground,battedBall:{...ground.battedBall,exitVelocity:115}},timing={fieldDuration:5000,fieldAt:.44};var frozen=JSON.stringify(a);`);
 assert.ok(run('beBroadcastBallFlight(a,{fieldAt:.44},timing)>beBroadcastBallFlight(b,{fieldAt:.44},timing)'),'hard and soft ground hits travel at different speeds even when the fielder pickup time is identical');assert.equal(run('JSON.stringify(a)'),run('frozen'));

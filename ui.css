@@ -21315,3 +21315,7 @@ html body nav.nav.shell-navigation{grid-template-columns:repeat(7,minmax(0,1fr))
 .be-fa-preference-panel{padding:16px;margin:16px 0;border:1px solid #d1e1e8;border-radius:10px;min-width:0}.be-fa-preference-panel h3{text-align:center}.be-fa-preference-panel p{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.be-fa-preference-panel table{border-collapse:collapse;width:100%;table-layout:fixed}.be-fa-preference-panel :is(th,td){border:1px solid #cbdce4;text-align:center;padding:10px 6px;white-space:normal;overflow-wrap:anywhere;font-size:12px}.be-fa-preference-panel th{background:#f1f6f8}
 
 .be-cap-schedule{padding:16px;margin:14px 0;border:1px solid #cadce5;border-radius:10px;min-width:0}.be-cap-schedule h3{text-align:center}.be-cap-schedule p{font-size:12px;line-height:1.8;overflow-wrap:anywhere}.be-cap-schedule table{width:100%;border-collapse:collapse;table-layout:fixed}.be-cap-schedule :is(th,td){border:1px solid #cbdce4;text-align:center;padding:10px 6px;white-space:normal;font-size:12px;overflow-wrap:anywhere}
+
+#be-replay-overlay .be-stadium-fielders .be-fielder-throwing circle{stroke:#ffd778;stroke-width:3;filter:drop-shadow(0 0 5px #ffe3a0)}#be-replay-overlay .be-stadium-fielders [data-handling="ground-pickup"].be-fielder-gathered circle{fill:#e7d4b1}#be-replay-overlay .be-stadium-fielders [data-handling="air-catch"].be-fielder-gathered circle{fill:#ffe58b}
+
+#be-replay-overlay .be-hit-landing{fill:none;stroke:#f1da88;stroke-width:2;pointer-events:none}
