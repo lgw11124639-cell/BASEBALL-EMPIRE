@@ -1,6 +1,6 @@
-import {pitcherSkinLevels,PITCHER_SKIN_SHADER,PITCHER_GAP_SHADER} from './broadcast-pitcher-skin.mjs?v=20261101-fa-career01';
-import {uniformIdentity,uniformPanel,uniformPanelScale,uniformBackVisible,uniformMarkingTexture,uniformBackPanel,uniformMarkingLight} from './broadcast-markings.mjs?v=20261101-fa-career01';
-import {normalizeAppearance,skinTarget,SKIN_SHADER} from './broadcast-appearance.mjs?v=20261101-fa-career01';
+import {pitcherSkinLevels,PITCHER_SKIN_SHADER,PITCHER_GAP_SHADER} from './broadcast-pitcher-skin.mjs?v=20261101-league-cap01';
+import {uniformIdentity,uniformPanel,uniformPanelScale,uniformBackVisible,uniformMarkingTexture,uniformBackPanel,uniformMarkingLight} from './broadcast-markings.mjs?v=20261101-league-cap01';
+import {normalizeAppearance,skinTarget,SKIN_SHADER} from './broadcast-appearance.mjs?v=20261101-league-cap01';
 import {normalizeUniformKey} from './broadcast-uniforms.mjs';
 const BUILD='20261101-wholeoverhand01',ART_BUILD='20261101-wardrobe01',manifestURL='assets/broadcast/motion/pitcher-game/manifest.json';let manifestPromise,overhandPromise;
 const overhandManifest=()=>overhandPromise??=fetch('assets/broadcast/motion/pitcher-overhand/manifest.json?v='+BUILD).then(r=>{if(!r.ok)throw Error('Whole-pose motion unavailable');return r.json()});const decoded=new Map();
