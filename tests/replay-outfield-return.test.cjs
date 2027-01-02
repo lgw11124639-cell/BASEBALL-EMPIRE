@@ -69,3 +69,10 @@ for(const base of [0,1,2,3,4]){
  assert.ok(Math.abs(x-(360+(point[0]-360)*.65))<.001&&Math.abs(y-(466+(point[1]-466)*.65))<.001);
 }
 console.log('PASS wide bunts stay with pitcher and every base aligns with the runner layer');
+run(`var relay={transfers:[{screenFrom:[140,225],screenTo:[280,295],start:.3,end:.5},
+ {screenFrom:[280,295],screenTo:[360,342],start:.55,end:.8}]};`);
+for(const [t,x] of [[.28,140],[.3,140],[.4,210],[.5,280],[.52,280],[.55,280],[.675,320],[.8,360]]){
+ assert.ok(Math.abs(run(`beReplayTransferPoint(relay,${t},3000).x`)-x)<1e-6);
+}
+assert.ok(run('beReplayTransferPoint(relay,.4,3000).lift>0'));
+console.log('PASS first throw stays airborne until cutoff, then holds and travels to base');

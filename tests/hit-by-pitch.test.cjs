@@ -45,3 +45,41 @@ for(const swing of [false,true]){
  if(!swing)assert.equal(result.calls.filter(x=>x==='사구').length,4,'replay shows HBP');
 }
 console.log('Actual pitch engine: handed HBP, dead ball, forced run, no AB/BB and swing strike: PASS');
+
+const ejection=JSON.parse(vm.runInContext(`(()=>{
+ state=world(0);state.gameResults=[];
+ for(const p of state.players)ensureProfile(p);
+ const offense=inningClub(0,1),defense=inningClub(1,1);offense.beEvents=[];
+ let first=true;
+ batterAvoidsPitch=()=>false;
+ simulatePitchLocation=(pitcher,batter)=>{
+  if(!first)return {zoneX:50,zoneY:50};
+  first=false;return {zoneX:playerBaseball(batter).batHand==='좌타'?108:-8,zoneY:-3};
+ };
+ playHalf(offense,defense,1,()=>.99);
+ return JSON.stringify({events:offense.beEvents,removed:defense.usage[0].ejected});
+})()`,c));
+assert.equal(ejection.removed,true);
+const [headshot,...rest]=ejection.events;
+assert.equal(headshot.outcome,'사구');
+assert.equal(headshot.pitcherEjected,true);
+assert.equal(headshot.afterBases[0],headshot.batterId);
+assert.ok(rest.length>=3&&rest.every(e=>e.pitcherId!==headshot.pitcherId));
+assert.ok(rest[0].pitcherChange);
+console.log('PASS helmet contact ejects the pitcher and replaces him before the next batter');
+// Simulate the incident draw separately from the recorded pitch. Reopening
+// the same report must not create extra cases for either participant.
+c.savedHeadshot=headshot;
+const counts=vm.runInContext(`(()=>{
+ const old=rng;
+ try{
+  rng=()=>()=>.01;
+  const game={day:12,home:1,away:0,broadcastEvents:[savedHeadshot]};
+  kpblRecordBenchIncident(game,'regular','helmet-test');
+  kpblRecordBenchIncident(game,'regular','helmet-test');
+  return [game.leagueIncidents.length,beBenchEventIndex(game),
+   kpblOffice().cases.filter(row=>row.type==='bench'&&row.id.includes('helmet-test')).length];
+ }finally{rng=old}
+})()`,c);
+assert.deepEqual(Array.from(counts),[1,0,2]);
+console.log('PASS one recorded bench incident and two distinct disciplinary cases');

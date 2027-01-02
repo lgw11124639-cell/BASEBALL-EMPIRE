@@ -21325,3 +21325,15 @@ html body nav.nav.shell-navigation{grid-template-columns:repeat(7,minmax(0,1fr))
 #be-replay-overlay #be-field-labels [data-label^="runner-"] rect{fill:#933709;fill-opacity:.98;stroke:#ffd098;stroke-opacity:1}
 #be-replay-overlay .be-stadium-fielders [data-fielder].be-fielder-gathered .be-fielder-dot{fill:#007b85;stroke:#bafffa;stroke-width:3}
 #be-replay-overlay .be-stadium-fielders .be-fielder-body>.be-fielder-dot{fill:#124984}
+#be-replay-overlay .be-park3d{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:none}
+#be-replay-overlay [data-view=field][data-park="3d"] .be-park3d{display:block}
+#be-replay-overlay [data-view=field][data-park="3d"] :is(.be-stadium-art,.be-runner-dot){opacity:0}
+#be-replay-overlay .be-contact-alert{display:none;position:absolute;z-index:14;top:19%;left:50%;transform:translateX(-50%);background:#681f23f5;border:1px solid #fda77c;border-radius:7px;color:white;align-items:center;gap:9px;white-space:nowrap;padding:6px 15px 6px 7px;font:800 clamp(13px,2vw,21px) system-ui;box-shadow:0 3px 12px #04152555}
+#be-replay-overlay .be-contact-alert b{display:grid;place-items:center;width:1.5em;height:1.5em;background:#ffce56;color:#571b15;border-radius:50%}
+#be-replay-overlay .be-contact-alert :is(span,strong,em){display:none;color:#fff;font:inherit}
+#be-replay-overlay .be-stadium[data-hbp] .be-contact-alert,#be-replay-overlay [data-bench=true] .be-contact-alert{display:flex}
+#be-replay-overlay [data-hbp=body]:not([data-bench]) .be-contact-alert span,#be-replay-overlay [data-hbp=head]:not([data-bench]) .be-contact-alert strong,#be-replay-overlay [data-bench=true] .be-contact-alert em{display:inline}
+#be-replay-overlay [data-bench=true] .be-contact-alert{top:auto;bottom:7%}
+#be-replay-overlay [data-bench=true] :is(.be-stadium-guides,.be-stadium-art,.be-stadium-top){visibility:hidden}
+#be-replay-overlay [data-bench=true]:not([data-park="3d"]) .be-stadium-scene::before{content:"";position:absolute;inset:0;background:center/cover url(assets/broadcast/bench-report.png);z-index:4}
+.game-incident-report img{display:block;max-width:100%;width:680px;border-radius:10px;margin:12px auto}

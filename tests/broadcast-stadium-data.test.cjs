@@ -58,3 +58,13 @@ assert.equal(run("beBroadcastFieldNames(replayIntl,'away',1,'Saved pitcher').CF"
 assert.equal(run("(beBroadcastBallPath({sprayAngle:0,launchAngle:3},'안타').path.match(/Q/g)||[]).length"),1,'low ground hit takes one small hop and rolls before retrieval');
 
 for(const angle of [-35,-20,0,20,35]){const single=run("beBroadcastBallPath({sprayAngle:"+angle+",launchAngle:18},'안타')"),triple=run("beBroadcastBallPath({sprayAngle:"+angle+",launchAngle:18},'3루타')");assert.ok(triple.y<single.y-40,'triple reaches deep outfield at recorded direction');assert.ok(triple.y>118,'triple stays inside the fence');}
+run(`var oldGame={homeBatters:[{id:15,name:'이름 미기록',position:'CF'},{playerId:23,name:'송민재',position:'LF'}],
+ broadcastEvents:[{runnerId:15,runner:'김태성',outcome:'사구',inning:3,batterId:23,pitcherId:40}],
+ leagueIncidents:[{type:'bench',inning:3,reportSigned:true,participants:[{playerId:23}]}]};
+ var known=beReplayNames(oldGame,[{id:15,name:'주자'},{id:25,name:'장연우'}]);`);
+assert.equal(run("beBroadcastFieldNames(oldGame,'home',3,'이준형',known).CF"),'김태성');
+assert.equal(run("known.get('23')"),'송민재');
+assert.equal(run("known.get('25')"),'장연우');
+assert.equal(run("beBenchEventIndex(oldGame)"),0);
+assert.equal(run("beBenchEventIndex({...oldGame,leagueIncidents:[]})"),-1);
+console.log('PASS historical runner name recovery and matching signed umpire reports');
