@@ -75,7 +75,11 @@ function stadium(scene,venue){
 }
 export function createPark(root,venue){
  const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
- const canvas=renderer.domElement;canvas.className='be-park3d';canvas.setAttribute('aria-hidden','true');
+ // Three sets display:block inline on auto-created canvases. Leave visibility
+ // entirely to the replay view, including the first pitch after a field play.
+ const canvas=renderer.domElement;
+ canvas.style.removeProperty('display');
+ canvas.className='be-park3d';canvas.setAttribute('aria-hidden','true');
  root.querySelector('.be-stadium-scene').append(canvas);
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-360,360,260,-260,1,2800);
  camera.position.set(0,tilt*1200,vertical*1200);camera.lookAt(0,0,0);
