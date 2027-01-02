@@ -8,3 +8,25 @@ run(`var fly={...e,outcome:'뜬공 아웃',outsAfter:1,afterBases:[],battedBall:
 run(`var hitPath=beBroadcastBallPath({...fly.battedBall},'안타');`);assert.ok(run('hitPath.landing'));assert.ok(run('hitPath.airPath'));assert.equal(run('hitPath.pickup'),'ground','a saved catch point cannot make a hit look like an air catch');
 run(`var tag={...fly,tagUpPlay:{version:1,catchAt:4,timing:{end:4.35},runners:[],throws:[]}};var tagClock=beBroadcastPlayTiming(tag,beBroadcastRunnerMoves(tag)),tagDefense=beBroadcastDefense(tag);`);assert.ok(run('tagClock.fieldDuration>4.35*BE_BROADCAST_PLAY_SCALE*1000'));assert.equal(run('tagClock.fieldAt*tagClock.fieldDuration'),run('4*BE_BROADCAST_PLAY_SCALE*1000'));assert.equal(run('tagDefense.transfers.length'),2);
 console.log('PASS LF/CF/RF chase to pickup point, complete cutoff/base relay, role separation, immutable outcomes, ground-hit landing versus air catch, third out and saved catch timing');
+
+// Check the rendered arm-speed schedule, not just the defense plan.
+for(const [pos,angle] of [['LF',-35],['CF',0],['RF',35]]){
+ for(const arm of [20,100])for(const outcome of ['안타','3루타','뜬공 아웃']){
+  c.sample={pos,angle,arm,outcome};
+  run(`var play={...(sample.outcome==='안타'?e:sample.outcome==='3루타'?triple:fly),
+    battedBall:{...e.battedBall,defenderPosition:sample.pos,sprayAngle:sample.angle}};
+    var snapshot=JSON.stringify(play),plan=beBroadcastDefense(play),
+    ms=beBroadcastPlayTiming(play,beBroadcastRunnerMoves(play)).fieldDuration,
+    legs=beBroadcastThrowSegments(plan,ms,new Map([[sample.pos,sample.arm]]));`);
+  assert.ok(run('legs.length===2 && legs.every(l=>l.end>l.start && l.end<=1)'));
+  assert.ok(run('legs[0].start>plan.fieldAt && (legs[0].start-plan.fieldAt)*ms<=80.001'));
+  assert.ok(run('legs[1].start>legs[0].end && (legs[1].start-legs[0].end)*ms<=80.001'));
+  assert.equal(run('JSON.stringify(play)'),run('snapshot'));
+ }
+}
+const screen=point=>Array.from(run('beReplayScreenPoint('+JSON.stringify(point)+')'));
+const home=screen([360,466]),second=screen([360,275]),center=screen([360,210]);
+assert.ok(Math.abs((home[1]-140)/(home[1]-second[1])-3.1)<.1);
+assert.ok(center[1]>140 && center[1]<second[1]);
+assert.equal(screen([155,250])[0]+screen([565,250])[0],720);
+console.log('PASS field proportions and immediate LF/CF/RF releases across arm speeds');

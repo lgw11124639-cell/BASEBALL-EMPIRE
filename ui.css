@@ -20638,7 +20638,7 @@ main.game-shell .record-room { padding: 26px !important; }
 /* Offline 3D renders beneath the existing recorded-motion plane. */
 #be-replay-overlay .be-stadium-field-background,#be-replay-overlay .be-stadium-pitch-background{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;z-index:0}
 #be-replay-overlay .be-stadium[data-view=pitch] .be-stadium-field-background,#be-replay-overlay .be-stadium[data-view=field] .be-stadium-pitch-background{display:none}
-#be-replay-overlay .be-stadium-art>:not(.be-stadium-fielders):not(.be-field-bases){display:none}
+#be-replay-overlay .be-stadium-art>:not(.be-stadium-fielders):not(.be-replay-park):not(defs){display:none}
 #be-replay-overlay .be-stadium .be-pitch-camera-art{display:none}
 #be-replay-overlay .be-batter-render{position:absolute;z-index:1;pointer-events:none;filter:drop-shadow(0 4px 3px #02131d66)}
 #be-replay-overlay .be-batter-render img{display:block;width:100%;height:100%;object-fit:contain}
