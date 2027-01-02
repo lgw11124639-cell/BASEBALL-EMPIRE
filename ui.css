@@ -21319,3 +21319,9 @@ html body nav.nav.shell-navigation{grid-template-columns:repeat(7,minmax(0,1fr))
 #be-replay-overlay .be-stadium-fielders .be-fielder-throwing circle{stroke:#ffd778;stroke-width:3;filter:drop-shadow(0 0 5px #ffe3a0)}#be-replay-overlay .be-stadium-fielders [data-handling="ground-pickup"].be-fielder-gathered circle{fill:#e7d4b1}#be-replay-overlay .be-stadium-fielders [data-handling="air-catch"].be-fielder-gathered circle{fill:#ffe58b}
 
 #be-replay-overlay .be-hit-landing{fill:none;stroke:#f1da88;stroke-width:2;pointer-events:none}
+
+/* Replay roles stay distinct through pickup, relay and base coverage. */
+#be-replay-overlay #be-stadium-runners .be-runner-dot{fill:#ff922d;stroke:#fff6dc;stroke-width:3;stroke-linejoin:round}
+#be-replay-overlay #be-field-labels [data-label^="runner-"] rect{fill:#933709;fill-opacity:.98;stroke:#ffd098;stroke-opacity:1}
+#be-replay-overlay .be-stadium-fielders [data-fielder].be-fielder-gathered .be-fielder-dot{fill:#007b85;stroke:#bafffa;stroke-width:3}
+#be-replay-overlay .be-stadium-fielders .be-fielder-body>.be-fielder-dot{fill:#124984}

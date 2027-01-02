@@ -26,7 +26,46 @@ for(const [pos,angle] of [['LF',-35],['CF',0],['RF',35]]){
 }
 const screen=point=>Array.from(run('beReplayScreenPoint('+JSON.stringify(point)+')'));
 const home=screen([360,466]),second=screen([360,275]),center=screen([360,210]);
-assert.ok(Math.abs((home[1]-140)/(home[1]-second[1])-3.1)<.1);
-assert.ok(center[1]>140 && center[1]<second[1]);
+assert.ok(Math.abs((home[1]-120)/(home[1]-second[1])-2.79)<.1);
+assert.ok(center[1]>120 && center[1]<second[1]);
 assert.equal(screen([155,250])[0]+screen([565,250])[0],720);
 console.log('PASS field proportions and immediate LF/CF/RF releases across arm speeds');
+
+// Measure the projected pickup on both screen axes, using the diamond as scale.
+for(const [pos,angle] of [['LF',-35],['CF',0],['RF',35]]){
+ for(const kind of ['ground','fly']){
+  const a=angle*Math.PI/180;
+  c.shallow={...JSON.parse(run('JSON.stringify(e)')),outcome:kind==='ground'?'안타':'뜬공 아웃',outsAfter:kind==='ground'?0:1,
+   battedBall:{defenderPosition:pos,sprayAngle:angle,ground:kind==='ground',launchAngle:kind==='ground'?3:55,
+    ...(kind==='fly'?{catchPoint:[360+120*Math.sin(a),466-120*.72*Math.cos(a)]}:{})}};
+  const original=JSON.stringify(c.shallow);
+  const d=JSON.parse(run('JSON.stringify(beBroadcastDefense(shallow))'));
+  assert.equal(d.position,pos);
+  const [x,y]=screen(d.field);
+  const meters=Math.hypot((x-360)*.11755/.56,(466-y)*.19206/.56);
+  assert.ok(meters>=58 && y<second[1]-25, pos+' '+kind+' pickup too shallow: '+meters);
+  assert.deepEqual(d.field,Array.from(run('beBroadcastActorPoint(beBroadcastDefense(shallow).moves[0],beBroadcastDefense(shallow).fieldAt)')));
+  assert.equal(JSON.stringify(c.shallow),original);
+ }
+}
+for(let angle=-45;angle<=45;angle++){
+ const pos=angle<-15?'LF':angle>15?'RF':'CF';
+ for(const outcome of ['안타','2루타','3루타','뜬공 아웃'])for(const launchAngle of [2,26]){
+  c.probe={outcome,bases:[null,null,null],afterBases:[9,null,null],outsBefore:0,outsAfter:outcome.includes('아웃')?1:0,batterId:9,
+   battedBall:{sprayAngle:angle,launchAngle,defenderPosition:pos,exitVelocity:92,ground:launchAngle===2&&outcome!=='뜬공 아웃'}};
+  const [x,y]=run('beReplayScreenPoint(beBroadcastDefense(probe).field)');
+  const wall=120+137*((x-360)/342)**2;
+  assert.ok(y>=wall+9.99&&Math.abs(x-360)<=342&&y<second[1],angle+' '+outcome+' must stay on the outfield grass');
+ }
+}
+console.log('PASS 728 fair-territory outfield pickups within the curved wall');
+for(const sprayAngle of [-45,-42,0,42,45]){
+ c.bunt={outcome:'번트 안타',battedBall:{bunt:true,buntResult:'hit',sprayAngle}};
+ assert.equal(run('beBroadcastPickup(bunt).position'),'P','a bunt must never pull CF into the infield');
+}
+for(const base of [0,1,2,3,4]){
+ const point=Array.from(run('beBroadcastBasePoint('+base+')'));
+ const [x,y]=screen(point);
+ assert.ok(Math.abs(x-(360+(point[0]-360)*.65))<.001&&Math.abs(y-(466+(point[1]-466)*.65))<.001);
+}
+console.log('PASS wide bunts stay with pitcher and every base aligns with the runner layer');
