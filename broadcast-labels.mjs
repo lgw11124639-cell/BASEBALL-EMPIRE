@@ -10,10 +10,10 @@ export function updateFieldLabels(stadium){
   const p=new DOMPoint(0,0).matrixTransform(matrix).matrixTransform(inverse),position=text.closest('[data-fielder]')?.dataset.fielder,runner=text.closest('[data-runner-id]');
   items.push({text:text.textContent,x:p.x,y:p.y,position,runner:!!runner,key:runner?'runner-'+runner.dataset.runnerId:'fielder-'+position});
  }
- const measure=stadium._labelMeasure||(stadium._labelMeasure=document.createElement('canvas').getContext('2d'));measure.font='700 16px system-ui';
- const occupied=[...svg.querySelectorAll('#be-runner-verdicts rect'),...stadium.querySelectorAll('.be-error-mark')].map(rect=>{const b=rect.getBoundingClientRect(),a=new DOMPoint(b.left,b.top).matrixTransform(inverse),z=new DOMPoint(b.right,b.bottom).matrixTransform(inverse);return{x:a.x,y:a.y,w:z.x-a.x,h:z.y-a.y};}),markers=items.map(p=>({x:p.x-11,y:p.y-11,w:22,h:22})),placements=[];
- for(const item of items){const w=Math.min(250,Math.ceil(measure.measureText(item.text).width)+12),h=25,candidates=[];
-  const preferred=item.runner?[0,30]:item.position==='C'?[0,-28]:['SS','2B','1B'].includes(item.position)?[0,-27]:[0,26];
+ const measure=stadium._labelMeasure||(stadium._labelMeasure=document.createElement('canvas').getContext('2d'));const fontSize=svg.clientWidth<500?20:16;measure.font='700 '+fontSize+'px system-ui';
+ const occupied=[...svg.querySelectorAll('#be-runner-verdicts rect'),...stadium.querySelectorAll('.be-error-mark')].map(rect=>{const b=rect.getBoundingClientRect(),a=new DOMPoint(b.left,b.top).matrixTransform(inverse),z=new DOMPoint(b.right,b.bottom).matrixTransform(inverse);return{x:a.x,y:a.y,w:z.x-a.x,h:z.y-a.y};}),markers=items.map(p=>({x:p.x-11,y:p.y-19,w:22,h:28})),placements=[];
+ for(const item of items){const w=Math.min(250,Math.ceil(measure.measureText(item.text).width)+12),h=fontSize+9,candidates=[];
+  const preferred=item.runner?[0,30]:item.position==='C'?[0,-28]:['SS','2B','1B'].includes(item.position)?[0,-36]:[0,26];
   const add=(dx,dy)=>candidates.push({x:Math.max(8,Math.min(712-w,item.x+dx-w/2)),y:Math.max(128,Math.min(492-h,item.y+dy-h/2)),w,h});
   add(...preferred);for(const radius of[30,50,74,100,130])for(const[dx,dy]of[[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1]])add(dx*radius,dy*radius);
   const free=c=>!occupied.some(o=>overlap(c,o))&&!markers.some(m=>overlap(c,m,2));let chosen=candidates.find(free);
@@ -23,7 +23,7 @@ export function updateFieldLabels(stadium){
  layer.replaceChildren();for(const p of placements){const group=document.createElementNS(ns,'g');group.dataset.label=p.key;const cx=p.x+p.w/2,cy=p.y+p.h/2;
   if(Math.hypot(cx-p.playerX,cy-p.playerY)>42){const line=document.createElementNS(ns,'path');line.setAttribute('d',`M${p.playerX} ${p.playerY}L${cx} ${cy}`);line.setAttribute('class','be-label-leader');group.append(line);}
   const rect=document.createElementNS(ns,'rect');for(const[k,v]of Object.entries({x:p.x,y:p.y,width:p.w,height:p.h,rx:5}))rect.setAttribute(k,String(v));
-  const text=document.createElementNS(ns,'text');text.setAttribute('x',String(cx));text.setAttribute('y',String(p.y+18));text.setAttribute('text-anchor','middle');text.textContent=p.text;if(measure.measureText(p.text).width>p.w-12){text.setAttribute('textLength',String(p.w-12));text.setAttribute('lengthAdjust','spacingAndGlyphs');}
+  const text=document.createElementNS(ns,'text');text.style.fontSize=fontSize+'px';text.setAttribute('x',String(cx));text.setAttribute('y',String(cy+fontSize*.34));text.setAttribute('text-anchor','middle');text.textContent=p.text;if(measure.measureText(p.text).width>p.w-12){text.setAttribute('textLength',String(p.w-12));text.setAttribute('lengthAdjust','spacingAndGlyphs');}
   const title=document.createElementNS(ns,'title');title.textContent=p.text;group.append(rect,text,title);layer.append(group);
  }
  stadium.dataset.labelsReady='true';
